@@ -24,6 +24,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
             if (parseNode.GetChildNode("format") is null) { _explicitNullValueFormat = default!; _explicitNullProperties?.Remove("format"); }
             else if (parseNode.GetChildNode("format") is { } nullNodeFormat && nullNodeFormat.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Format = null;
+            if (parseNode.GetChildNode("redaction") is null) { _explicitNullValueRedaction = default!; _explicitNullProperties?.Remove("redaction"); }
+            else if (parseNode.GetChildNode("redaction") is { } nullNodeRedaction && nullNodeRedaction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Redaction = null;
             if (parseNode.GetChildNode("stop_on_conversation_end") is null) { _explicitNullValueStopOnConversationEnd = default!; _explicitNullProperties?.Remove("stop_on_conversation_end"); }
             else if (parseNode.GetChildNode("stop_on_conversation_end") is { } nullNodeStopOnConversationEnd && nullNodeStopOnConversationEnd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StopOnConversationEnd = null;
         }
@@ -39,6 +41,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The format of the recording file.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsFormat? Format { get => _explicitNullValueFormat; set { _explicitNullValueFormat = value; AdditionalData?.Remove("format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("format"); else _explicitNullProperties?.Remove("format"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsFormat? _explicitNullValueFormat = default!;
+        /// <summary>Silences spoken details of the given kinds in the call recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). An empty list (the default) records without redaction. Redaction works on English speech only.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsRedactionItem?>? Redaction { get => _explicitNullValueRedaction; set { _explicitNullValueRedaction = value; AdditionalData?.Remove("redaction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("redaction"); else _explicitNullProperties?.Remove("redaction"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsRedactionItem?>? _explicitNullValueRedaction = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsRedactionItem?> Redaction { get => _explicitNullValueRedaction; set { _explicitNullValueRedaction = value; AdditionalData?.Remove("redaction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("redaction"); else _explicitNullProperties?.Remove("redaction"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsRedactionItem?> _explicitNullValueRedaction = default!;
+#endif
         /// <summary>When enabled, the call recording will stop when the conversation ends (for example, when the assistant hangs up or the call is transferred). When disabled, recording continues until the call itself ends.</summary>
         public bool? StopOnConversationEnd { get => _explicitNullValueStopOnConversationEnd; set { _explicitNullValueStopOnConversationEnd = value; AdditionalData?.Remove("stop_on_conversation_end"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stop_on_conversation_end"); else _explicitNullProperties?.Remove("stop_on_conversation_end"); } }
         private bool? _explicitNullValueStopOnConversationEnd = default!;
@@ -67,11 +79,12 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "channels", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsChannels>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueChannels = default; _explicitNullProperties?.Remove("channels"); AdditionalData["channels"] = unknown; } else { Channels = parsed; AdditionalData.Remove("channels"); } } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
                 { "format", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsFormat>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFormat = default; _explicitNullProperties?.Remove("format"); AdditionalData["format"] = unknown; } else { Format = parsed; AdditionalData.Remove("format"); } } },
+                { "redaction", n => { Redaction = n.GetCollectionOfEnumValues<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsRedactionItem>()?.AsList(); } },
                 { "stop_on_conversation_end", n => { StopOnConversationEnd = n.GetBoolValue(); } },
             };
         }
@@ -85,6 +98,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsChannels>("channels", Channels);
             writer.WriteBoolValue("enabled", Enabled);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsFormat>("format", Format);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettingsRedactionItem>("redaction", Redaction);
             writer.WriteBoolValue("stop_on_conversation_end", StopOnConversationEnd);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

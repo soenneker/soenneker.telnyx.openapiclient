@@ -23,6 +23,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("api_key_ref") is { } nullNodeApiKeyRef && nullNodeApiKeyRef.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApiKeyRef = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("store_fields_as_variables") is null) { _explicitNullValueStoreFieldsAsVariables = default!; _explicitNullProperties?.Remove("store_fields_as_variables"); }
+            else if (parseNode.GetChildNode("store_fields_as_variables") is { } nullNodeStoreFieldsAsVariables && nullNodeStoreFieldsAsVariables.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StoreFieldsAsVariables = null;
             if (parseNode.GetChildNode("type") is null) { _explicitNullValueType = default!; _explicitNullProperties?.Remove("type"); }
             else if (parseNode.GetChildNode("type") is { } nullNodeType && nullNodeType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Type = null;
             if (parseNode.GetChildNode("url") is null) { _explicitNullValueUrl = default!; _explicitNullProperties?.Remove("url"); }
@@ -60,6 +62,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 #else
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
+#endif
+        /// <summary>Store fields of this server&apos;s tool results as dynamic variables, like a webhook tool&apos;s `store_fields_as_variables`. Each entry names the MCP tool, the dynamic variable, and a dot-separated path into the tool&apos;s JSON result (read from its text content). A missing path or a non-JSON result leaves the variable unset; the tool result the assistant receives is unchanged. Variable names starting with `telnyx_` are reserved. Applies to voice conversations.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.McpStoreFieldMapping>? StoreFieldsAsVariables { get => _explicitNullValueStoreFieldsAsVariables; set { _explicitNullValueStoreFieldsAsVariables = value; AdditionalData?.Remove("store_fields_as_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("store_fields_as_variables"); else _explicitNullProperties?.Remove("store_fields_as_variables"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.McpStoreFieldMapping>? _explicitNullValueStoreFieldsAsVariables = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.McpStoreFieldMapping> StoreFieldsAsVariables { get => _explicitNullValueStoreFieldsAsVariables; set { _explicitNullValueStoreFieldsAsVariables = value; AdditionalData?.Remove("store_fields_as_variables"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("store_fields_as_variables"); else _explicitNullProperties?.Remove("store_fields_as_variables"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.McpStoreFieldMapping> _explicitNullValueStoreFieldsAsVariables = default!;
 #endif
         /// <summary>The type property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -104,11 +116,12 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "allowed_tools", n => { AllowedTools = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "api_key_ref", n => { ApiKeyRef = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "store_fields_as_variables", n => { StoreFieldsAsVariables = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.McpStoreFieldMapping>(global::Soenneker.Telnyx.OpenApiClient.Models.McpStoreFieldMapping.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "type", n => { Type = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
@@ -123,6 +136,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteCollectionOfPrimitiveValues<string>("allowed_tools", AllowedTools);
             writer.WriteStringValue("api_key_ref", ApiKeyRef);
             writer.WriteStringValue("name", Name);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.McpStoreFieldMapping>("store_fields_as_variables", StoreFieldsAsVariables);
             writer.WriteStringValue("type", Type);
             writer.WriteStringValue("url", Url);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

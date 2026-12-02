@@ -46,7 +46,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The caller_id_name_enabled property</summary>
         public bool? CallerIdNameEnabled { get => _explicitNullValueCallerIdNameEnabled; set { _explicitNullValueCallerIdNameEnabled = value; AdditionalData?.Remove("caller_id_name_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("caller_id_name_enabled"); else _explicitNullProperties?.Remove("caller_id_name_enabled"); } }
         private bool? _explicitNullValueCallerIdNameEnabled = default!;
-        /// <summary>The call_forwarding property</summary>
+        /// <summary>The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCallForwarding? CallForwarding { get => _explicitNullValueCallForwarding; set { _explicitNullValueCallForwarding = value; AdditionalData?.Remove("call_forwarding"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("call_forwarding"); else _explicitNullProperties?.Remove("call_forwarding"); } }

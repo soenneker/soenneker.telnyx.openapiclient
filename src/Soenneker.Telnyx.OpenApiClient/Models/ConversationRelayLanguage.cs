@@ -58,9 +58,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string SpeechModel { get => _explicitNullValueSpeechModel; set { _explicitNullValueSpeechModel = value; AdditionalData?.Remove("speech_model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("speech_model"); else _explicitNullProperties?.Remove("speech_model"); } }
         private string _explicitNullValueSpeechModel = default!;
 #endif
-        /// <summary>Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language.</summary>
+        /// <summary>Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. When provided in a Conversation Relay language entry, Telnyx derives `transcription_provider` and `speech_model` for that language. Any other name is the unique name of a community-registered STT engine: its key goes in `transcription_engine_config.api_key_ref` and its model, if any, in `transcription_engine_config.transcription_model` — see [Community STT engines](/docs/voice/stt/community-engines).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguageTranscriptionEngine? TranscriptionEngine { get => _explicitNullValueTranscriptionEngine; set { _explicitNullValueTranscriptionEngine = value; AdditionalData?.Remove("transcription_engine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_engine"); else _explicitNullProperties?.Remove("transcription_engine"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguageTranscriptionEngine? _explicitNullValueTranscriptionEngine = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguageTranscriptionEngine TranscriptionEngine { get => _explicitNullValueTranscriptionEngine; set { _explicitNullValueTranscriptionEngine = value; AdditionalData?.Remove("transcription_engine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_engine"); else _explicitNullProperties?.Remove("transcription_engine"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguageTranscriptionEngine _explicitNullValueTranscriptionEngine = default!;
+#endif
         /// <summary>Engine-specific transcription settings for Conversation Relay. This accepts the same provider-specific options used by the Call Transcription Start command, such as `transcription_model`, without requiring the engine discriminator to be repeated inside this object. With Deepgram Flux (`deepgram/flux`), `interim_results`, `eot_threshold` and `eager_eot_threshold` control the interim prompts and the `eagerEndOfTurn` and `turnResumed` frames sent to your WebSocket server.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -138,7 +145,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             {
                 { "language", n => { Language = n.GetStringValue(); } },
                 { "speech_model", n => { SpeechModel = n.GetStringValue(); } },
-                { "transcription_engine", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguageTranscriptionEngine>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTranscriptionEngine = default; _explicitNullProperties?.Remove("transcription_engine"); AdditionalData["transcription_engine"] = unknown; } else { TranscriptionEngine = parsed; AdditionalData.Remove("transcription_engine"); } } },
+                { "transcription_engine", n => { TranscriptionEngine = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguageTranscriptionEngine>(global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguageTranscriptionEngine.CreateFromDiscriminatorValue); } },
                 { "transcription_engine_config", n => { TranscriptionEngineConfig = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayTranscriptionEngineConfig>(global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayTranscriptionEngineConfig.CreateFromDiscriminatorValue); } },
                 { "transcription_provider", n => { TranscriptionProvider = n.GetStringValue(); } },
                 { "tts_provider", n => { TtsProvider = n.GetStringValue(); } },
@@ -155,7 +162,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("language", Language);
             writer.WriteStringValue("speech_model", SpeechModel);
-            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguageTranscriptionEngine>("transcription_engine", TranscriptionEngine);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguageTranscriptionEngine>("transcription_engine", TranscriptionEngine);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayTranscriptionEngineConfig>("transcription_engine_config", TranscriptionEngineConfig);
             writer.WriteStringValue("transcription_provider", TranscriptionProvider);
             writer.WriteStringValue("tts_provider", TtsProvider);

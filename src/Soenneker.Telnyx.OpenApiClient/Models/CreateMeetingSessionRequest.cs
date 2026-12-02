@@ -71,7 +71,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>When enabled, a human participant `speech_on` event interrupts and stops the current bot audio; it does not bypass admission or initiate speech. Assistant sessions reject `barge_in: true`.</summary>
         public bool? BargeIn { get => _explicitNullValueBargeIn; set { _explicitNullValueBargeIn = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("barge_in"); else _explicitNullProperties?.Remove("barge_in"); } }
         private bool? _explicitNullValueBargeIn = default!;
-        /// <summary>Display name for the bot in the meeting. Defaults to &quot;Meeting Bot&quot;.</summary>
+        /// <summary>Display name for the bot in the meeting. Defaults to &quot;Meeting Bot&quot;. Must contain at least one non-whitespace character.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BotName { get => _explicitNullValueBotName; set { _explicitNullValueBotName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bot_name"); else _explicitNullProperties?.Remove("bot_name"); } }

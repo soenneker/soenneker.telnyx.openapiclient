@@ -40,7 +40,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>all_meetings joins eligible events; external_organizer_excluded requires the connected user to be the organizer; per_meeting requires an explicit opt-in.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.UpdateCalendarConnectionRequestAutoJoinPolicy? AutoJoinPolicy { get => _explicitNullValueAutoJoinPolicy; set { _explicitNullValueAutoJoinPolicy = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("auto_join_policy"); else _explicitNullProperties?.Remove("auto_join_policy"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.UpdateCalendarConnectionRequestAutoJoinPolicy? _explicitNullValueAutoJoinPolicy = default!;
-        /// <summary>Bot display name; null clears the override.</summary>
+        /// <summary>Bot display name; null clears the override. Must contain at least one non-whitespace character.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? BotName { get => _explicitNullValueBotName; set { _explicitNullValueBotName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("bot_name"); else _explicitNullProperties?.Remove("bot_name"); } }

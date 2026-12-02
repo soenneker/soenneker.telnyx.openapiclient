@@ -29,6 +29,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("sip_auth_username") is { } nullNodeSipAuthUsername && nullNodeSipAuthUsername.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SipAuthUsername = null;
             if (parseNode.GetChildNode("sip_auth_password") is null) { _explicitNullValueSipAuthPassword = default!; _explicitNullProperties?.Remove("sip_auth_password"); }
             else if (parseNode.GetChildNode("sip_auth_password") is { } nullNodeSipAuthPassword && nullNodeSipAuthPassword.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SipAuthPassword = null;
+            if (parseNode.GetChildNode("sip_transport_protocol") is null) { _explicitNullValueSipTransportProtocol = default!; _explicitNullProperties?.Remove("sip_transport_protocol"); }
+            else if (parseNode.GetChildNode("sip_transport_protocol") is { } nullNodeSipTransportProtocol && nullNodeSipTransportProtocol.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SipTransportProtocol = null;
+            if (parseNode.GetChildNode("media_encryption") is null) { _explicitNullValueMediaEncryption = default!; _explicitNullProperties?.Remove("media_encryption"); }
+            else if (parseNode.GetChildNode("media_encryption") is { } nullNodeMediaEncryption && nullNodeMediaEncryption.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MediaEncryption = null;
         }
 
         // Restore fields omitted by the generator's model-depth limit.
@@ -45,6 +49,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         private string? _explicitNullValueSipAuthUsername = default!;
         public string? SipAuthPassword { get => _explicitNullValueSipAuthPassword; set { _explicitNullValueSipAuthPassword = value; AdditionalData?.Remove("sip_auth_password"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sip_auth_password"); else _explicitNullProperties?.Remove("sip_auth_password"); } }
         private string? _explicitNullValueSipAuthPassword = default!;
+        public global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargetsOneOf1ItemSipTransportProtocol? SipTransportProtocol { get => _explicitNullValueSipTransportProtocol; set { _explicitNullValueSipTransportProtocol = value; AdditionalData?.Remove("sip_transport_protocol"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sip_transport_protocol"); else _explicitNullProperties?.Remove("sip_transport_protocol"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargetsOneOf1ItemSipTransportProtocol? _explicitNullValueSipTransportProtocol = default!;
+        public global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargetsOneOf1ItemMediaEncryption? MediaEncryption { get => _explicitNullValueMediaEncryption; set { _explicitNullValueMediaEncryption = value; AdditionalData?.Remove("media_encryption"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("media_encryption"); else _explicitNullProperties?.Remove("media_encryption"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargetsOneOf1ItemMediaEncryption? _explicitNullValueMediaEncryption = default!;
 #nullable restore
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -80,6 +88,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "extension", n => { Extension = n.GetStringValue(); } },
                 { "sip_auth_username", n => { SipAuthUsername = n.GetStringValue(); } },
                 { "sip_auth_password", n => { SipAuthPassword = n.GetStringValue(); } },
+                { "sip_transport_protocol", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargetsOneOf1ItemSipTransportProtocol>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSipTransportProtocol = default; _explicitNullProperties?.Remove("sip_transport_protocol"); AdditionalData["sip_transport_protocol"] = unknown; } else { SipTransportProtocol = parsed; AdditionalData.Remove("sip_transport_protocol"); } } },
+                { "media_encryption", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargetsOneOf1ItemMediaEncryption>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMediaEncryption = default; _explicitNullProperties?.Remove("media_encryption"); AdditionalData["media_encryption"] = unknown; } else { MediaEncryption = parsed; AdditionalData.Remove("media_encryption"); } } },
 
             };
         }
@@ -96,6 +106,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteStringValue("extension", Extension);
             writer.WriteStringValue("sip_auth_username", SipAuthUsername);
             writer.WriteStringValue("sip_auth_password", SipAuthPassword);
+            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargetsOneOf1ItemSipTransportProtocol>("sip_transport_protocol", SipTransportProtocol);
+            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargetsOneOf1ItemMediaEncryption>("media_encryption", MediaEncryption);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

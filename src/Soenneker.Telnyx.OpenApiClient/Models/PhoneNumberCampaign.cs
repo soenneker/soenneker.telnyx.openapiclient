@@ -19,6 +19,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("assignmentStatus") is null) { _explicitNullValueAssignmentStatus = default!; _explicitNullProperties?.Remove("assignmentStatus"); }
             else if (parseNode.GetChildNode("assignmentStatus") is { } nullNodeAssignmentStatus && nullNodeAssignmentStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AssignmentStatus = null;
+            if (parseNode.GetChildNode("attNumberMappingStatus") is null) { _explicitNullValueAttNumberMappingStatus = default!; _explicitNullProperties?.Remove("attNumberMappingStatus"); }
+            else if (parseNode.GetChildNode("attNumberMappingStatus") is { } nullNodeAttNumberMappingStatus && nullNodeAttNumberMappingStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AttNumberMappingStatus = null;
             if (parseNode.GetChildNode("brandId") is null) { _explicitNullValueBrandId = default!; _explicitNullProperties?.Remove("brandId"); }
             else if (parseNode.GetChildNode("brandId") is { } nullNodeBrandId && nullNodeBrandId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BrandId = null;
             if (parseNode.GetChildNode("campaignId") is null) { _explicitNullValueCampaignId = default!; _explicitNullProperties?.Remove("campaignId"); }
@@ -48,6 +50,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The assignment status of the number.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.PhoneNumberCampaignAssignmentStatus? AssignmentStatus { get => _explicitNullValueAssignmentStatus; set { _explicitNullValueAssignmentStatus = value; AdditionalData?.Remove("assignmentStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("assignmentStatus"); else _explicitNullProperties?.Remove("assignmentStatus"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.PhoneNumberCampaignAssignmentStatus? _explicitNullValueAssignmentStatus = default!;
+        /// <summary>The AT&amp;T assignment status of the number. One of `PENDING`, `ADDED`, `FAILED`, or `DELETED`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? AttNumberMappingStatus { get => _explicitNullValueAttNumberMappingStatus; set { _explicitNullValueAttNumberMappingStatus = value; AdditionalData?.Remove("attNumberMappingStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attNumberMappingStatus"); else _explicitNullProperties?.Remove("attNumberMappingStatus"); } }
+        private string? _explicitNullValueAttNumberMappingStatus = default!;
+#nullable restore
+#else
+        public string AttNumberMappingStatus { get => _explicitNullValueAttNumberMappingStatus; set { _explicitNullValueAttNumberMappingStatus = value; AdditionalData?.Remove("attNumberMappingStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("attNumberMappingStatus"); else _explicitNullProperties?.Remove("attNumberMappingStatus"); } }
+        private string _explicitNullValueAttNumberMappingStatus = default!;
+#endif
         /// <summary>Brand ID. Empty if the number is associated to a shared campaign.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,7 +100,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string FailureReasons { get => _explicitNullValueFailureReasons; set { _explicitNullValueFailureReasons = value; AdditionalData?.Remove("failureReasons"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failureReasons"); else _explicitNullProperties?.Remove("failureReasons"); } }
         private string _explicitNullValueFailureReasons = default!;
 #endif
-        /// <summary>The assignment status of the number towards other carriers.</summary>
+        /// <summary>The assignment status of the number with carriers other than T-Mobile and AT&amp;T, such as Verizon. The only value is `ADDED`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? NonTmobileNumberMappingStatus { get => _explicitNullValueNonTmobileNumberMappingStatus; set { _explicitNullValueNonTmobileNumberMappingStatus = value; AdditionalData?.Remove("nonTmobileNumberMappingStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("nonTmobileNumberMappingStatus"); else _explicitNullProperties?.Remove("nonTmobileNumberMappingStatus"); } }
@@ -138,7 +150,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string TelnyxCampaignId { get => _explicitNullValueTelnyxCampaignId; set { _explicitNullValueTelnyxCampaignId = value; AdditionalData?.Remove("telnyxCampaignId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("telnyxCampaignId"); else _explicitNullProperties?.Remove("telnyxCampaignId"); } }
         private string _explicitNullValueTelnyxCampaignId = default!;
 #endif
-        /// <summary>The T-Mobile assignment status of the number.</summary>
+        /// <summary>The T-Mobile assignment status of the number. One of `PENDING`, `ADDED`, `FAILED`, or `DELETED`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TmobileNumberMappingStatus { get => _explicitNullValueTmobileNumberMappingStatus; set { _explicitNullValueTmobileNumberMappingStatus = value; AdditionalData?.Remove("tmobileNumberMappingStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tmobileNumberMappingStatus"); else _explicitNullProperties?.Remove("tmobileNumberMappingStatus"); } }
@@ -181,9 +193,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "assignmentStatus", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.PhoneNumberCampaignAssignmentStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAssignmentStatus = default; _explicitNullProperties?.Remove("assignmentStatus"); AdditionalData["assignmentStatus"] = unknown; } else { AssignmentStatus = parsed; AdditionalData.Remove("assignmentStatus"); } } },
+                { "attNumberMappingStatus", n => { AttNumberMappingStatus = n.GetStringValue(); } },
                 { "brandId", n => { BrandId = n.GetStringValue(); } },
                 { "campaignId", n => { CampaignId = n.GetStringValue(); } },
                 { "createdAt", n => { CreatedAt = n.GetStringValue(); } },
@@ -205,6 +218,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.PhoneNumberCampaignAssignmentStatus>("assignmentStatus", AssignmentStatus);
+            writer.WriteStringValue("attNumberMappingStatus", AttNumberMappingStatus);
             writer.WriteStringValue("brandId", BrandId);
             writer.WriteStringValue("campaignId", CampaignId);
             writer.WriteStringValue("createdAt", CreatedAt);

@@ -3,10 +3,9 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
+    /// <summary>Call forwarding type. &apos;forwards_to&apos; must be set for this to have an effect.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public enum MobilePhoneNumberUpdateCallForwardingForwardingType
-    #pragma warning restore CS1591
     {
         [EnumMember(Value = "always")]
         #pragma warning disable CS1591

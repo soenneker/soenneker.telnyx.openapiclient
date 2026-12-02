@@ -42,11 +42,11 @@ using Soenneker.Telnyx.OpenApiClient.Connections;
 using Soenneker.Telnyx.OpenApiClient.Country_coverage;
 using Soenneker.Telnyx.OpenApiClient.Credential_connections;
 using Soenneker.Telnyx.OpenApiClient.Custom_storage_credentials;
-using Soenneker.Telnyx.OpenApiClient.Customer_service_records;
 using Soenneker.Telnyx.OpenApiClient.Detail_records;
 using Soenneker.Telnyx.OpenApiClient.Dial_metrics;
 using Soenneker.Telnyx.OpenApiClient.Dialogflow_connections;
 using Soenneker.Telnyx.OpenApiClient.Dir;
+using Soenneker.Telnyx.OpenApiClient.Dns_servers;
 using Soenneker.Telnyx.OpenApiClient.Document_links;
 using Soenneker.Telnyx.OpenApiClient.Documents;
 using Soenneker.Telnyx.OpenApiClient.Dynamic_emergency_addresses;
@@ -78,6 +78,7 @@ using Soenneker.Telnyx.OpenApiClient.Global_ip_latency;
 using Soenneker.Telnyx.OpenApiClient.Global_ip_protocols;
 using Soenneker.Telnyx.OpenApiClient.Global_ip_usage;
 using Soenneker.Telnyx.OpenApiClient.Global_ips;
+using Soenneker.Telnyx.OpenApiClient.Iam;
 using Soenneker.Telnyx.OpenApiClient.Inbound_channels;
 using Soenneker.Telnyx.OpenApiClient.Inexplicit_number_orders;
 using Soenneker.Telnyx.OpenApiClient.Infringement_claims;
@@ -179,6 +180,7 @@ using Soenneker.Telnyx.OpenApiClient.Siprec_connectors;
 using Soenneker.Telnyx.OpenApiClient.SpeechToText;
 using Soenneker.Telnyx.OpenApiClient.Spend_limits;
 using Soenneker.Telnyx.OpenApiClient.Storage;
+using Soenneker.Telnyx.OpenApiClient.Stt_integrations;
 using Soenneker.Telnyx.OpenApiClient.Sub_number_orders;
 using Soenneker.Telnyx.OpenApiClient.Sub_number_orders_report;
 using Soenneker.Telnyx.OpenApiClient.Tailscale_subnet_routers;
@@ -407,11 +409,6 @@ namespace Soenneker.Telnyx.OpenApiClient
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Custom_storage_credentials.Custom_storage_credentialsRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The customer_service_records property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Customer_service_records.Customer_service_recordsRequestBuilder Customer_service_records
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Customer_service_records.Customer_service_recordsRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The detail_records property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Detail_records.Detail_recordsRequestBuilder Detail_records
         {
@@ -431,6 +428,11 @@ namespace Soenneker.Telnyx.OpenApiClient
         public global::Soenneker.Telnyx.OpenApiClient.Dir.DirRequestBuilder Dir
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Dir.DirRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The dns_servers property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Dns_servers.Dns_serversRequestBuilder Dns_servers
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Dns_servers.Dns_serversRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The document_links property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Document_links.Document_linksRequestBuilder Document_links
@@ -586,6 +588,11 @@ namespace Soenneker.Telnyx.OpenApiClient
         public global::Soenneker.Telnyx.OpenApiClient.Global_ips.Global_ipsRequestBuilder Global_ips
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Global_ips.Global_ipsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The iam property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Iam.IamRequestBuilder Iam
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Iam.IamRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The inbound_channels property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Inbound_channels.Inbound_channelsRequestBuilder Inbound_channels
@@ -1091,6 +1098,11 @@ namespace Soenneker.Telnyx.OpenApiClient
         public global::Soenneker.Telnyx.OpenApiClient.Storage.StorageRequestBuilder Storage
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Storage.StorageRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The stt_integrations property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Stt_integrations.Stt_integrationsRequestBuilder Stt_integrations
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Stt_integrations.Stt_integrationsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The sub_number_orders property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Sub_number_orders.Sub_number_ordersRequestBuilder Sub_number_orders

@@ -20,6 +20,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("dtmf_detection") is null) { _explicitNullValueDtmfDetection = default!; _explicitNullProperties?.Remove("dtmf_detection"); }
             else if (parseNode.GetChildNode("dtmf_detection") is { } nullNodeDtmfDetection && nullNodeDtmfDetection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DtmfDetection = null;
+            if (parseNode.GetChildNode("events") is null) { _explicitNullValueEvents = default!; _explicitNullProperties?.Remove("events"); }
+            else if (parseNode.GetChildNode("events") is { } nullNodeEvents && nullNodeEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Events = null;
             if (parseNode.GetChildNode("interruptible") is null) { _explicitNullValueInterruptible = default!; _explicitNullProperties?.Remove("interruptible"); }
             else if (parseNode.GetChildNode("interruptible") is { } nullNodeInterruptible && nullNodeInterruptible.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Interruptible = null;
             if (parseNode.GetChildNode("interruptible_greeting") is null) { _explicitNullValueInterruptibleGreeting = default!; _explicitNullProperties?.Remove("interruptible_greeting"); }
@@ -35,6 +37,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Whether to enable DTMF detection during the relay session.</summary>
         public bool? DtmfDetection { get => _explicitNullValueDtmfDetection; set { _explicitNullValueDtmfDetection = value; AdditionalData?.Remove("dtmf_detection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dtmf_detection"); else _explicitNullProperties?.Remove("dtmf_detection"); } }
         private bool? _explicitNullValueDtmfDetection = default!;
+        /// <summary>An opt-in array of outbound WebSocket message streams to subscribe to. Recognized values are `speaker-events` (sends `agentSpeaking` and `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages carrying the text just played over text-to-speech). When omitted, none of these messages are sent. Unrecognized values are accepted and ignored. (The TeXML `&lt;ConversationRelay events=&quot;...&quot;&gt;` attribute accepts the equivalent space-separated string, which is normalized to this array.)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Events { get => _explicitNullValueEvents; set { _explicitNullValueEvents = value; AdditionalData?.Remove("events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("events"); else _explicitNullProperties?.Remove("events"); } }
+        private List<string>? _explicitNullValueEvents = default!;
+#nullable restore
+#else
+        public List<string> Events { get => _explicitNullValueEvents; set { _explicitNullValueEvents = value; AdditionalData?.Remove("events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("events"); else _explicitNullProperties?.Remove("events"); } }
+        private List<string> _explicitNullValueEvents = default!;
+#endif
         /// <summary>Controls when caller input can interrupt assistant speech. `any` allows speech or DTMF interruptions; `none` disables interruptions; `speech` allows speech only; `dtmf` allows DTMF only.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible? Interruptible { get => _explicitNullValueInterruptible; set { _explicitNullValueInterruptible = value; AdditionalData?.Remove("interruptible"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interruptible"); else _explicitNullProperties?.Remove("interruptible"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible? _explicitNullValueInterruptible = default!;
@@ -85,9 +97,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "dtmf_detection", n => { DtmfDetection = n.GetBoolValue(); } },
+                { "events", n => { Events = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "interruptible", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInterruptible = default; _explicitNullProperties?.Remove("interruptible"); AdditionalData["interruptible"] = unknown; } else { Interruptible = parsed; AdditionalData.Remove("interruptible"); } } },
                 { "interruptible_greeting", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInterruptibleGreeting = default; _explicitNullProperties?.Remove("interruptible_greeting"); AdditionalData["interruptible_greeting"] = unknown; } else { InterruptibleGreeting = parsed; AdditionalData.Remove("interruptible_greeting"); } } },
                 { "languages", n => { Languages = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguage>(global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguage.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -102,6 +115,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("dtmf_detection", DtmfDetection);
+            writer.WriteCollectionOfPrimitiveValues<string>("events", Events);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible>("interruptible", Interruptible);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible>("interruptible_greeting", InterruptibleGreeting);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguage>("languages", Languages);

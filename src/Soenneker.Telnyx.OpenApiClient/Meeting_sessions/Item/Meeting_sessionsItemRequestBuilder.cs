@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Actions;
 using Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Artifacts;
 using Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Events;
+using Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Meeting;
 using Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Recording_media;
 using Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Recordings;
 using Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Transcript;
@@ -37,6 +38,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item
         public global::Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Events.EventsRequestBuilder Events
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Events.EventsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The meeting property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Meeting.MeetingRequestBuilder Meeting
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Meeting.MeetingRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The recording_media property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Meeting_sessions.Item.Recording_media.Recording_mediaRequestBuilder Recording_media

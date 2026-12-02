@@ -123,7 +123,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Llm_token_gateway.Token_keys.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.TokenKeyResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.TokenKeyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update gateway token key within the authenticated Telnyx account. Foreign and unknown resource IDs return the same 404 response. Omitted fields are preserved. Null clears max_parallel_requests; null resets budget and rate limits to their maximum. A stale If-Match returns 412.
+        /// Update gateway token key within the authenticated Telnyx account. Foreign and unknown resource IDs return the same 404 response. Omitted fields are preserved. Null clears max_budget and max_parallel_requests; null resets rate limits to their maximums. A stale If-Match returns 412.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TokenKeyResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -208,7 +208,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Llm_token_gateway.Token_keys.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update gateway token key within the authenticated Telnyx account. Foreign and unknown resource IDs return the same 404 response. Omitted fields are preserved. Null clears max_parallel_requests; null resets budget and rate limits to their maximum. A stale If-Match returns 412.
+        /// Update gateway token key within the authenticated Telnyx account. Foreign and unknown resource IDs return the same 404 response. Omitted fields are preserved. Null clears max_budget and max_parallel_requests; null resets rate limits to their maximums. A stale If-Match returns 412.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

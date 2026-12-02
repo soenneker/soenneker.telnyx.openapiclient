@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Telnyx.OpenApiClient.Porting.Customer_service_records;
 using Soenneker.Telnyx.OpenApiClient.Porting.Events;
 using Soenneker.Telnyx.OpenApiClient.Porting.Loa_configurations;
 using Soenneker.Telnyx.OpenApiClient.Porting.Reports;
@@ -18,6 +19,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Porting
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PortingRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The customer_service_records property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Porting.Customer_service_records.Customer_service_recordsRequestBuilder Customer_service_records
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Porting.Customer_service_records.Customer_service_recordsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The events property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Porting.Events.EventsRequestBuilder Events
         {

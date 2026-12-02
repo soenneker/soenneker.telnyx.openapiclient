@@ -22,6 +22,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("custom_parameters") is { } nullNodeCustomParameters && nullNodeCustomParameters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomParameters = null;
             if (parseNode.GetChildNode("dtmf_detection") is null) { _explicitNullValueDtmfDetection = default!; _explicitNullProperties?.Remove("dtmf_detection"); }
             else if (parseNode.GetChildNode("dtmf_detection") is { } nullNodeDtmfDetection && nullNodeDtmfDetection.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DtmfDetection = null;
+            if (parseNode.GetChildNode("events") is null) { _explicitNullValueEvents = default!; _explicitNullProperties?.Remove("events"); }
+            else if (parseNode.GetChildNode("events") is { } nullNodeEvents && nullNodeEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Events = null;
             if (parseNode.GetChildNode("greeting") is null) { _explicitNullValueGreeting = default!; _explicitNullProperties?.Remove("greeting"); }
             else if (parseNode.GetChildNode("greeting") is { } nullNodeGreeting && nullNodeGreeting.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Greeting = null;
             if (parseNode.GetChildNode("interruptible") is null) { _explicitNullValueInterruptible = default!; _explicitNullProperties?.Remove("interruptible"); }
@@ -67,6 +69,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Enable DTMF detection for the relay session.</summary>
         public bool? DtmfDetection { get => _explicitNullValueDtmfDetection; set { _explicitNullValueDtmfDetection = value; AdditionalData?.Remove("dtmf_detection"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dtmf_detection"); else _explicitNullProperties?.Remove("dtmf_detection"); } }
         private bool? _explicitNullValueDtmfDetection = default!;
+        /// <summary>An opt-in array of outbound WebSocket message streams to subscribe to. Recognized values are `speaker-events` (sends `agentSpeaking` and `clientSpeaking` messages) and `tokens-played` (sends `tokensPlayed` messages carrying the text just played over text-to-speech). When omitted, none of these messages are sent. Unrecognized values are accepted and ignored. (The TeXML `&lt;ConversationRelay events=&quot;...&quot;&gt;` attribute accepts the equivalent space-separated string, which is normalized to this array.)</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Events { get => _explicitNullValueEvents; set { _explicitNullValueEvents = value; AdditionalData?.Remove("events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("events"); else _explicitNullProperties?.Remove("events"); } }
+        private List<string>? _explicitNullValueEvents = default!;
+#nullable restore
+#else
+        public List<string> Events { get => _explicitNullValueEvents; set { _explicitNullValueEvents = value; AdditionalData?.Remove("events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("events"); else _explicitNullProperties?.Remove("events"); } }
+        private List<string> _explicitNullValueEvents = default!;
+#endif
         /// <summary>Text played when the relay session starts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -133,9 +145,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigStructuredProvider StructuredProvider { get => _explicitNullValueStructuredProvider; set { _explicitNullValueStructuredProvider = value; AdditionalData?.Remove("structured_provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("structured_provider"); else _explicitNullProperties?.Remove("structured_provider"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigStructuredProvider _explicitNullValueStructuredProvider = default!;
 #endif
-        /// <summary>Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. For Conversation Relay, use this field with `transcription_engine_config`; the `transcription` object is not supported.</summary>
+        /// <summary>Engine to use for speech recognition. Legacy values `A` - `Google`, `B` - `Telnyx` are supported for backward compatibility. For Conversation Relay, use this field with `transcription_engine_config`; the `transcription` object is not supported. Any other name is the unique name of a community-registered STT engine: its key goes in `transcription_engine_config.api_key_ref` and its model, if any, in `transcription_engine_config.transcription_model` — see [Community STT engines](/docs/voice/stt/community-engines).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigTranscriptionEngine? TranscriptionEngine { get => _explicitNullValueTranscriptionEngine; set { _explicitNullValueTranscriptionEngine = value; AdditionalData?.Remove("transcription_engine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_engine"); else _explicitNullProperties?.Remove("transcription_engine"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigTranscriptionEngine? _explicitNullValueTranscriptionEngine = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigTranscriptionEngine TranscriptionEngine { get => _explicitNullValueTranscriptionEngine; set { _explicitNullValueTranscriptionEngine = value; AdditionalData?.Remove("transcription_engine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_engine"); else _explicitNullProperties?.Remove("transcription_engine"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigTranscriptionEngine _explicitNullValueTranscriptionEngine = default!;
+#endif
         /// <summary>Engine-specific transcription settings for Conversation Relay. This accepts the same provider-specific options used by the Call Transcription Start command, such as `transcription_model`, without requiring the engine discriminator to be repeated inside this object. With Deepgram Flux (`deepgram/flux`), `interim_results`, `eot_threshold` and `eager_eot_threshold` control the interim prompts and the `eagerEndOfTurn` and `turnResumed` frames sent to your WebSocket server.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -212,10 +231,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "custom_parameters", n => { CustomParameters = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigCustomParametersProperty>(global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigCustomParametersProperty.CreateFromDiscriminatorValue); } },
                 { "dtmf_detection", n => { DtmfDetection = n.GetBoolValue(); } },
+                { "events", n => { Events = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "greeting", n => { Greeting = n.GetStringValue(); } },
                 { "interruptible", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInterruptible = default; _explicitNullProperties?.Remove("interruptible"); AdditionalData["interruptible"] = unknown; } else { Interruptible = parsed; AdditionalData.Remove("interruptible"); } } },
                 { "interruptible_greeting", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInterruptibleGreeting = default; _explicitNullProperties?.Remove("interruptible_greeting"); AdditionalData["interruptible_greeting"] = unknown; } else { InterruptibleGreeting = parsed; AdditionalData.Remove("interruptible_greeting"); } } },
@@ -224,7 +244,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "languages", n => { Languages = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguage>(global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguage.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
                 { "structured_provider", n => { StructuredProvider = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigStructuredProvider>(global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigStructuredProvider.CreateFromDiscriminatorValue); } },
-                { "transcription_engine", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigTranscriptionEngine>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTranscriptionEngine = default; _explicitNullProperties?.Remove("transcription_engine"); AdditionalData["transcription_engine"] = unknown; } else { TranscriptionEngine = parsed; AdditionalData.Remove("transcription_engine"); } } },
+                { "transcription_engine", n => { TranscriptionEngine = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigTranscriptionEngine>(global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigTranscriptionEngine.CreateFromDiscriminatorValue); } },
                 { "transcription_engine_config", n => { TranscriptionEngineConfig = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayTranscriptionEngineConfig>(global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayTranscriptionEngineConfig.CreateFromDiscriminatorValue); } },
                 { "tts_provider", n => { TtsProvider = n.GetStringValue(); } },
                 { "url", n => { Url = n.GetStringValue(); } },
@@ -241,6 +261,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigCustomParametersProperty>("custom_parameters", CustomParameters);
             writer.WriteBoolValue("dtmf_detection", DtmfDetection);
+            writer.WriteCollectionOfPrimitiveValues<string>("events", Events);
             writer.WriteStringValue("greeting", Greeting);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible>("interruptible", Interruptible);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayInterruptible>("interruptible_greeting", InterruptibleGreeting);
@@ -249,7 +270,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayLanguage>("languages", Languages);
             writer.WriteStringValue("provider", Provider);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigStructuredProvider>("structured_provider", StructuredProvider);
-            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigTranscriptionEngine>("transcription_engine", TranscriptionEngine);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayEmbeddedConfigTranscriptionEngine>("transcription_engine", TranscriptionEngine);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.ConversationRelayTranscriptionEngineConfig>("transcription_engine_config", TranscriptionEngineConfig);
             writer.WriteStringValue("tts_provider", TtsProvider);
             writer.WriteStringValue("url", Url);

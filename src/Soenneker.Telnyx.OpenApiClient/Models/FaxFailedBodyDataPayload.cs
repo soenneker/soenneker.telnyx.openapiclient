@@ -68,7 +68,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The direction of the fax.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.Direction? Direction { get => _explicitNullValueDirection; set { _explicitNullValueDirection = value; AdditionalData?.Remove("direction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("direction"); else _explicitNullProperties?.Remove("direction"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.Direction? _explicitNullValueDirection = default!;
-        /// <summary>Customer-facing cause of the fax failure. Mapped from the more granular `internal_failure_reason`.</summary>
+        /// <summary>Customer-facing cause of the fax failure. Mapped from the more granular `internal_failure_reason`. For the possible values, see [Possible failure reasons](https://developers.telnyx.com/docs/programmable-fax/send-a-fax-api#possible-failure-reasons).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? FailureReason { get => _explicitNullValueFailureReason; set { _explicitNullValueFailureReason = value; AdditionalData?.Remove("failure_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failure_reason"); else _explicitNullProperties?.Remove("failure_reason"); } }

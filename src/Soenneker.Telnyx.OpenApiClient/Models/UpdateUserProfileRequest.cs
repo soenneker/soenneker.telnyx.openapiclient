@@ -56,8 +56,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("notify_on_invoice_available") is { } nullNodeNotifyOnInvoiceAvailable && nullNodeNotifyOnInvoiceAvailable.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NotifyOnInvoiceAvailable = null;
             if (parseNode.GetChildNode("notify_on_invoice_payment") is null) { _explicitNullValueNotifyOnInvoicePayment = default!; _explicitNullProperties?.Remove("notify_on_invoice_payment"); }
             else if (parseNode.GetChildNode("notify_on_invoice_payment") is { } nullNodeNotifyOnInvoicePayment && nullNodeNotifyOnInvoicePayment.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NotifyOnInvoicePayment = null;
-            if (parseNode.GetChildNode("npac_user") is null) { _explicitNullValueNpacUser = default!; _explicitNullProperties?.Remove("npac_user"); }
-            else if (parseNode.GetChildNode("npac_user") is { } nullNodeNpacUser && nullNodeNpacUser.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NpacUser = null;
             if (parseNode.GetChildNode("onboarding_build_method") is null) { _explicitNullValueOnboardingBuildMethod = default!; _explicitNullProperties?.Remove("onboarding_build_method"); }
             else if (parseNode.GetChildNode("onboarding_build_method") is { } nullNodeOnboardingBuildMethod && nullNodeOnboardingBuildMethod.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OnboardingBuildMethod = null;
             if (parseNode.GetChildNode("onboarding_industries") is null) { _explicitNullValueOnboardingIndustries = default!; _explicitNullProperties?.Remove("onboarding_industries"); }
@@ -223,9 +221,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Whether to notify the user when an invoice is paid.</summary>
         public bool? NotifyOnInvoicePayment { get => _explicitNullValueNotifyOnInvoicePayment; set { _explicitNullValueNotifyOnInvoicePayment = value; AdditionalData?.Remove("notify_on_invoice_payment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("notify_on_invoice_payment"); else _explicitNullProperties?.Remove("notify_on_invoice_payment"); } }
         private bool? _explicitNullValueNotifyOnInvoicePayment = default!;
-        /// <summary>Whether the user is an NPAC user.</summary>
-        public bool? NpacUser { get => _explicitNullValueNpacUser; set { _explicitNullValueNpacUser = value; AdditionalData?.Remove("npac_user"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("npac_user"); else _explicitNullProperties?.Remove("npac_user"); } }
-        private bool? _explicitNullValueNpacUser = default!;
         /// <summary>Build methods reported during onboarding.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -398,7 +393,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(37)
+            return new Dictionary<string, Action<IParseNode>>(36)
             {
                 { "address_1", n => { Address1 = n.GetStringValue(); } },
                 { "address_2", n => { Address2 = n.GetStringValue(); } },
@@ -419,7 +414,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "low_balance_threshold_amount", n => { LowBalanceThresholdAmount = n.GetDoubleValue(); } },
                 { "notify_on_invoice_available", n => { NotifyOnInvoiceAvailable = n.GetBoolValue(); } },
                 { "notify_on_invoice_payment", n => { NotifyOnInvoicePayment = n.GetBoolValue(); } },
-                { "npac_user", n => { NpacUser = n.GetBoolValue(); } },
                 { "onboarding_build_method", n => { OnboardingBuildMethod = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "onboarding_industries", n => { OnboardingIndustries = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "onboarding_monthly_budget", n => { OnboardingMonthlyBudget = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -465,7 +459,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteDoubleValue("low_balance_threshold_amount", LowBalanceThresholdAmount);
             writer.WriteBoolValue("notify_on_invoice_available", NotifyOnInvoiceAvailable);
             writer.WriteBoolValue("notify_on_invoice_payment", NotifyOnInvoicePayment);
-            writer.WriteBoolValue("npac_user", NpacUser);
             writer.WriteCollectionOfPrimitiveValues<string>("onboarding_build_method", OnboardingBuildMethod);
             writer.WriteCollectionOfPrimitiveValues<string>("onboarding_industries", OnboardingIndustries);
             writer.WriteCollectionOfPrimitiveValues<string>("onboarding_monthly_budget", OnboardingMonthlyBudget);

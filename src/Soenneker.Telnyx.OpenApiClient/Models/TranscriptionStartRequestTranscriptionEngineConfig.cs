@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineAzureConfig"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineDeepgramConfig"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineSonioxConfig"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf1"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf10"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf11"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf12"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf13"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf14"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf2"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf5"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf6"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf7"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf9"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineBuiltInConfig"/>, <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineCommunityConfig"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TranscriptionStartRequestTranscriptionEngineConfig : IComposedTypeWrapper, IParsable
@@ -18,117 +18,21 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineAzureConfig"/></summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineBuiltInConfig"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineAzureConfig? TranscriptionEngineAzureConfig { get; set; }
+        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineBuiltInConfig? TranscriptionEngineBuiltInConfig { get; set; }
 #nullable restore
 #else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineAzureConfig TranscriptionEngineAzureConfig { get; set; }
+        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineBuiltInConfig TranscriptionEngineBuiltInConfig { get; set; }
 #endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineDeepgramConfig"/></summary>
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineCommunityConfig"/></summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineDeepgramConfig? TranscriptionEngineDeepgramConfig { get; set; }
+        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineCommunityConfig? TranscriptionEngineCommunityConfig { get; set; }
 #nullable restore
 #else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineDeepgramConfig TranscriptionEngineDeepgramConfig { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineSonioxConfig"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineSonioxConfig? TranscriptionEngineSonioxConfig { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineSonioxConfig TranscriptionEngineSonioxConfig { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf1"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf1? TranscriptionStartRequestTranscriptionEngineConfigOneOf1 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf1 TranscriptionStartRequestTranscriptionEngineConfigOneOf1 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf10"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf10? TranscriptionStartRequestTranscriptionEngineConfigOneOf10 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf10 TranscriptionStartRequestTranscriptionEngineConfigOneOf10 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf11"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf11? TranscriptionStartRequestTranscriptionEngineConfigOneOf11 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf11 TranscriptionStartRequestTranscriptionEngineConfigOneOf11 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf12"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf12? TranscriptionStartRequestTranscriptionEngineConfigOneOf12 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf12 TranscriptionStartRequestTranscriptionEngineConfigOneOf12 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf13"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf13? TranscriptionStartRequestTranscriptionEngineConfigOneOf13 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf13 TranscriptionStartRequestTranscriptionEngineConfigOneOf13 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf14"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf14? TranscriptionStartRequestTranscriptionEngineConfigOneOf14 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf14 TranscriptionStartRequestTranscriptionEngineConfigOneOf14 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf2"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf2? TranscriptionStartRequestTranscriptionEngineConfigOneOf2 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf2 TranscriptionStartRequestTranscriptionEngineConfigOneOf2 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf5"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf5? TranscriptionStartRequestTranscriptionEngineConfigOneOf5 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf5 TranscriptionStartRequestTranscriptionEngineConfigOneOf5 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf6"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf6? TranscriptionStartRequestTranscriptionEngineConfigOneOf6 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf6 TranscriptionStartRequestTranscriptionEngineConfigOneOf6 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf7"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf7? TranscriptionStartRequestTranscriptionEngineConfigOneOf7 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf7 TranscriptionStartRequestTranscriptionEngineConfigOneOf7 { get; set; }
-#endif
-        /// <summary>Composed type representation for type <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf9"/></summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf9? TranscriptionStartRequestTranscriptionEngineConfigOneOf9 { get; set; }
-#nullable restore
-#else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf9 TranscriptionStartRequestTranscriptionEngineConfigOneOf9 { get; set; }
+        public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineCommunityConfig TranscriptionEngineCommunityConfig { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -138,108 +42,21 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public static global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfig CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            var mappingValue = parseNode.GetChildNode("transcription_model")?.GetStringValue();
             var result = new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfig();
-            if("TranscriptionEngineAzureConfig".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionEngineSonioxConfig".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf1".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf10".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf11".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf12".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf13".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf14".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf2".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf5".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf6".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf7".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
-            else if("TranscriptionStartRequestTranscriptionEngineConfigOneOf9".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
-            {
-                
-            }
+            
+            
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34819(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34869(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34276(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34262(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34874(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34882(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34889(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34414(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34895(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34834(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34839(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34844(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34849(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema34864(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema35221(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema35334(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
-            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
-            bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
-            bool? matchesUnionBranch4 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![4] : (bool?)false;
-            bool? matchesUnionBranch5 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![5] : (bool?)false;
-            bool? matchesUnionBranch6 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![6] : (bool?)false;
-            bool? matchesUnionBranch7 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![7] : (bool?)false;
-            bool? matchesUnionBranch8 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![8] : (bool?)false;
-            bool? matchesUnionBranch9 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![9] : (bool?)false;
-            bool? matchesUnionBranch10 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![10] : (bool?)false;
-            bool? matchesUnionBranch11 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![11] : (bool?)false;
-            bool? matchesUnionBranch12 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![12] : (bool?)false;
-            bool? matchesUnionBranch13 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![13] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
-            if (matchesUnionBranch2 != false) matchingUnionBranches++;
-            if (matchesUnionBranch3 != false) matchingUnionBranches++;
-            if (matchesUnionBranch4 != false) matchingUnionBranches++;
-            if (matchesUnionBranch5 != false) matchingUnionBranches++;
-            if (matchesUnionBranch6 != false) matchingUnionBranches++;
-            if (matchesUnionBranch7 != false) matchingUnionBranches++;
-            if (matchesUnionBranch8 != false) matchingUnionBranches++;
-            if (matchesUnionBranch9 != false) matchingUnionBranches++;
-            if (matchesUnionBranch10 != false) matchingUnionBranches++;
-            if (matchesUnionBranch11 != false) matchingUnionBranches++;
-            if (matchesUnionBranch12 != false) matchingUnionBranches++;
-            if (matchesUnionBranch13 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.TranscriptionEngineAzureConfig == null && result.TranscriptionEngineDeepgramConfig == null && result.TranscriptionEngineSonioxConfig == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf1 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf10 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf11 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf12 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf13 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf14 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf2 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf5 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf6 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf7 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf9 == null;
-            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf1(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf2(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.TranscriptionEngineDeepgramConfig = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineDeepgramConfig(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.TranscriptionEngineAzureConfig = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineAzureConfig(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch4 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf5 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf5(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch5 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf6 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf6(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch6 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf7 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf7(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch7 == true && matchingUnionBranches == 1) result.TranscriptionEngineSonioxConfig = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineSonioxConfig(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch8 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf9 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf9(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch9 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf10 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf10(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch10 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf11 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf11(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch11 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf12 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf12(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch12 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf13 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf13(), parseNode);
-            if (noSelectedUnionBranch && matchesUnionBranch13 == true && matchingUnionBranches == 1) result.TranscriptionStartRequestTranscriptionEngineConfigOneOf14 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf14(), parseNode);
-            if (result.TranscriptionEngineAzureConfig == null && result.TranscriptionEngineDeepgramConfig == null && result.TranscriptionEngineSonioxConfig == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf1 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf10 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf11 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf12 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf13 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf14 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf2 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf5 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf6 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf7 == null && result.TranscriptionStartRequestTranscriptionEngineConfigOneOf9 == null) result.UnrecognizedValue = unionPayload;
+            bool noSelectedUnionBranch = result.TranscriptionEngineBuiltInConfig == null && result.TranscriptionEngineCommunityConfig == null;
+            if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.TranscriptionEngineBuiltInConfig = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineBuiltInConfig(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.TranscriptionEngineCommunityConfig = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineCommunityConfig(), parseNode);
+            if (result.TranscriptionEngineBuiltInConfig == null && result.TranscriptionEngineCommunityConfig == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -250,61 +67,9 @@ return result;
         {
             if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawFields) { var fields = new global::System.Collections.Generic.Dictionary<string, global::System.Action<IParseNode>>(); foreach (var entry in rawFields.GetValue()) fields[entry.Key] = _ => { }; return fields; }
 
-            if(TranscriptionEngineAzureConfig != null)
+            if(TranscriptionEngineBuiltInConfig != null || TranscriptionEngineCommunityConfig != null)
             {
-                return TranscriptionEngineAzureConfig.GetFieldDeserializers();
-            }
-            else if(TranscriptionEngineDeepgramConfig != null)
-            {
-                return TranscriptionEngineDeepgramConfig.GetFieldDeserializers();
-            }
-            else if(TranscriptionEngineSonioxConfig != null)
-            {
-                return TranscriptionEngineSonioxConfig.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf1 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf1.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf10 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf10.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf11 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf11.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf12 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf12.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf13 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf13.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf14 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf14.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf2 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf2.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf5 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf5.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf6 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf6.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf7 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf7.GetFieldDeserializers();
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf9 != null)
-            {
-                return TranscriptionStartRequestTranscriptionEngineConfigOneOf9.GetFieldDeserializers();
+                return ParseNodeHelper.MergeDeserializersForIntersectionWrapper(TranscriptionEngineBuiltInConfig, TranscriptionEngineCommunityConfig);
             }
             return new Dictionary<string, Action<IParseNode>>();
         }
@@ -315,107 +80,15 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (TranscriptionEngineAzureConfig == null && TranscriptionEngineDeepgramConfig == null && TranscriptionEngineSonioxConfig == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf1 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf10 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf11 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf12 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf13 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf14 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf2 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf5 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf6 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf7 == null && TranscriptionStartRequestTranscriptionEngineConfigOneOf9 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (TranscriptionEngineBuiltInConfig == null && TranscriptionEngineCommunityConfig == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
-            if (TranscriptionEngineAzureConfig != null) selectedUnionBranches++;
-            if (TranscriptionEngineDeepgramConfig != null) selectedUnionBranches++;
-            if (TranscriptionEngineSonioxConfig != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf1 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf10 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf11 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf12 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf13 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf14 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf2 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf5 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf6 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf7 != null) selectedUnionBranches++;
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf9 != null) selectedUnionBranches++;
-            if (TranscriptionEngineAzureConfig != null && selectedUnionBranches == 1) { if (TranscriptionEngineAzureConfig is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionEngineAzureConfig); return; }
-            if (TranscriptionEngineSonioxConfig != null && selectedUnionBranches == 1) { if (TranscriptionEngineSonioxConfig is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionEngineSonioxConfig); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf1 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf1); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf10 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf10 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf10); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf11 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf11 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf11); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf12 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf12 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf12); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf13 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf13 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf13); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf14 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf14 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf14); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf2 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf2); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf5 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf5); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf6 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf6); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf7 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf7 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf7); return; }
-            if (TranscriptionStartRequestTranscriptionEngineConfigOneOf9 != null && selectedUnionBranches == 1) { if (TranscriptionStartRequestTranscriptionEngineConfigOneOf9 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf9); return; }
+            if (TranscriptionEngineBuiltInConfig != null) selectedUnionBranches++;
+            if (TranscriptionEngineCommunityConfig != null) selectedUnionBranches++;
+            if (TranscriptionEngineBuiltInConfig != null && selectedUnionBranches == 1) { if (TranscriptionEngineBuiltInConfig is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionEngineBuiltInConfig); return; }
+            if (TranscriptionEngineCommunityConfig != null && selectedUnionBranches == 1) { if (TranscriptionEngineCommunityConfig is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, TranscriptionEngineCommunityConfig); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(TranscriptionEngineAzureConfig != null)
-            {
-                if (TranscriptionEngineAzureConfig is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineAzureConfig>(null, TranscriptionEngineAzureConfig);
-            }
-            else if(TranscriptionEngineDeepgramConfig != null)
-            {
-                if (TranscriptionEngineDeepgramConfig is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineDeepgramConfig>(null, TranscriptionEngineDeepgramConfig);
-            }
-            else if(TranscriptionEngineSonioxConfig != null)
-            {
-                if (TranscriptionEngineSonioxConfig is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineSonioxConfig>(null, TranscriptionEngineSonioxConfig);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf1 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf1>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf1);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf10 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf10 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf10>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf10);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf11 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf11 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf11>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf11);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf12 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf12 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf12>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf12);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf13 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf13 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf13>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf13);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf14 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf14 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf14>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf14);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf2 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf2 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf2>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf2);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf5 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf5 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf5>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf5);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf6 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf6 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf6>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf6);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf7 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf7 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf7>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf7);
-            }
-            else if(TranscriptionStartRequestTranscriptionEngineConfigOneOf9 != null)
-            {
-                if (TranscriptionStartRequestTranscriptionEngineConfigOneOf9 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
-                writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionStartRequestTranscriptionEngineConfigOneOf9>(null, TranscriptionStartRequestTranscriptionEngineConfigOneOf9);
-            }
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionEngineBuiltInConfig>(null, TranscriptionEngineBuiltInConfig, TranscriptionEngineCommunityConfig);
         }
     }
 }

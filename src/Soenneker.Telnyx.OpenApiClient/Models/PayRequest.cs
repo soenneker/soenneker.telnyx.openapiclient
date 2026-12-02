@@ -98,11 +98,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string ConnectorName { get => _explicitNullValueConnectorName; set { _explicitNullValueConnectorName = value; AdditionalData?.Remove("connector_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connector_name"); else _explicitNullProperties?.Remove("connector_name"); } }
         private string _explicitNullValueConnectorName = default!;
 #endif
-        /// <summary>Currency used for the transaction. Pay currently supports USD only.</summary>
+        /// <summary>ISO 4217 alphabetic currency code for the transaction, in upper or lower case. Pay accepts every code in ISO 4217 List One, including fund codes, except codes without a minor unit (precious metals, SDR, bond-market units, `XTS`, and `XXX`). Pay does not check whether the payment processor supports the currency; the processor rejects unsupported currencies.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Currency { get => _explicitNullValueCurrency; set { _explicitNullValueCurrency = value; AdditionalData?.Remove("currency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currency"); else _explicitNullProperties?.Remove("currency"); } }
         private string? _explicitNullValueCurrency = default!;
 #nullable restore
+#else
+        public string Currency { get => _explicitNullValueCurrency; set { _explicitNullValueCurrency = value; AdditionalData?.Remove("currency"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("currency"); else _explicitNullProperties?.Remove("currency"); } }
+        private string _explicitNullValueCurrency = default!;
+#endif
         /// <summary>Optional description forwarded with the payment transaction.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -238,6 +243,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         {
             AdditionalData = new Dictionary<string, object>();
             ConnectorName = "Default";
+            Currency = "USD";
             InterDigitTimeoutMillis = 5000;
             Language = "en-US";
             MaxAttempts = 3;

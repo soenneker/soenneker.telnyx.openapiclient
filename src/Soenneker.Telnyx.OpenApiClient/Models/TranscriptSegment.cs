@@ -21,6 +21,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("confidence") is { } nullNodeConfidence && nullNodeConfidence.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Confidence = null;
             if (parseNode.GetChildNode("occurred_at") is null) { _explicitNullValueOccurredAt = default!; _explicitNullProperties?.Remove("occurred_at"); }
             else if (parseNode.GetChildNode("occurred_at") is { } nullNodeOccurredAt && nullNodeOccurredAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OccurredAt = null;
+            if (parseNode.GetChildNode("participant_id") is null) { _explicitNullValueParticipantId = default!; _explicitNullProperties?.Remove("participant_id"); }
+            else if (parseNode.GetChildNode("participant_id") is { } nullNodeParticipantId && nullNodeParticipantId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ParticipantId = null;
             if (parseNode.GetChildNode("relative_ts") is null) { _explicitNullValueRelativeTs = default!; _explicitNullProperties?.Remove("relative_ts"); }
             else if (parseNode.GetChildNode("relative_ts") is { } nullNodeRelativeTs && nullNodeRelativeTs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RelativeTs = null;
             if (parseNode.GetChildNode("seq") is null) { _explicitNullValueSeq = default!; _explicitNullProperties?.Remove("seq"); }
@@ -37,6 +39,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The occurred_at property</summary>
         public DateTimeOffset? OccurredAt { get => _explicitNullValueOccurredAt; set { _explicitNullValueOccurredAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("occurred_at"); else _explicitNullProperties?.Remove("occurred_at"); } }
         private DateTimeOffset? _explicitNullValueOccurredAt = default!;
+        /// <summary>ID of the participant who spoke. Matches `participants[].id` on the meeting details operation. Null when the speaker is unknown, for the bot&apos;s own speech, and for segments stored before this field was introduced.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ParticipantId { get => _explicitNullValueParticipantId; set { _explicitNullValueParticipantId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("participant_id"); else _explicitNullProperties?.Remove("participant_id"); } }
+        private string? _explicitNullValueParticipantId = default!;
+#nullable restore
+#else
+        public string ParticipantId { get => _explicitNullValueParticipantId; set { _explicitNullValueParticipantId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("participant_id"); else _explicitNullProperties?.Remove("participant_id"); } }
+        private string _explicitNullValueParticipantId = default!;
+#endif
         /// <summary>The relative_ts property</summary>
         public double? RelativeTs { get => _explicitNullValueRelativeTs; set { _explicitNullValueRelativeTs = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("relative_ts"); else _explicitNullProperties?.Remove("relative_ts"); } }
         private double? _explicitNullValueRelativeTs = default!;
@@ -79,10 +91,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "confidence", n => { Confidence = n.GetDoubleValue(); } },
                 { "occurred_at", n => { OccurredAt = n.GetDateTimeOffsetValue(); } },
+                { "participant_id", n => { ParticipantId = n.GetStringValue(); } },
                 { "relative_ts", n => { RelativeTs = n.GetDoubleValue(); } },
                 { "seq", n => { Seq = n.GetIntValue(); } },
                 { "speaker_label", n => { SpeakerLabel = n.GetStringValue(); } },
@@ -98,6 +111,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("confidence", Confidence);
             writer.WriteDateTimeOffsetValue("occurred_at", OccurredAt);
+            writer.WriteStringValue("participant_id", ParticipantId);
             writer.WriteDoubleValue("relative_ts", RelativeTs);
             writer.WriteIntValue("seq", Seq);
             writer.WriteStringValue("speaker_label", SpeakerLabel);

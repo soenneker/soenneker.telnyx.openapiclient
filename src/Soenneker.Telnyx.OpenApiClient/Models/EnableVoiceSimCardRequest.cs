@@ -23,7 +23,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type &lt;code&gt;mobile_voice&lt;/code&gt;. If omitted, voice is enabled without a connection association.</summary>
+        /// <summary>The identifier of the Mobile Voice Connection to associate with this SIM card. The connection must be owned by the same user and of type &lt;code&gt;mobile_voice&lt;/code&gt;. If omitted, a default Mobile Voice Connection is created and assigned automatically.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ConnectionId { get => _explicitNullValueConnectionId; set { _explicitNullValueConnectionId = value; AdditionalData?.Remove("connection_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("connection_id"); else _explicitNullProperties?.Remove("connection_id"); } }

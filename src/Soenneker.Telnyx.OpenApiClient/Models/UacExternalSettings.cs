@@ -30,6 +30,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("password") is { } nullNodePassword && nullNodePassword.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Password = null;
             if (parseNode.GetChildNode("proxy") is null) { _explicitNullValueProxy = default!; _explicitNullProperties?.Remove("proxy"); }
             else if (parseNode.GetChildNode("proxy") is { } nullNodeProxy && nullNodeProxy.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Proxy = null;
+            if (parseNode.GetChildNode("secure_media") is null) { _explicitNullValueSecureMedia = default!; _explicitNullProperties?.Remove("secure_media"); }
+            else if (parseNode.GetChildNode("secure_media") is { } nullNodeSecureMedia && nullNodeSecureMedia.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SecureMedia = null;
             if (parseNode.GetChildNode("transport") is null) { _explicitNullValueTransport = default!; _explicitNullProperties?.Remove("transport"); }
             else if (parseNode.GetChildNode("transport") is { } nullNodeTransport && nullNodeTransport.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Transport = null;
             if (parseNode.GetChildNode("user_agent") is null) { _explicitNullValueUserAgent = default!; _explicitNullProperties?.Remove("user_agent"); }
@@ -93,6 +95,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Proxy { get => _explicitNullValueProxy; set { _explicitNullValueProxy = value; AdditionalData?.Remove("proxy"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("proxy"); else _explicitNullProperties?.Remove("proxy"); } }
         private string _explicitNullValueProxy = default!;
 #endif
+        /// <summary>Controls media encryption for calls from Telnyx to the external PBX. auto follows the SIP transport: SRTP with TLS, plain RTP with UDP or TCP. always requires SRTP on any transport. never uses plain RTP on any transport, including TLS. This does not change SIP signaling transport or PBX-to-Telnyx media behavior. Omit on update to preserve the saved value; send auto to restore transport-based behavior. Null and values outside the enum are rejected.</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Models.UacExternalSettingsSecureMedia? SecureMedia { get => _explicitNullValueSecureMedia; set { _explicitNullValueSecureMedia = value; AdditionalData?.Remove("secure_media"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("secure_media"); else _explicitNullProperties?.Remove("secure_media"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.UacExternalSettingsSecureMedia? _explicitNullValueSecureMedia = default!;
         /// <summary>The transport protocol used for SIP signaling when communicating with the external SIP peer. One of UDP, TLS, or TCP.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -146,7 +151,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "auth_username", n => { AuthUsername = n.GetStringValue(); } },
                 { "expiration_sec", n => { ExpirationSec = n.GetIntValue(); } },
@@ -154,6 +159,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "outbound_proxy", n => { OutboundProxy = n.GetStringValue(); } },
                 { "password", n => { Password = n.GetStringValue(); } },
                 { "proxy", n => { Proxy = n.GetStringValue(); } },
+                { "secure_media", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.UacExternalSettingsSecureMedia>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSecureMedia = default; _explicitNullProperties?.Remove("secure_media"); AdditionalData["secure_media"] = unknown; } else { SecureMedia = parsed; AdditionalData.Remove("secure_media"); } } },
                 { "transport", n => { Transport = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.UacExternalSettingsTransport>(global::Soenneker.Telnyx.OpenApiClient.Models.UacExternalSettingsTransport.CreateFromDiscriminatorValue); } },
                 { "user_agent", n => { UserAgent = n.GetStringValue(); } },
                 { "username", n => { Username = n.GetStringValue(); } },
@@ -172,6 +178,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteStringValue("outbound_proxy", OutboundProxy);
             writer.WriteStringValue("password", Password);
             writer.WriteStringValue("proxy", Proxy);
+            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.UacExternalSettingsSecureMedia>("secure_media", SecureMedia);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.UacExternalSettingsTransport>("transport", Transport);
             writer.WriteStringValue("user_agent", UserAgent);
             writer.WriteStringValue("username", Username);

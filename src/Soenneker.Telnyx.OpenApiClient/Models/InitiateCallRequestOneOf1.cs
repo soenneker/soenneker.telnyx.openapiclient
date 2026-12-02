@@ -93,6 +93,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("RecordingTimeout") is { } nullNodeRecordingTimeout && nullNodeRecordingTimeout.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecordingTimeout = null;
             if (parseNode.GetChildNode("RecordingTrack") is null) { _explicitNullValueRecordingTrack = default!; _explicitNullProperties?.Remove("RecordingTrack"); }
             else if (parseNode.GetChildNode("RecordingTrack") is { } nullNodeRecordingTrack && nullNodeRecordingTrack.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecordingTrack = null;
+            if (parseNode.GetChildNode("SendDigits") is null) { _explicitNullValueSendDigits = default!; _explicitNullProperties?.Remove("SendDigits"); }
+            else if (parseNode.GetChildNode("SendDigits") is { } nullNodeSendDigits && nullNodeSendDigits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SendDigits = null;
             if (parseNode.GetChildNode("SendRecordingUrl") is null) { _explicitNullValueSendRecordingUrl = default!; _explicitNullProperties?.Remove("SendRecordingUrl"); }
             else if (parseNode.GetChildNode("SendRecordingUrl") is { } nullNodeSendRecordingUrl && nullNodeSendRecordingUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SendRecordingUrl = null;
             if (parseNode.GetChildNode("SipAuthPassword") is null) { _explicitNullValueSipAuthPassword = default!; _explicitNullProperties?.Remove("SipAuthPassword"); }
@@ -336,6 +338,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The audio track to record for the call. The default is `both`.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.InitiateCallRequestRecordingTrack? RecordingTrack { get => _explicitNullValueRecordingTrack; set { _explicitNullValueRecordingTrack = value; AdditionalData?.Remove("RecordingTrack"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("RecordingTrack"); else _explicitNullProperties?.Remove("RecordingTrack"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.InitiateCallRequestRecordingTrack? _explicitNullValueRecordingTrack = default!;
+        /// <summary>DTMF digits to send automatically after the called party answers, e.g. to reach an extension behind an IVR. Allowed characters: `0-9`, `A-D`, `w` (0.5s pause), `W` (1s pause), `*`, `#`. Maximum 64 characters.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SendDigits { get => _explicitNullValueSendDigits; set { _explicitNullValueSendDigits = value; AdditionalData?.Remove("SendDigits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("SendDigits"); else _explicitNullProperties?.Remove("SendDigits"); } }
+        private string? _explicitNullValueSendDigits = default!;
+#nullable restore
+#else
+        public string SendDigits { get => _explicitNullValueSendDigits; set { _explicitNullValueSendDigits = value; AdditionalData?.Remove("SendDigits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("SendDigits"); else _explicitNullProperties?.Remove("SendDigits"); } }
+        private string _explicitNullValueSendDigits = default!;
+#endif
         /// <summary>Whether to send RecordingUrl in webhooks.</summary>
         public bool? SendRecordingUrl { get => _explicitNullValueSendRecordingUrl; set { _explicitNullValueSendRecordingUrl = value; AdditionalData?.Remove("SendRecordingUrl"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("SendRecordingUrl"); else _explicitNullProperties?.Remove("SendRecordingUrl"); } }
         private bool? _explicitNullValueSendRecordingUrl = default!;
@@ -515,7 +527,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(62)
+            return new Dictionary<string, Action<IParseNode>>(63)
             {
                 { "ApplicationSid", n => { ApplicationSid = n.GetStringValue(); } },
                 { "AsyncAmd", n => { AsyncAmd = n.GetBoolValue(); } },
@@ -555,6 +567,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "RecordingStatusCallbackMethod", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.InitiateCallRequestRecordingStatusCallbackMethod>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRecordingStatusCallbackMethod = default; _explicitNullProperties?.Remove("RecordingStatusCallbackMethod"); AdditionalData["RecordingStatusCallbackMethod"] = unknown; } else { RecordingStatusCallbackMethod = parsed; AdditionalData.Remove("RecordingStatusCallbackMethod"); } } },
                 { "RecordingTimeout", n => { RecordingTimeout = n.GetIntValue(); } },
                 { "RecordingTrack", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.InitiateCallRequestRecordingTrack>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRecordingTrack = default; _explicitNullProperties?.Remove("RecordingTrack"); AdditionalData["RecordingTrack"] = unknown; } else { RecordingTrack = parsed; AdditionalData.Remove("RecordingTrack"); } } },
+                { "SendDigits", n => { SendDigits = n.GetStringValue(); } },
                 { "SendRecordingUrl", n => { SendRecordingUrl = n.GetBoolValue(); } },
                 { "SipAuthPassword", n => { SipAuthPassword = n.GetStringValue(); } },
                 { "SipAuthUsername", n => { SipAuthUsername = n.GetStringValue(); } },
@@ -626,6 +639,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.InitiateCallRequestRecordingStatusCallbackMethod>("RecordingStatusCallbackMethod", RecordingStatusCallbackMethod);
             writer.WriteIntValue("RecordingTimeout", RecordingTimeout);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.InitiateCallRequestRecordingTrack>("RecordingTrack", RecordingTrack);
+            writer.WriteStringValue("SendDigits", SendDigits);
             writer.WriteBoolValue("SendRecordingUrl", SendRecordingUrl);
             writer.WriteStringValue("SipAuthPassword", SipAuthPassword);
             writer.WriteStringValue("SipAuthUsername", SipAuthUsername);

@@ -98,7 +98,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The id property</summary>
         public Guid? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private Guid? _explicitNullValueId = default!;
-        /// <summary>Stored key limit; set to the maximum when the key was written without one (on a blocked key, null is kept until the key is unblocked).</summary>
+        /// <summary>Stored individual key budget; null means no individual cap. The current gateway budget still applies. Existing explicit budgets are preserved.</summary>
         public double? MaxBudget { get => _explicitNullValueMaxBudget; set { _explicitNullValueMaxBudget = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_budget"); else _explicitNullProperties?.Remove("max_budget"); } }
         private double? _explicitNullValueMaxBudget = default!;
         /// <summary>Optional maximum concurrent reserved/dispatched cache misses across replicas. Null means no concurrency cap. Cache hits do not consume slots; unknown usage retains its budget hold without a slot.</summary>

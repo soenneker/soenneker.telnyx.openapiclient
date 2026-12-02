@@ -26,7 +26,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Languages accepted on this service surface, in the provider&apos;s native code format. `auto` indicates the provider performs language detection.</summary>
+        /// <summary>Languages accepted on this service surface, in the provider&apos;s native code format. `auto` indicates the provider performs language detection. For a community engine&apos;s model that lists no languages, the array is empty: the engine accepts any language code.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Languages { get => _explicitNullValueLanguages; set { _explicitNullValueLanguages = value; AdditionalData?.Remove("languages"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("languages"); else _explicitNullProperties?.Remove("languages"); } }

@@ -66,6 +66,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
             if (parseNode.GetChildNode("status_detail") is null) { _explicitNullValueStatusDetail = default!; _explicitNullProperties?.Remove("status_detail"); }
             else if (parseNode.GetChildNode("status_detail") is { } nullNodeStatusDetail && nullNodeStatusDetail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StatusDetail = null;
+            if (parseNode.GetChildNode("title") is null) { _explicitNullValueTitle = default!; _explicitNullProperties?.Remove("title"); }
+            else if (parseNode.GetChildNode("title") is { } nullNodeTitle && nullNodeTitle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Title = null;
+            if (parseNode.GetChildNode("title_source") is null) { _explicitNullValueTitleSource = default!; _explicitNullProperties?.Remove("title_source"); }
+            else if (parseNode.GetChildNode("title_source") is { } nullNodeTitleSource && nullNodeTitleSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TitleSource = null;
             if (parseNode.GetChildNode("transcript_deleted_at") is null) { _explicitNullValueTranscriptDeletedAt = default!; _explicitNullProperties?.Remove("transcript_deleted_at"); }
             else if (parseNode.GetChildNode("transcript_deleted_at") is { } nullNodeTranscriptDeletedAt && nullNodeTranscriptDeletedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TranscriptDeletedAt = null;
             if (parseNode.GetChildNode("updated_at") is null) { _explicitNullValueUpdatedAt = default!; _explicitNullProperties?.Remove("updated_at"); }
@@ -237,6 +241,26 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string StatusDetail { get => _explicitNullValueStatusDetail; set { _explicitNullValueStatusDetail = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_detail"); else _explicitNullProperties?.Remove("status_detail"); } }
         private string _explicitNullValueStatusDetail = default!;
 #endif
+        /// <summary>Meeting title, or null when none is known. A title read from the meeting is stored shortly after the bot joins, so it can be null on earlier reads.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
+        private string? _explicitNullValueTitle = default!;
+#nullable restore
+#else
+        public string Title { get => _explicitNullValueTitle; set { _explicitNullValueTitle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title"); else _explicitNullProperties?.Remove("title"); } }
+        private string _explicitNullValueTitle = default!;
+#endif
+        /// <summary>Where `title` came from. `calendar` is the title of the calendar event the session was scheduled from. `meeting` is the title the meeting showed the bot after it joined, which can be a generic platform title. Null when `title` is null.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionTitleSource? TitleSource { get => _explicitNullValueTitleSource; set { _explicitNullValueTitleSource = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title_source"); else _explicitNullProperties?.Remove("title_source"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionTitleSource? _explicitNullValueTitleSource = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionTitleSource TitleSource { get => _explicitNullValueTitleSource; set { _explicitNullValueTitleSource = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("title_source"); else _explicitNullProperties?.Remove("title_source"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionTitleSource _explicitNullValueTitleSource = default!;
+#endif
         /// <summary>When the transcript was deleted with DELETE /meeting_sessions/{id}/transcript. Present only after the transcript has been deleted.</summary>
         public DateTimeOffset? TranscriptDeletedAt { get => _explicitNullValueTranscriptDeletedAt; set { _explicitNullValueTranscriptDeletedAt = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcript_deleted_at"); else _explicitNullProperties?.Remove("transcript_deleted_at"); } }
         private DateTimeOffset? _explicitNullValueTranscriptDeletedAt = default!;
@@ -269,7 +293,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(27)
+            return new Dictionary<string, Action<IParseNode>>(29)
             {
                 { "account_id", n => { AccountId = n.GetStringValue(); } },
                 { "assistant", n => { Assistant = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionAssistantComposed>(global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionAssistantComposed.CreateFromDiscriminatorValue); } },
@@ -295,6 +319,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "remote_state_observed_at", n => { RemoteStateObservedAt = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { Status = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionStatus>(); } },
                 { "status_detail", n => { StatusDetail = n.GetStringValue(); } },
+                { "title", n => { Title = n.GetStringValue(); } },
+                { "title_source", n => { TitleSource = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionTitleSource>(global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionTitleSource.CreateFromDiscriminatorValue); } },
                 { "transcript_deleted_at", n => { TranscriptDeletedAt = n.GetDateTimeOffsetValue(); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
                 { "webhook_url", n => { WebhookUrl = n.GetStringValue(); } },
@@ -331,6 +357,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteDateTimeOffsetValue("remote_state_observed_at", RemoteStateObservedAt);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionStatus>("status", Status);
             writer.WriteStringValue("status_detail", StatusDetail);
+            writer.WriteStringValue("title", Title);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MeetingSessionTitleSource>("title_source", TitleSource);
             writer.WriteDateTimeOffsetValue("transcript_deleted_at", TranscriptDeletedAt);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
             writer.WriteStringValue("webhook_url", WebhookUrl);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

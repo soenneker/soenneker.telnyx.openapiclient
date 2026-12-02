@@ -18,6 +18,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("community") is null) { _explicitNullValueCommunity = default!; _explicitNullProperties?.Remove("community"); }
+            else if (parseNode.GetChildNode("community") is { } nullNodeCommunity && nullNodeCommunity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Community = null;
             if (parseNode.GetChildNode("hosted") is null) { _explicitNullValueHosted = default!; _explicitNullProperties?.Remove("hosted"); }
             else if (parseNode.GetChildNode("hosted") is { } nullNodeHosted && nullNodeHosted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hosted = null;
             if (parseNode.GetChildNode("model") is null) { _explicitNullValueModel = default!; _explicitNullProperties?.Remove("model"); }
@@ -30,10 +32,13 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided by a third-party vendor (`false`).</summary>
+        /// <summary>Whether this entry is a community STT engine (`true`), registered by a Telnyx customer, rather than a built-in provider (`false`). Your organization&apos;s own engines are listed in every status they can be used in, drafts included.</summary>
+        public bool? Community { get => _explicitNullValueCommunity; set { _explicitNullValueCommunity = value; AdditionalData?.Remove("community"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("community"); else _explicitNullProperties?.Remove("community"); } }
+        private bool? _explicitNullValueCommunity = default!;
+        /// <summary>Whether this model runs on Telnyx-hosted infrastructure (`true`) or is provided by a third-party vendor or a community engine (`false`).</summary>
         public bool? Hosted { get => _explicitNullValueHosted; set { _explicitNullValueHosted = value; AdditionalData?.Remove("hosted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hosted"); else _explicitNullProperties?.Remove("hosted"); } }
         private bool? _explicitNullValueHosted = default!;
-        /// <summary>Provider-scoped model name.</summary>
+        /// <summary>Provider-scoped model name, `&lt;provider&gt;/&lt;model&gt;`. For a community engine, `&lt;engine&gt;/&lt;model&gt;`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
@@ -43,7 +48,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Model { get => _explicitNullValueModel; set { _explicitNullValueModel = value; AdditionalData?.Remove("model"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("model"); else _explicitNullProperties?.Remove("model"); } }
         private string _explicitNullValueModel = default!;
 #endif
-        /// <summary>STT provider name.</summary>
+        /// <summary>STT provider name: a built-in provider, or a community engine&apos;s registered name.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; AdditionalData?.Remove("provider"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
@@ -86,8 +91,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
+                { "community", n => { Community = n.GetBoolValue(); } },
                 { "hosted", n => { Hosted = n.GetBoolValue(); } },
                 { "model", n => { Model = n.GetStringValue(); } },
                 { "provider", n => { Provider = n.GetStringValue(); } },
@@ -101,6 +107,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteBoolValue("community", Community);
             writer.WriteBoolValue("hosted", Hosted);
             writer.WriteStringValue("model", Model);
             writer.WriteStringValue("provider", Provider);

@@ -7,10 +7,11 @@ using System.IO;
 using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
+    /// <summary>
+    /// The call forwarding settings for this mobile phone number. Call forwarding is the same feature as on SIP trunking phone numbers.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class MobilePhoneNumberUpdateCallForwarding : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -27,13 +28,13 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>The call_forwarding_enabled property</summary>
+        /// <summary>Indicates whether call forwarding is enabled for this number. Call forwarding takes effect when forwards_to and forwarding_type are set.</summary>
         public bool? CallForwardingEnabled { get => _explicitNullValueCallForwardingEnabled; set { _explicitNullValueCallForwardingEnabled = value; AdditionalData?.Remove("call_forwarding_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("call_forwarding_enabled"); else _explicitNullProperties?.Remove("call_forwarding_enabled"); } }
         private bool? _explicitNullValueCallForwardingEnabled = default!;
-        /// <summary>The forwarding_type property</summary>
+        /// <summary>Call forwarding type. &apos;forwards_to&apos; must be set for this to have an effect.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCallForwardingForwardingType? ForwardingType { get => _explicitNullValueForwardingType; set { _explicitNullValueForwardingType = value; AdditionalData?.Remove("forwarding_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forwarding_type"); else _explicitNullProperties?.Remove("forwarding_type"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCallForwardingForwardingType? _explicitNullValueForwardingType = default!;
-        /// <summary>The forwards_to property</summary>
+        /// <summary>The phone number to which inbound calls to this number are forwarded. Inbound calls will not be forwarded if this field is left blank. If set, must be a +E.164-formatted phone number.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ForwardsTo { get => _explicitNullValueForwardsTo; set { _explicitNullValueForwardsTo = value; AdditionalData?.Remove("forwards_to"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("forwards_to"); else _explicitNullProperties?.Remove("forwards_to"); } }
