@@ -58,6 +58,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("regions") is { } nullNodeRegions && nullNodeRegions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Regions = null;
             if (parseNode.GetChildNode("service_tiers") is null) { _explicitNullValueServiceTiers = default!; _explicitNullProperties?.Remove("service_tiers"); }
             else if (parseNode.GetChildNode("service_tiers") is { } nullNodeServiceTiers && nullNodeServiceTiers.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ServiceTiers = null;
+            if (parseNode.GetChildNode("supported_reasoning_efforts") is null) { _explicitNullValueSupportedReasoningEfforts = default!; _explicitNullProperties?.Remove("supported_reasoning_efforts"); }
+            else if (parseNode.GetChildNode("supported_reasoning_efforts") is { } nullNodeSupportedReasoningEfforts && nullNodeSupportedReasoningEfforts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SupportedReasoningEfforts = null;
             if (parseNode.GetChildNode("task") is null) { _explicitNullValueTask = default!; _explicitNullProperties?.Remove("task"); }
             else if (parseNode.GetChildNode("task") is { } nullNodeTask && nullNodeTask.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Task = null;
             if (parseNode.GetChildNode("tier") is null) { _explicitNullValueTier = default!; _explicitNullProperties?.Remove("tier"); }
@@ -210,6 +212,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public List<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataServiceTiersItem?> ServiceTiers { get => _explicitNullValueServiceTiers; set { _explicitNullValueServiceTiers = value; AdditionalData?.Remove("service_tiers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_tiers"); else _explicitNullProperties?.Remove("service_tiers"); } }
         private List<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataServiceTiersItem?> _explicitNullValueServiceTiers = default!;
 #endif
+        /// <summary>Reasoning-effort values this reasoning model accepts on Chat Completions and Responses (`reasoning.effort`). Use one of these values as `reasoning_effort`; any other value is rejected with a `400` error naming the value and the supported set. This field is omitted for models that do not reason.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataSupportedReasoningEffortsItem?>? SupportedReasoningEfforts { get => _explicitNullValueSupportedReasoningEfforts; set { _explicitNullValueSupportedReasoningEfforts = value; AdditionalData?.Remove("supported_reasoning_efforts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supported_reasoning_efforts"); else _explicitNullProperties?.Remove("supported_reasoning_efforts"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataSupportedReasoningEffortsItem?>? _explicitNullValueSupportedReasoningEfforts = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataSupportedReasoningEffortsItem?> SupportedReasoningEfforts { get => _explicitNullValueSupportedReasoningEfforts; set { _explicitNullValueSupportedReasoningEfforts = value; AdditionalData?.Remove("supported_reasoning_efforts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supported_reasoning_efforts"); else _explicitNullProperties?.Remove("supported_reasoning_efforts"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataSupportedReasoningEffortsItem?> _explicitNullValueSupportedReasoningEfforts = default!;
+#endif
         /// <summary>Primary task the model is intended for, e.g. `text-generation`, `audio-text-to-text`, `feature-extraction` (embeddings).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -252,7 +264,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(22)
+            return new Dictionary<string, Action<IParseNode>>(23)
             {
                 { "base_model", n => { BaseModel = n.GetStringValue(); } },
                 { "beta", n => { Beta = n.GetBoolValue(); } },
@@ -274,6 +286,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "recommended_for_assistants", n => { RecommendedForAssistants = n.GetBoolValue(); } },
                 { "regions", n => { Regions = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "service_tiers", n => { ServiceTiers = n.GetCollectionOfEnumValues<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataServiceTiersItem>()?.AsList(); } },
+                { "supported_reasoning_efforts", n => { SupportedReasoningEfforts = n.GetCollectionOfEnumValues<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataSupportedReasoningEffortsItem>()?.AsList(); } },
                 { "task", n => { Task = n.GetStringValue(); } },
                 { "tier", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataTier>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTier = default; _explicitNullProperties?.Remove("tier"); AdditionalData["tier"] = unknown; } else { Tier = parsed; AdditionalData.Remove("tier"); } } },
             };
@@ -305,6 +318,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteBoolValue("recommended_for_assistants", RecommendedForAssistants);
             writer.WriteCollectionOfPrimitiveValues<string>("regions", Regions);
             writer.WriteCollectionOfEnumValues<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataServiceTiersItem>("service_tiers", ServiceTiers);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataSupportedReasoningEffortsItem>("supported_reasoning_efforts", SupportedReasoningEfforts);
             writer.WriteStringValue("task", Task);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ModelMetadataTier>("tier", Tier);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

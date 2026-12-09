@@ -90,12 +90,12 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The regulatory_requirements property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderPhoneNumberRegulatoryRequirementsItem>? RegulatoryRequirements { get => _explicitNullValueRegulatoryRequirements; set { _explicitNullValueRegulatoryRequirements = value; AdditionalData?.Remove("regulatory_requirements"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regulatory_requirements"); else _explicitNullProperties?.Remove("regulatory_requirements"); } }
-        private List<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderPhoneNumberRegulatoryRequirementsItem>? _explicitNullValueRegulatoryRequirements = default!;
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderRegulatoryRequirementWithValue>? RegulatoryRequirements { get => _explicitNullValueRegulatoryRequirements; set { _explicitNullValueRegulatoryRequirements = value; AdditionalData?.Remove("regulatory_requirements"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regulatory_requirements"); else _explicitNullProperties?.Remove("regulatory_requirements"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderRegulatoryRequirementWithValue>? _explicitNullValueRegulatoryRequirements = default!;
 #nullable restore
 #else
-        public List<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderPhoneNumberRegulatoryRequirementsItem> RegulatoryRequirements { get => _explicitNullValueRegulatoryRequirements; set { _explicitNullValueRegulatoryRequirements = value; AdditionalData?.Remove("regulatory_requirements"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regulatory_requirements"); else _explicitNullProperties?.Remove("regulatory_requirements"); } }
-        private List<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderPhoneNumberRegulatoryRequirementsItem> _explicitNullValueRegulatoryRequirements = default!;
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderRegulatoryRequirementWithValue> RegulatoryRequirements { get => _explicitNullValueRegulatoryRequirements; set { _explicitNullValueRegulatoryRequirements = value; AdditionalData?.Remove("regulatory_requirements"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("regulatory_requirements"); else _explicitNullProperties?.Remove("regulatory_requirements"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderRegulatoryRequirementWithValue> _explicitNullValueRegulatoryRequirements = default!;
 #endif
         /// <summary>The requirements_met property</summary>
         public bool? RequirementsMet { get => _explicitNullValueRequirementsMet; set { _explicitNullValueRequirementsMet = value; AdditionalData?.Remove("requirements_met"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("requirements_met"); else _explicitNullProperties?.Remove("requirements_met"); } }
@@ -151,7 +151,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "phone_number", n => { PhoneNumber = n.GetStringValue(); } },
                 { "phone_number_type", n => { PhoneNumberType = n.GetStringValue(); } },
                 { "record_type", n => { RecordType = n.GetStringValue(); } },
-                { "regulatory_requirements", n => { RegulatoryRequirements = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderPhoneNumberRegulatoryRequirementsItem>(global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderPhoneNumberRegulatoryRequirementsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "regulatory_requirements", n => { RegulatoryRequirements = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderRegulatoryRequirementWithValue>(global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderRegulatoryRequirementWithValue.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "requirements_met", n => { RequirementsMet = n.GetBoolValue(); } },
                 { "requirements_status", n => { RequirementsStatus = n.GetStringValue(); } },
                 { "status", n => { Status = n.GetStringValue(); } },
@@ -170,7 +170,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteStringValue("phone_number", PhoneNumber);
             writer.WriteStringValue("phone_number_type", PhoneNumberType);
             writer.WriteStringValue("record_type", RecordType);
-            writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderPhoneNumberRegulatoryRequirementsItem>("regulatory_requirements", RegulatoryRequirements);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.SubNumberOrderRegulatoryRequirementWithValue>("regulatory_requirements", RegulatoryRequirements);
             writer.WriteBoolValue("requirements_met", RequirementsMet);
             writer.WriteStringValue("requirements_status", RequirementsStatus);
             writer.WriteStringValue("status", Status);

@@ -6,6 +6,7 @@ using Microsoft.Kiota.Abstractions;
 using Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item.ConversationsInsights;
 using Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item.Message;
 using Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item.Messages;
+using Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item.Quality;
 using Soenneker.Telnyx.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -34,6 +35,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item
         public global::Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item.Messages.MessagesRequestBuilder Messages
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item.Messages.MessagesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The quality property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item.Quality.QualityRequestBuilder Quality
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item.Quality.QualityRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item.WithConversationItemRequestBuilder"/> and sets the default values.

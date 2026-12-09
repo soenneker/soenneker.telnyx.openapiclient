@@ -28,13 +28,13 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>GPU index inside the sandbox.</summary>
+        /// <summary>The GPU&apos;s number as `nvidia-smi` shows it inside the sandbox.</summary>
         public int? Index { get => _explicitNullValueIndex; set { _explicitNullValueIndex = value; AdditionalData?.Remove("index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("index"); else _explicitNullProperties?.Remove("index"); } }
         private int? _explicitNullValueIndex = default!;
-        /// <summary>Guest-reported, display only. GPU memory used, bytes. `null` when not reported for this period.</summary>
+        /// <summary>Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the driver&apos;s own allocations included), bytes, measured in MiB. `null` when not reported.</summary>
         public int? MemBytes { get => _explicitNullValueMemBytes; set { _explicitNullValueMemBytes = value; AdditionalData?.Remove("mem_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mem_bytes"); else _explicitNullProperties?.Remove("mem_bytes"); } }
         private int? _explicitNullValueMemBytes = default!;
-        /// <summary>Guest-reported, display only. Utilization, percent. `null` when not reported for this period.</summary>
+        /// <summary>Guest-reported, display only. Share of time a kernel was running on the GPU, percent, averaged over the GPU driver&apos;s recent samples before the reading; not how many of the GPU&apos;s cores were busy. `null` when not reported.</summary>
         public double? Util { get => _explicitNullValueUtil; set { _explicitNullValueUtil = value; AdditionalData?.Remove("util"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("util"); else _explicitNullProperties?.Remove("util"); } }
         private double? _explicitNullValueUtil = default!;
         /// <summary>

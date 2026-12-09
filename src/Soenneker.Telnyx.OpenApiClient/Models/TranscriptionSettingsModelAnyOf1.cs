@@ -32,6 +32,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         AzureFast,
         #pragma warning restore CS1591
+        [EnumMember(Value = "assemblyai/stt-3-7-realtime-agent")]
+        #pragma warning disable CS1591
+        AssemblyaiStt37RealtimeAgent,
+        #pragma warning restore CS1591
         [EnumMember(Value = "assemblyai/universal-3-6-pro")]
         #pragma warning disable CS1591
         AssemblyaiUniversal36Pro,
@@ -75,6 +79,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         [EnumMember(Value = "reson8/turns")]
         #pragma warning disable CS1591
         Reson8Turns,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "fish/transcribe-stream-2")]
+        #pragma warning disable CS1591
+        FishTranscribeStream2,
         #pragma warning restore CS1591
         [EnumMember(Value = "cohere/ar-stt")]
         #pragma warning disable CS1591

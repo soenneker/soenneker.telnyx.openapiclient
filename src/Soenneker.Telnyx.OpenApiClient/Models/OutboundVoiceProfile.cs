@@ -108,7 +108,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string DailySpendLimit { get => _explicitNullValueDailySpendLimit; set { _explicitNullValueDailySpendLimit = value; AdditionalData?.Remove("daily_spend_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("daily_spend_limit"); else _explicitNullProperties?.Remove("daily_spend_limit"); } }
         private string _explicitNullValueDailySpendLimit = default!;
 #endif
-        /// <summary>Specifies whether to enforce the daily_spend_limit on this outbound voice profile.</summary>
+        /// <summary>Specifies whether to enforce the daily_spend_limit on this outbound voice profile. Supported emergency calls can still be placed after the daily spend limit has been reached.</summary>
         public bool? DailySpendLimitEnabled { get => _explicitNullValueDailySpendLimitEnabled; set { _explicitNullValueDailySpendLimitEnabled = value; AdditionalData?.Remove("daily_spend_limit_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("daily_spend_limit_enabled"); else _explicitNullProperties?.Remove("daily_spend_limit_enabled"); } }
         private bool? _explicitNullValueDailySpendLimitEnabled = default!;
         /// <summary>Specifies whether the outbound voice profile can be used. Disabled profiles will result in outbound calls being blocked for the associated Connections.</summary>
@@ -124,7 +124,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
 #endif
-        /// <summary>Maximum rate (price per minute) for a Destination to be allowed when making outbound calls.</summary>
+        /// <summary>Maximum rate (price per minute) for a Destination to be allowed when making outbound calls. Supported emergency calls are exempt from this restriction.</summary>
         public double? MaxDestinationRate { get => _explicitNullValueMaxDestinationRate; set { _explicitNullValueMaxDestinationRate = value; AdditionalData?.Remove("max_destination_rate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_destination_rate"); else _explicitNullProperties?.Remove("max_destination_rate"); } }
         private double? _explicitNullValueMaxDestinationRate = default!;
         /// <summary>A user-supplied name to help with organization.</summary>
@@ -176,7 +176,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Setting for how costs for outbound profile are calculated.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.UsagePaymentMethod? UsagePaymentMethod { get => _explicitNullValueUsagePaymentMethod; set { _explicitNullValueUsagePaymentMethod = value; AdditionalData?.Remove("usage_payment_method"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("usage_payment_method"); else _explicitNullProperties?.Remove("usage_payment_method"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.UsagePaymentMethod? _explicitNullValueUsagePaymentMethod = default!;
-        /// <summary>The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2.</summary>
+        /// <summary>The list of destinations you want to be able to call using this outbound voice profile formatted in alpha2. Supported emergency calls are exempt from this restriction.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? WhitelistedDestinations { get => _explicitNullValueWhitelistedDestinations; set { _explicitNullValueWhitelistedDestinations = value; AdditionalData?.Remove("whitelisted_destinations"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("whitelisted_destinations"); else _explicitNullProperties?.Remove("whitelisted_destinations"); } }

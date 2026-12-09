@@ -130,7 +130,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 #else
         public string RecordType { get; private set; }
 #endif
-        /// <summary>Unique location reference string to be used in SIP INVITE from / p-asserted headers.</summary>
+        /// <summary>Unique location reference for the dynamic emergency address. Include this value in the `Geolocation` header of the SIP INVITE.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SipGeolocationId { get; private set; }

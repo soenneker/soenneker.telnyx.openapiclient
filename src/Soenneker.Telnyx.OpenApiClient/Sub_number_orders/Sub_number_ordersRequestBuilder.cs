@@ -5,7 +5,6 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Telnyx.OpenApiClient.Models;
 using Soenneker.Telnyx.OpenApiClient.Sub_number_orders.Item;
-using Soenneker.Telnyx.OpenApiClient.Sub_number_orders.Report;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -19,11 +18,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Sub_number_orders
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Sub_number_ordersRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The report property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Sub_number_orders.Report.ReportRequestBuilder Report
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Sub_number_orders.Report.ReportRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>Gets an item from the Soenneker.Telnyx.OpenApiClient.sub_number_orders.item collection</summary>
         /// <param name="position">The sub number order ID.</param>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Sub_number_orders.Item.Sub_number_ordersItemRequestBuilder"/></returns>

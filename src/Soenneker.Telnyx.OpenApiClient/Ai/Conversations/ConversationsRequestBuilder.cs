@@ -7,6 +7,7 @@ using Soenneker.Telnyx.OpenApiClient.Ai.Conversations.ConversationInsights;
 using Soenneker.Telnyx.OpenApiClient.Ai.Conversations.InsightGroups;
 using Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Insights;
 using Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Item;
+using Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Quality;
 using Soenneker.Telnyx.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -35,6 +36,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Ai.Conversations
         public global::Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Insights.InsightsRequestBuilder Insights
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Insights.InsightsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The quality property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Quality.QualityRequestBuilder Quality
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Ai.Conversations.Quality.QualityRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.Telnyx.OpenApiClient.ai.conversations.item collection</summary>
         /// <param name="position">The ID of the conversation to delete</param>

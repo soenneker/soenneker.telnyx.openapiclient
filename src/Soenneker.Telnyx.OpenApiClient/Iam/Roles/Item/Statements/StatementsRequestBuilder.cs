@@ -78,7 +78,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles.Item.Statements
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementsListResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementsListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Adds one statement to a role. A statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Every entry must match the catalog, and there is no upper limit on the number of entries. A role can hold both an allow and a deny, such as an allow of `number.*` and a deny of `number.delete`. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+        /// Adds one statement to a role. A statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Every entry must match the catalog, and there is no upper limit on the number of entries. A role can hold both an allow and a deny, such as an allow of `number.*` and a deny of `number.delete`. A statement can also carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and then applies only to requests from those addresses. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -130,7 +130,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles.Item.Statements
             return requestInfo;
         }
         /// <summary>
-        /// Adds one statement to a role. A statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Every entry must match the catalog, and there is no upper limit on the number of entries. A role can hold both an allow and a deny, such as an allow of `number.*` and a deny of `number.delete`. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+        /// Adds one statement to a role. A statement has an effect, `allow` unless it says `deny`, and a list of actions: exact action IDs, wildcards such as `number_order.*`, or `*`. Every entry must match the catalog, and there is no upper limit on the number of entries. A role can hold both an allow and a deny, such as an allow of `number.*` and a deny of `number.delete`. A statement can also carry `conditions.ip`, a list of IPv4 or IPv6 addresses or CIDR ranges, and then applies only to requests from those addresses. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

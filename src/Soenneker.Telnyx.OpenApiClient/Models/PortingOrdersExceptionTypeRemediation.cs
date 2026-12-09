@@ -44,8 +44,15 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         private List<string> _explicitNullValueFields = default!;
 #endif
         /// <summary>The document to (re)upload, when applicable</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
         public global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationRequiredDocument? RequiredDocument { get => _explicitNullValueRequiredDocument; set { _explicitNullValueRequiredDocument = value; AdditionalData?.Remove("required_document"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_document"); else _explicitNullProperties?.Remove("required_document"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationRequiredDocument? _explicitNullValueRequiredDocument = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationRequiredDocument RequiredDocument { get => _explicitNullValueRequiredDocument; set { _explicitNullValueRequiredDocument = value; AdditionalData?.Remove("required_document"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("required_document"); else _explicitNullProperties?.Remove("required_document"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationRequiredDocument _explicitNullValueRequiredDocument = default!;
+#endif
         /// <summary>Whether resubmission or polling alone can unblock the order</summary>
         public bool? Retryable { get => _explicitNullValueRetryable; set { _explicitNullValueRetryable = value; AdditionalData?.Remove("retryable"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("retryable"); else _explicitNullProperties?.Remove("retryable"); } }
         private bool? _explicitNullValueRetryable = default!;
@@ -76,7 +83,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             {
                 { "action", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationAction>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAction = default; _explicitNullProperties?.Remove("action"); AdditionalData["action"] = unknown; } else { Action = parsed; AdditionalData.Remove("action"); } } },
                 { "fields", n => { Fields = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
-                { "required_document", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationRequiredDocument>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRequiredDocument = default; _explicitNullProperties?.Remove("required_document"); AdditionalData["required_document"] = unknown; } else { RequiredDocument = parsed; AdditionalData.Remove("required_document"); } } },
+                { "required_document", n => { RequiredDocument = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationRequiredDocument>(global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationRequiredDocument.CreateFromDiscriminatorValue); } },
                 { "retryable", n => { Retryable = n.GetBoolValue(); } },
             };
         }
@@ -89,7 +96,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationAction>("action", Action);
             writer.WriteCollectionOfPrimitiveValues<string>("fields", Fields);
-            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationRequiredDocument>("required_document", RequiredDocument);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingOrdersExceptionTypeRemediationRequiredDocument>("required_document", RequiredDocument);
             writer.WriteBoolValue("retryable", Retryable);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

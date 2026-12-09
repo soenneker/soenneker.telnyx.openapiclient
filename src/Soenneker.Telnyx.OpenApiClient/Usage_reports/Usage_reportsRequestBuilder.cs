@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Telnyx.OpenApiClient.Models;
 using Soenneker.Telnyx.OpenApiClient.Usage_reports.Options;
+using Soenneker.Telnyx.OpenApiClient.Usage_reports.Summary;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -22,6 +23,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Usage_reports
         public global::Soenneker.Telnyx.OpenApiClient.Usage_reports.Options.OptionsRequestBuilder OptionsPath
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Usage_reports.Options.OptionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The summary property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Usage_reports.Summary.SummaryRequestBuilder Summary
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Usage_reports.Summary.SummaryRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Telnyx.OpenApiClient.Usage_reports.Usage_reportsRequestBuilder"/> and sets the default values.
@@ -166,7 +172,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Usage_reports
             [QueryParameter("page")]
             public string Page { get; set; }
 #endif
-            /// <summary>Telnyx product</summary>
+            /// <summary>Product to report on, for example `sip-trunking` or `messaging`. The valid values are the `product` values returned by `GET /usage_reports/options`; `GET /usage_reports/summary` returns the products with usage in a time range.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("product")]

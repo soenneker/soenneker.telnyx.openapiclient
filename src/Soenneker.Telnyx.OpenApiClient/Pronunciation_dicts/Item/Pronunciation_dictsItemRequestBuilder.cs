@@ -83,7 +83,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Pronunciation_dicts.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.PronunciationDictResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.PronunciationDictResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the name and/or items of an existing pronunciation dictionary. Uses optimistic locking — if the dictionary was modified concurrently, the request returns 409 Conflict.
+        /// Update the name and/or items of an existing pronunciation dictionary. The item limits are the same as for create (maximum 2,000 items). Uses optimistic locking — if the dictionary was modified concurrently, the request returns 409 Conflict.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.PronunciationDictResponse"/></returns>
         /// <param name="body">Request body for updating a pronunciation dictionary. At least one field must be provided.</param>
@@ -152,7 +152,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Pronunciation_dicts.Item
             return requestInfo;
         }
         /// <summary>
-        /// Update the name and/or items of an existing pronunciation dictionary. Uses optimistic locking — if the dictionary was modified concurrently, the request returns 409 Conflict.
+        /// Update the name and/or items of an existing pronunciation dictionary. The item limits are the same as for create (maximum 2,000 items). Uses optimistic locking — if the dictionary was modified concurrently, the request returns 409 Conflict.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">Request body for updating a pronunciation dictionary. At least one field must be provided.</param>

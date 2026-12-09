@@ -68,12 +68,12 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
-        private string? _explicitNullValueName = default!;
+        public global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactName? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactName? _explicitNullValueName = default!;
 #nullable restore
 #else
-        public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
-        private string _explicitNullValueName = default!;
+        public global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactName Name { get => _explicitNullValueName; set { _explicitNullValueName = value; AdditionalData?.Remove("name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactName _explicitNullValueName = default!;
 #endif
         /// <summary>The org property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -133,7 +133,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "addresses", n => { Addresses = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactAddressesItem>(global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactAddressesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "birthday", n => { Birthday = n.GetStringValue(); } },
                 { "emails", n => { Emails = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactEmailsItem>(global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactEmailsItem.CreateFromDiscriminatorValue)?.AsList(); } },
-                { "name", n => { Name = n.GetStringValue(); } },
+                { "name", n => { Name = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactName>(global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactName.CreateFromDiscriminatorValue); } },
                 { "org", n => { Org = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactOrg>(global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactOrg.CreateFromDiscriminatorValue); } },
                 { "phones", n => { Phones = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactPhonesItem>(global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactPhonesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "urls", n => { Urls = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactUrlsItem>(global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactUrlsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -149,7 +149,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactAddressesItem>("addresses", Addresses);
             writer.WriteStringValue("birthday", Birthday);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactEmailsItem>("emails", Emails);
-            writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactName>("name", Name);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactOrg>("org", Org);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactPhonesItem>("phones", Phones);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappContactUrlsItem>("urls", Urls);

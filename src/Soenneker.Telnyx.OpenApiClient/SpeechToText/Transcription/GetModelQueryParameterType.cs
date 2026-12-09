@@ -96,6 +96,10 @@ namespace Soenneker.Telnyx.OpenApiClient.SpeechToText.Transcription
         #pragma warning disable CS1591
         Reson8Turns,
         #pragma warning restore CS1591
+        [EnumMember(Value = "fish/transcribe-stream-2")]
+        #pragma warning disable CS1591
+        FishTranscribeStream2,
+        #pragma warning restore CS1591
         [EnumMember(Value = "cohere/ar-stt")]
         #pragma warning disable CS1591
         CohereArStt,

@@ -27,8 +27,12 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("daily_spend_limit_enabled") is { } nullNodeDailySpendLimitEnabled && nullNodeDailySpendLimitEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DailySpendLimitEnabled = null;
             if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
             else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
+            if (parseNode.GetChildNode("features") is null) { _explicitNullValueFeatures = default!; _explicitNullProperties?.Remove("features"); }
+            else if (parseNode.GetChildNode("features") is { } nullNodeFeatures && nullNodeFeatures.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Features = null;
             if (parseNode.GetChildNode("health_webhook_url") is null) { _explicitNullValueHealthWebhookUrl = default!; _explicitNullProperties?.Remove("health_webhook_url"); }
             else if (parseNode.GetChildNode("health_webhook_url") is { } nullNodeHealthWebhookUrl && nullNodeHealthWebhookUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HealthWebhookUrl = null;
+            if (parseNode.GetChildNode("mm7_metadata") is null) { _explicitNullValueMm7Metadata = default!; _explicitNullProperties?.Remove("mm7_metadata"); }
+            else if (parseNode.GetChildNode("mm7_metadata") is { } nullNodeMm7Metadata && nullNodeMm7Metadata.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Mm7Metadata = null;
             if (parseNode.GetChildNode("mms_fall_back_to_sms") is null) { _explicitNullValueMmsFallBackToSms = default!; _explicitNullProperties?.Remove("mms_fall_back_to_sms"); }
             else if (parseNode.GetChildNode("mms_fall_back_to_sms") is { } nullNodeMmsFallBackToSms && nullNodeMmsFallBackToSms.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MmsFallBackToSms = null;
             if (parseNode.GetChildNode("mms_transcoding") is null) { _explicitNullValueMmsTranscoding = default!; _explicitNullProperties?.Remove("mms_transcoding"); }
@@ -103,6 +107,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Specifies whether the messaging profile is enabled or not.</summary>
         public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; AdditionalData?.Remove("enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
         private bool? _explicitNullValueEnabled = default!;
+        /// <summary>Telnyx product features the messaging customer can enable on the messaging profile. Keys map to individual feature flags; unknown keys are accepted and preserved for forward compatibility with rolling deployments.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Telnyx.OpenApiClient.Models.MessagingProfileFeatures? Features { get => _explicitNullValueFeatures; set { _explicitNullValueFeatures = value; AdditionalData?.Remove("features"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("features"); else _explicitNullProperties?.Remove("features"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.MessagingProfileFeatures? _explicitNullValueFeatures = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.MessagingProfileFeatures Features { get => _explicitNullValueFeatures; set { _explicitNullValueFeatures = value; AdditionalData?.Remove("features"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("features"); else _explicitNullProperties?.Remove("features"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.MessagingProfileFeatures _explicitNullValueFeatures = default!;
+#endif
         /// <summary>DEPRECATED: health check url service checking</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -115,6 +129,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 #endif
         /// <summary>Identifies the type of resource.</summary>
         public Guid? Id { get; private set; }
+        /// <summary>MM7 settings for inbound messages</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Telnyx.OpenApiClient.Models.Mm7Metadata? Mm7Metadata { get => _explicitNullValueMm7Metadata; set { _explicitNullValueMm7Metadata = value; AdditionalData?.Remove("mm7_metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mm7_metadata"); else _explicitNullProperties?.Remove("mm7_metadata"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.Mm7Metadata? _explicitNullValueMm7Metadata = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.Mm7Metadata Mm7Metadata { get => _explicitNullValueMm7Metadata; set { _explicitNullValueMm7Metadata = value; AdditionalData?.Remove("mm7_metadata"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mm7_metadata"); else _explicitNullProperties?.Remove("mm7_metadata"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.Mm7Metadata _explicitNullValueMm7Metadata = default!;
+#endif
         /// <summary>enables SMS fallback for MMS messages.</summary>
         public bool? MmsFallBackToSms { get => _explicitNullValueMmsFallBackToSms; set { _explicitNullValueMmsFallBackToSms = value; AdditionalData?.Remove("mms_fall_back_to_sms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mms_fall_back_to_sms"); else _explicitNullProperties?.Remove("mms_fall_back_to_sms"); } }
         private bool? _explicitNullValueMmsFallBackToSms = default!;
@@ -156,10 +180,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 #endif
         /// <summary>Identifies the type of the resource.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.MessagingProfileRecordType? RecordType { get; private set; }
-        /// <summary>Indicates whether message content redaction is enabled for this profile.</summary>
+        /// <summary>Indicates whether message content redaction is enabled for this profile. When enabled, message text, MMS media, and the counterparty phone number are redacted in message records and reporting. Requires organization activation — contact support to enable. The field is only present in responses for organizations with redaction access.</summary>
         public bool? RedactionEnabled { get => _explicitNullValueRedactionEnabled; set { _explicitNullValueRedactionEnabled = value; AdditionalData?.Remove("redaction_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("redaction_enabled"); else _explicitNullProperties?.Remove("redaction_enabled"); } }
         private bool? _explicitNullValueRedactionEnabled = default!;
-        /// <summary>Determines how much information is redacted in messages for privacy or compliance purposes.</summary>
+        /// <summary>Determines how much information is redacted for privacy or compliance purposes. Level 1: message records and reporting are redacted, but inbound webhook payloads are not. Level 2 (default): message records, reporting, and inbound webhook payloads are all redacted.</summary>
         public int? RedactionLevel { get => _explicitNullValueRedactionLevel; set { _explicitNullValueRedactionLevel = value; AdditionalData?.Remove("redaction_level"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("redaction_level"); else _explicitNullProperties?.Remove("redaction_level"); } }
         private int? _explicitNullValueRedactionLevel = default!;
         /// <summary>The resource group ID associated with this messaging profile.</summary>
@@ -259,7 +283,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(26)
+            return new Dictionary<string, Action<IParseNode>>(28)
             {
                 { "ai_assistant_id", n => { AiAssistantId = n.GetStringValue(); } },
                 { "alpha_sender", n => { AlphaSender = n.GetStringValue(); } },
@@ -267,8 +291,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "daily_spend_limit", n => { DailySpendLimit = n.GetStringValue(); } },
                 { "daily_spend_limit_enabled", n => { DailySpendLimitEnabled = n.GetBoolValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "features", n => { Features = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MessagingProfileFeatures>(global::Soenneker.Telnyx.OpenApiClient.Models.MessagingProfileFeatures.CreateFromDiscriminatorValue); } },
                 { "health_webhook_url", n => { HealthWebhookUrl = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
+                { "mm7_metadata", n => { Mm7Metadata = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.Mm7Metadata>(global::Soenneker.Telnyx.OpenApiClient.Models.Mm7Metadata.CreateFromDiscriminatorValue); } },
                 { "mms_fall_back_to_sms", n => { MmsFallBackToSms = n.GetBoolValue(); } },
                 { "mms_transcoding", n => { MmsTranscoding = n.GetBoolValue(); } },
                 { "mobile_only", n => { MobileOnly = n.GetBoolValue(); } },
@@ -301,7 +327,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteStringValue("daily_spend_limit", DailySpendLimit);
             writer.WriteBoolValue("daily_spend_limit_enabled", DailySpendLimitEnabled);
             writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MessagingProfileFeatures>("features", Features);
             writer.WriteStringValue("health_webhook_url", HealthWebhookUrl);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.Mm7Metadata>("mm7_metadata", Mm7Metadata);
             writer.WriteBoolValue("mms_fall_back_to_sms", MmsFallBackToSms);
             writer.WriteBoolValue("mms_transcoding", MmsTranscoding);
             writer.WriteBoolValue("mobile_only", MobileOnly);

@@ -15,9 +15,21 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         B,
         #pragma warning restore CS1591
+        [EnumMember(Value = "deepgram")]
+        #pragma warning disable CS1591
+        Deepgram1,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "deepgram/nova-2")]
+        #pragma warning disable CS1591
+        DeepgramNova2,
+        #pragma warning restore CS1591
         [EnumMember(Value = "deepgram/nova-3")]
         #pragma warning disable CS1591
         DeepgramNova3,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "speechmatics/standard")]
+        #pragma warning disable CS1591
+        SpeechmaticsStandard,
         #pragma warning restore CS1591
     }
 }

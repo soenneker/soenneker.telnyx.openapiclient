@@ -15,5 +15,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         Textual,
         #pragma warning restore CS1591
+        [EnumMember(Value = "action")]
+        #pragma warning disable CS1591
+        Action,
+        #pragma warning restore CS1591
     }
 }

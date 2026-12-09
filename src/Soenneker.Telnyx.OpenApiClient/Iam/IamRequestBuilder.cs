@@ -7,6 +7,7 @@ using Soenneker.Telnyx.OpenApiClient.Iam.Actions;
 using Soenneker.Telnyx.OpenApiClient.Iam.Api_keys;
 using Soenneker.Telnyx.OpenApiClient.Iam.Explain;
 using Soenneker.Telnyx.OpenApiClient.Iam.Grants;
+using Soenneker.Telnyx.OpenApiClient.Iam.Guardrail;
 using Soenneker.Telnyx.OpenApiClient.Iam.Roles;
 using Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts;
 using Soenneker.Telnyx.OpenApiClient.Iam.Settings;
@@ -47,6 +48,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam
         public global::Soenneker.Telnyx.OpenApiClient.Iam.Grants.GrantsRequestBuilder Grants
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Iam.Grants.GrantsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The guardrail property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Iam.Guardrail.GuardrailRequestBuilder Guardrail
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Iam.Guardrail.GuardrailRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The roles property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Iam.Roles.RolesRequestBuilder Roles

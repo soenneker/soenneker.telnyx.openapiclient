@@ -22,6 +22,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("index") is { } nullNodeIndex && nullNodeIndex.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Index = null;
             if (parseNode.GetChildNode("mem_bytes") is null) { _explicitNullValueMemBytes = default!; _explicitNullProperties?.Remove("mem_bytes"); }
             else if (parseNode.GetChildNode("mem_bytes") is { } nullNodeMemBytes && nullNodeMemBytes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemBytes = null;
+            if (parseNode.GetChildNode("mem_bytes_max") is null) { _explicitNullValueMemBytesMax = default!; _explicitNullProperties?.Remove("mem_bytes_max"); }
+            else if (parseNode.GetChildNode("mem_bytes_max") is { } nullNodeMemBytesMax && nullNodeMemBytesMax.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MemBytesMax = null;
             if (parseNode.GetChildNode("util_avg") is null) { _explicitNullValueUtilAvg = default!; _explicitNullProperties?.Remove("util_avg"); }
             else if (parseNode.GetChildNode("util_avg") is { } nullNodeUtilAvg && nullNodeUtilAvg.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UtilAvg = null;
             if (parseNode.GetChildNode("util_max") is null) { _explicitNullValueUtilMax = default!; _explicitNullProperties?.Remove("util_max"); }
@@ -30,16 +32,19 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>GPU index inside the sandbox.</summary>
+        /// <summary>The GPU&apos;s number as `nvidia-smi` shows it inside the sandbox.</summary>
         public int? Index { get => _explicitNullValueIndex; set { _explicitNullValueIndex = value; AdditionalData?.Remove("index"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("index"); else _explicitNullProperties?.Remove("index"); } }
         private int? _explicitNullValueIndex = default!;
-        /// <summary>Guest-reported, display only. GPU memory used, bytes. `null` when not reported for this period.</summary>
+        /// <summary>Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the driver&apos;s own allocations included), measured in MiB. Average of the minute&apos;s readings, bytes. `null` when not reported for this period.</summary>
         public int? MemBytes { get => _explicitNullValueMemBytes; set { _explicitNullValueMemBytes = value; AdditionalData?.Remove("mem_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mem_bytes"); else _explicitNullProperties?.Remove("mem_bytes"); } }
         private int? _explicitNullValueMemBytes = default!;
-        /// <summary>Guest-reported, display only. Average utilization, percent. `null` when not reported for this period.</summary>
+        /// <summary>Guest-reported, display only. GPU memory in use, as `nvidia-smi` reports it (the driver&apos;s own allocations included), measured in MiB. Highest of the minute&apos;s readings, bytes. `null` when not reported for this period.</summary>
+        public int? MemBytesMax { get => _explicitNullValueMemBytesMax; set { _explicitNullValueMemBytesMax = value; AdditionalData?.Remove("mem_bytes_max"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mem_bytes_max"); else _explicitNullProperties?.Remove("mem_bytes_max"); } }
+        private int? _explicitNullValueMemBytesMax = default!;
+        /// <summary>Guest-reported, display only. Share of time a kernel was running on the GPU, percent, averaged over the GPU driver&apos;s recent samples before each reading; not how many of the GPU&apos;s cores were busy. Average of the minute&apos;s readings (about every 15 s), percent. `null` when not reported for this period.</summary>
         public double? UtilAvg { get => _explicitNullValueUtilAvg; set { _explicitNullValueUtilAvg = value; AdditionalData?.Remove("util_avg"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("util_avg"); else _explicitNullProperties?.Remove("util_avg"); } }
         private double? _explicitNullValueUtilAvg = default!;
-        /// <summary>Guest-reported, display only. Peak utilization, percent. `null` when not reported for this period.</summary>
+        /// <summary>Guest-reported, display only. Share of time a kernel was running on the GPU, percent, averaged over the GPU driver&apos;s recent samples before each reading; not how many of the GPU&apos;s cores were busy. The minute&apos;s busiest reading, percent. `null` when not reported for this period.</summary>
         public double? UtilMax { get => _explicitNullValueUtilMax; set { _explicitNullValueUtilMax = value; AdditionalData?.Remove("util_max"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("util_max"); else _explicitNullProperties?.Remove("util_max"); } }
         private double? _explicitNullValueUtilMax = default!;
         /// <summary>
@@ -65,10 +70,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "index", n => { Index = n.GetIntValue(); } },
                 { "mem_bytes", n => { MemBytes = n.GetIntValue(); } },
+                { "mem_bytes_max", n => { MemBytesMax = n.GetIntValue(); } },
                 { "util_avg", n => { UtilAvg = n.GetDoubleValue(); } },
                 { "util_max", n => { UtilMax = n.GetDoubleValue(); } },
             };
@@ -82,6 +88,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteIntValue("index", Index);
             writer.WriteIntValue("mem_bytes", MemBytes);
+            writer.WriteIntValue("mem_bytes_max", MemBytesMax);
             writer.WriteDoubleValue("util_avg", UtilAvg);
             writer.WriteDoubleValue("util_max", UtilMax);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

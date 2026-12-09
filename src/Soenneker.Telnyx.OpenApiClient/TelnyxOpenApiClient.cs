@@ -15,6 +15,7 @@ using Soenneker.Telnyx.OpenApiClient.Agent_gateways;
 using Soenneker.Telnyx.OpenApiClient.Ai;
 using Soenneker.Telnyx.OpenApiClient.Alphanumeric_sender_ids;
 using Soenneker.Telnyx.OpenApiClient.Artifact_downloads;
+using Soenneker.Telnyx.OpenApiClient.Audio_watermark_detections;
 using Soenneker.Telnyx.OpenApiClient.Audit_events;
 using Soenneker.Telnyx.OpenApiClient.Authentication_providers;
 using Soenneker.Telnyx.OpenApiClient.Available_phone_number_blocks;
@@ -69,14 +70,11 @@ using Soenneker.Telnyx.OpenApiClient.Faxes;
 using Soenneker.Telnyx.OpenApiClient.Fqdn_connections;
 using Soenneker.Telnyx.OpenApiClient.Fqdns;
 using Soenneker.Telnyx.OpenApiClient.Global_ip_allowed_ports;
-using Soenneker.Telnyx.OpenApiClient.Global_ip_assignment_health;
 using Soenneker.Telnyx.OpenApiClient.Global_ip_assignments;
-using Soenneker.Telnyx.OpenApiClient.Global_ip_assignments_usage;
 using Soenneker.Telnyx.OpenApiClient.Global_ip_health_check_types;
 using Soenneker.Telnyx.OpenApiClient.Global_ip_health_checks;
 using Soenneker.Telnyx.OpenApiClient.Global_ip_latency;
 using Soenneker.Telnyx.OpenApiClient.Global_ip_protocols;
-using Soenneker.Telnyx.OpenApiClient.Global_ip_usage;
 using Soenneker.Telnyx.OpenApiClient.Global_ips;
 using Soenneker.Telnyx.OpenApiClient.Iam;
 using Soenneker.Telnyx.OpenApiClient.Inbound_channels;
@@ -101,7 +99,6 @@ using Soenneker.Telnyx.OpenApiClient.Messages;
 using Soenneker.Telnyx.OpenApiClient.Messaging;
 using Soenneker.Telnyx.OpenApiClient.Messaging_hosted_number_orders;
 using Soenneker.Telnyx.OpenApiClient.Messaging_hosted_numbers;
-using Soenneker.Telnyx.OpenApiClient.Messaging_numbers;
 using Soenneker.Telnyx.OpenApiClient.Messaging_numbers_bulk_updates;
 using Soenneker.Telnyx.OpenApiClient.Messaging_optouts;
 using Soenneker.Telnyx.OpenApiClient.Messaging_profile_metrics;
@@ -189,12 +186,10 @@ using Soenneker.Telnyx.OpenApiClient.Terms_of_service;
 using Soenneker.Telnyx.OpenApiClient.Texml;
 using Soenneker.Telnyx.OpenApiClient.Texml_applications;
 using Soenneker.Telnyx.OpenApiClient.TextToSpeech;
-using Soenneker.Telnyx.OpenApiClient.Traffic;
 using Soenneker.Telnyx.OpenApiClient.Traffic_policy_profiles;
 using Soenneker.Telnyx.OpenApiClient.Tunnels;
 using Soenneker.Telnyx.OpenApiClient.Uac_connections;
 using Soenneker.Telnyx.OpenApiClient.Usage_reports;
-using Soenneker.Telnyx.OpenApiClient.User;
 using Soenneker.Telnyx.OpenApiClient.User_addresses;
 using Soenneker.Telnyx.OpenApiClient.User_profile;
 using Soenneker.Telnyx.OpenApiClient.User_tags;
@@ -273,6 +268,11 @@ namespace Soenneker.Telnyx.OpenApiClient
         public global::Soenneker.Telnyx.OpenApiClient.Artifact_downloads.Artifact_downloadsRequestBuilder Artifact_downloads
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Artifact_downloads.Artifact_downloadsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The audio_watermark_detections property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Audio_watermark_detections.Audio_watermark_detectionsRequestBuilder Audio_watermark_detections
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Audio_watermark_detections.Audio_watermark_detectionsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The audit_events property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Audit_events.Audit_eventsRequestBuilder Audit_events
@@ -544,20 +544,10 @@ namespace Soenneker.Telnyx.OpenApiClient
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Global_ip_allowed_ports.Global_ip_allowed_portsRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>Global IP Assignment Health Check Metrics over time</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Global_ip_assignment_health.Global_ip_assignment_healthRequestBuilder Global_ip_assignment_health
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Global_ip_assignment_health.Global_ip_assignment_healthRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The global_ip_assignments property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Global_ip_assignments.Global_ip_assignmentsRequestBuilder Global_ip_assignments
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Global_ip_assignments.Global_ip_assignmentsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>Global IP Assignment Usage Metrics over time</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Global_ip_assignments_usage.Global_ip_assignments_usageRequestBuilder Global_ip_assignments_usage
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Global_ip_assignments_usage.Global_ip_assignments_usageRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The global_ip_health_check_types property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Global_ip_health_check_types.Global_ip_health_check_typesRequestBuilder Global_ip_health_check_types
@@ -578,11 +568,6 @@ namespace Soenneker.Telnyx.OpenApiClient
         public global::Soenneker.Telnyx.OpenApiClient.Global_ip_protocols.Global_ip_protocolsRequestBuilder Global_ip_protocols
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Global_ip_protocols.Global_ip_protocolsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>Global IP Usage Metrics over time</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Global_ip_usage.Global_ip_usageRequestBuilder Global_ip_usage
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Global_ip_usage.Global_ip_usageRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The global_ips property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Global_ips.Global_ipsRequestBuilder Global_ips
@@ -703,11 +688,6 @@ namespace Soenneker.Telnyx.OpenApiClient
         public global::Soenneker.Telnyx.OpenApiClient.Messaging_hosted_numbers.Messaging_hosted_numbersRequestBuilder Messaging_hosted_numbers
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Messaging_hosted_numbers.Messaging_hosted_numbersRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The messaging_numbers property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Messaging_numbers.Messaging_numbersRequestBuilder Messaging_numbers
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Messaging_numbers.Messaging_numbersRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The messaging_numbers_bulk_updates property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Messaging_numbers_bulk_updates.Messaging_numbers_bulk_updatesRequestBuilder Messaging_numbers_bulk_updates
@@ -1144,11 +1124,6 @@ namespace Soenneker.Telnyx.OpenApiClient
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.TextToSpeech.TextToSpeechRequestBuilder(PathParameters, RequestAdapter);
         }
-        /// <summary>The traffic property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Traffic.TrafficRequestBuilder Traffic
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Traffic.TrafficRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The traffic_policy_profiles property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Traffic_policy_profiles.Traffic_policy_profilesRequestBuilder Traffic_policy_profiles
         {
@@ -1168,11 +1143,6 @@ namespace Soenneker.Telnyx.OpenApiClient
         public global::Soenneker.Telnyx.OpenApiClient.Usage_reports.Usage_reportsRequestBuilder Usage_reports
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Usage_reports.Usage_reportsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The user property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.User.UserRequestBuilder User
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.User.UserRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The user_addresses property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.User_addresses.User_addressesRequestBuilder User_addresses

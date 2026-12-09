@@ -24,5 +24,13 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         UsagePaymentMethod,
         #pragma warning restore CS1591
+        [EnumMember(Value = "tags")]
+        #pragma warning disable CS1591
+        Tags,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "-tags")]
+        #pragma warning disable CS1591
+        Tags1,
+        #pragma warning restore CS1591
     }
 }

@@ -65,7 +65,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Addresses.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.DeleteAddress200Response>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.DeleteAddress200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Retrieves the details of an existing address.
+        /// Retrieves the details of an existing address.### Get the emergency address for a phone numberRetrieve the phone number first. If its `emergency_address_id` is set, use that value as the address ID for this request.See [Retrieve a phone number](https://developers.telnyx.com/api-reference/phone-number-configurations/retrieve-a-phone-number).
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.GetAddress200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -109,7 +109,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Addresses.Item
             return requestInfo;
         }
         /// <summary>
-        /// Retrieves the details of an existing address.
+        /// Retrieves the details of an existing address.### Get the emergency address for a phone numberRetrieve the phone number first. If its `emergency_address_id` is set, use that value as the address ID for this request.See [Retrieve a phone number](https://developers.telnyx.com/api-reference/phone-number-configurations/retrieve-a-phone-number).
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

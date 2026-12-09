@@ -67,15 +67,15 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public global::Soenneker.Telnyx.OpenApiClient.Models.CallRecording CallRecording { get => _explicitNullValueCallRecording; set { _explicitNullValueCallRecording = value; AdditionalData?.Remove("call_recording"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("call_recording"); else _explicitNullProperties?.Remove("call_recording"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.CallRecording _explicitNullValueCallRecording = default!;
 #endif
-        /// <summary>The CNAM listing settings for a phone number.</summary>
+        /// <summary>The CNAM listing settings for a phone number. See the [Caller ID &amp; CNAM guide](https://developers.telnyx.com/docs/numbers/phone-numbers/caller-id-cnam) for setup steps and coverage details.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Telnyx.OpenApiClient.Models.CnamListing? CnamListing { get => _explicitNullValueCnamListing; set { _explicitNullValueCnamListing = value; AdditionalData?.Remove("cnam_listing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cnam_listing"); else _explicitNullProperties?.Remove("cnam_listing"); } }
-        private global::Soenneker.Telnyx.OpenApiClient.Models.CnamListing? _explicitNullValueCnamListing = default!;
+        public global::Soenneker.Telnyx.OpenApiClient.Models.NumbersCnamListing? CnamListing { get => _explicitNullValueCnamListing; set { _explicitNullValueCnamListing = value; AdditionalData?.Remove("cnam_listing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cnam_listing"); else _explicitNullProperties?.Remove("cnam_listing"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.NumbersCnamListing? _explicitNullValueCnamListing = default!;
 #nullable restore
 #else
-        public global::Soenneker.Telnyx.OpenApiClient.Models.CnamListing CnamListing { get => _explicitNullValueCnamListing; set { _explicitNullValueCnamListing = value; AdditionalData?.Remove("cnam_listing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cnam_listing"); else _explicitNullProperties?.Remove("cnam_listing"); } }
-        private global::Soenneker.Telnyx.OpenApiClient.Models.CnamListing _explicitNullValueCnamListing = default!;
+        public global::Soenneker.Telnyx.OpenApiClient.Models.NumbersCnamListing CnamListing { get => _explicitNullValueCnamListing; set { _explicitNullValueCnamListing = value; AdditionalData?.Remove("cnam_listing"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cnam_listing"); else _explicitNullProperties?.Remove("cnam_listing"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.NumbersCnamListing _explicitNullValueCnamListing = default!;
 #endif
         /// <summary>The inbound_call_screening setting is a phone number configuration option variable that allows users to configure their settings to block or flag fraudulent calls. It can be set to disabled, reject_calls, or flag_calls. This feature has an additional per-number monthly cost associated with it.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.NumbersUpdatePhoneNumberVoiceSettingsRequestInboundCallScreening? InboundCallScreening { get => _explicitNullValueInboundCallScreening; set { _explicitNullValueInboundCallScreening = value; AdditionalData?.Remove("inbound_call_screening"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("inbound_call_screening"); else _explicitNullProperties?.Remove("inbound_call_screening"); } }
@@ -137,7 +137,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "call_recording", n => { CallRecording = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.CallRecording>(global::Soenneker.Telnyx.OpenApiClient.Models.CallRecording.CreateFromDiscriminatorValue); } },
                 { "caller_id_name_enabled", n => { CallerIdNameEnabled = n.GetBoolValue(); } },
                 { "caller_id_name_lookup_tier", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.NumbersUpdatePhoneNumberVoiceSettingsRequestCallerIdNameLookupTier>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueCallerIdNameLookupTier = default; _explicitNullProperties?.Remove("caller_id_name_lookup_tier"); AdditionalData["caller_id_name_lookup_tier"] = unknown; } else { CallerIdNameLookupTier = parsed; AdditionalData.Remove("caller_id_name_lookup_tier"); } } },
-                { "cnam_listing", n => { CnamListing = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.CnamListing>(global::Soenneker.Telnyx.OpenApiClient.Models.CnamListing.CreateFromDiscriminatorValue); } },
+                { "cnam_listing", n => { CnamListing = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.NumbersCnamListing>(global::Soenneker.Telnyx.OpenApiClient.Models.NumbersCnamListing.CreateFromDiscriminatorValue); } },
                 { "inbound_call_screening", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.NumbersUpdatePhoneNumberVoiceSettingsRequestInboundCallScreening>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInboundCallScreening = default; _explicitNullProperties?.Remove("inbound_call_screening"); AdditionalData["inbound_call_screening"] = unknown; } else { InboundCallScreening = parsed; AdditionalData.Remove("inbound_call_screening"); } } },
                 { "media_features", n => { MediaFeatures = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MediaFeatures>(global::Soenneker.Telnyx.OpenApiClient.Models.MediaFeatures.CreateFromDiscriminatorValue); } },
                 { "tech_prefix_enabled", n => { TechPrefixEnabled = n.GetBoolValue(); } },
@@ -156,7 +156,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.NumbersUpdatePhoneNumberVoiceSettingsRequestCallerIdNameLookupTier>("caller_id_name_lookup_tier", CallerIdNameLookupTier);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.CallForwarding>("call_forwarding", CallForwarding);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.CallRecording>("call_recording", CallRecording);
-            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.CnamListing>("cnam_listing", CnamListing);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.NumbersCnamListing>("cnam_listing", CnamListing);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.NumbersUpdatePhoneNumberVoiceSettingsRequestInboundCallScreening>("inbound_call_screening", InboundCallScreening);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MediaFeatures>("media_features", MediaFeatures);
             writer.WriteBoolValue("tech_prefix_enabled", TechPrefixEnabled);

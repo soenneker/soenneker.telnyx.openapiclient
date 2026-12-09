@@ -3,7 +3,6 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
-using Soenneker.Telnyx.OpenApiClient.Bot_signup.Resend_magic_link;
 using Soenneker.Telnyx.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -18,11 +17,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Bot_signup
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Bot_signupRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The resend_magic_link property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Bot_signup.Resend_magic_link.Resend_magic_linkRequestBuilder Resend_magic_link
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Bot_signup.Resend_magic_link.Resend_magic_linkRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Telnyx.OpenApiClient.Bot_signup.Bot_signupRequestBuilder"/> and sets the default values.
         /// </summary>

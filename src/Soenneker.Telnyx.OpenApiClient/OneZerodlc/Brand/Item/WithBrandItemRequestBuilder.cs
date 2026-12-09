@@ -7,7 +7,6 @@ using Soenneker.Telnyx.OpenApiClient.Models;
 using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item.ExternalVetting;
 using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item.Revet;
 using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item.SmsOtp;
-using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item.TwofaEmail;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -35,11 +34,6 @@ namespace Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item
         public global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item.SmsOtp.SmsOtpRequestBuilder SmsOtp
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item.SmsOtp.SmsOtpRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The TwofaEmail property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item.TwofaEmail.TwofaEmailRequestBuilder TwofaEmail
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item.TwofaEmail.TwofaEmailRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Brand.Item.WithBrandItemRequestBuilder"/> and sets the default values.

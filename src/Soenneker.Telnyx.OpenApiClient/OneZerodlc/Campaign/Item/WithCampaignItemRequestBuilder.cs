@@ -8,7 +8,6 @@ using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.Appeal;
 using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.MnoMetadata;
 using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.OperationStatus;
 using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.Osr;
-using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.Osr_attributes;
 using Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.Sharing;
 using System.Collections.Generic;
 using System.IO;
@@ -42,11 +41,6 @@ namespace Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item
         public global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.Osr.OsrRequestBuilder Osr
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.Osr.OsrRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The osr_attributes property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.Osr_attributes.Osr_attributesRequestBuilder Osr_attributes
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.Osr_attributes.Osr_attributesRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The sharing property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.OneZerodlc.Campaign.Item.Sharing.SharingRequestBuilder Sharing

@@ -34,7 +34,7 @@ namespace Soenneker.Telnyx.OpenApiClient.SpeechToText.Transcription
         {
         }
         /// <summary>
-        /// Open a WebSocket connection to stream audio and receive transcriptions in real-time. Authentication is provided via the standard `Authorization: Bearer &lt;API_KEY&gt;` header.Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`, `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`.**Connection flow:**1. Open WebSocket with query parameters specifying engine, input format, and language.2. Send binary audio frames (mp3, wav, linear16, or linear32 format, per `input_format`).3. Receive JSON transcript frames with `transcript`, `is_final`, and `confidence` fields.4. Close connection when done.
+        /// Open a WebSocket connection to stream audio and receive transcriptions in real-time. Authentication is provided via the standard `Authorization: Bearer &lt;API_KEY&gt;` header.Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`, `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.**Connection flow:**1. Open WebSocket with query parameters specifying engine, input format, and language.2. Send binary audio frames (mp3, wav, linear16, linear32, mulaw, or alaw format, per `input_format`).3. Receive JSON transcript frames with `transcript`, `is_final`, and `confidence` fields.4. Close connection when done.
         /// </summary>
         /// <returns>A <see cref="Stream"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -59,7 +59,7 @@ namespace Soenneker.Telnyx.OpenApiClient.SpeechToText.Transcription
             return await RequestAdapter.SendPrimitiveAsync<Stream>(requestInfo, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Open a WebSocket connection to stream audio and receive transcriptions in real-time. Authentication is provided via the standard `Authorization: Bearer &lt;API_KEY&gt;` header.Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`, `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`.**Connection flow:**1. Open WebSocket with query parameters specifying engine, input format, and language.2. Send binary audio frames (mp3, wav, linear16, or linear32 format, per `input_format`).3. Receive JSON transcript frames with `transcript`, `is_final`, and `confidence` fields.4. Close connection when done.
+        /// Open a WebSocket connection to stream audio and receive transcriptions in real-time. Authentication is provided via the standard `Authorization: Bearer &lt;API_KEY&gt;` header.Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`, `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.**Connection flow:**1. Open WebSocket with query parameters specifying engine, input format, and language.2. Send binary audio frames (mp3, wav, linear16, linear32, mulaw, or alaw format, per `input_format`).3. Receive JSON transcript frames with `transcript`, `is_final`, and `confidence` fields.4. Close connection when done.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -87,7 +87,7 @@ namespace Soenneker.Telnyx.OpenApiClient.SpeechToText.Transcription
             return new global::Soenneker.Telnyx.OpenApiClient.SpeechToText.Transcription.TranscriptionRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Open a WebSocket connection to stream audio and receive transcriptions in real-time. Authentication is provided via the standard `Authorization: Bearer &lt;API_KEY&gt;` header.Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`, `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`.**Connection flow:**1. Open WebSocket with query parameters specifying engine, input format, and language.2. Send binary audio frames (mp3, wav, linear16, or linear32 format, per `input_format`).3. Receive JSON transcript frames with `transcript`, `is_final`, and `confidence` fields.4. Close connection when done.
+        /// Open a WebSocket connection to stream audio and receive transcriptions in real-time. Authentication is provided via the standard `Authorization: Bearer &lt;API_KEY&gt;` header.Supported engines: `Azure`, `Deepgram`, `Google`, `Telnyx`, `xAI`, `Speechmatics`, `Soniox`, `Parakeet`, `Humain`, `Reson8`, `Cohere`, `FishAudio`.**Connection flow:**1. Open WebSocket with query parameters specifying engine, input format, and language.2. Send binary audio frames (mp3, wav, linear16, linear32, mulaw, or alaw format, per `input_format`).3. Receive JSON transcript frames with `transcript`, `is_final`, and `confidence` fields.4. Close connection when done.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TranscriptionRequestBuilderGetQueryParameters 
@@ -95,7 +95,7 @@ namespace Soenneker.Telnyx.OpenApiClient.SpeechToText.Transcription
             /// <summary>Silence duration (in milliseconds) that triggers end-of-speech detection. When set, the engine uses this value to determine when a speaker has stopped talking. Supported by `xAI`, `Deepgram`, `Google`, `Speechmatics` (`speechmatics/standard` only; `speechmatics/linden-1` uses fixed service-side voice activity detection and ignores it), and `Soniox`. `Soniox` accepts values between 500 and 3000. Other engines may not support this parameter.</summary>
             [QueryParameter("endpointing")]
             public int? Endpointing { get; set; }
-            /// <summary>The format of input audio stream.</summary>
+            /// <summary>The format of input audio stream. Supported formats vary by engine and model; `mulaw` and `alaw` are raw telephony encodings and need `sample_rate`. See [Audio formats](https://developers.telnyx.com/docs/voice/stt/websocket-streaming/parameters/audio-formats).</summary>
             [QueryParameter("input_format")]
             public global::Soenneker.Telnyx.OpenApiClient.Models.InputFormat? InputFormat { get; set; }
             /// <summary>Whether to receive interim transcription results.</summary>

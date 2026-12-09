@@ -29,8 +29,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("language_boost") is { } nullNodeLanguageBoost && nullNodeLanguageBoost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LanguageBoost = null;
             if (parseNode.GetChildNode("similarity_boost") is null) { _explicitNullValueSimilarityBoost = default!; _explicitNullProperties?.Remove("similarity_boost"); }
             else if (parseNode.GetChildNode("similarity_boost") is { } nullNodeSimilarityBoost && nullNodeSimilarityBoost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SimilarityBoost = null;
-            if (parseNode.GetChildNode("speed") is null) { _explicitNullValueSpeed = default!; _explicitNullProperties?.Remove("speed"); }
-            else if (parseNode.GetChildNode("speed") is { } nullNodeSpeed && nullNodeSpeed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Speed = null;
             if (parseNode.GetChildNode("style") is null) { _explicitNullValueStyle = default!; _explicitNullProperties?.Remove("style"); }
             else if (parseNode.GetChildNode("style") is { } nullNodeStyle && nullNodeStyle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Style = null;
             if (parseNode.GetChildNode("temperature") is null) { _explicitNullValueTemperature = default!; _explicitNullProperties?.Remove("temperature"); }
@@ -93,13 +91,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Determines how closely the AI should adhere to the original voice when attempting to replicate it. Only applicable when using ElevenLabs.</summary>
         public double? SimilarityBoost { get => _explicitNullValueSimilarityBoost; set { _explicitNullValueSimilarityBoost = value; AdditionalData?.Remove("similarity_boost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("similarity_boost"); else _explicitNullProperties?.Remove("similarity_boost"); } }
         private double? _explicitNullValueSimilarityBoost = default!;
-        /// <summary>Adjusts speech velocity. 1.0 is default speed; values less than 1.0 slow speech; values greater than 1.0 accelerate it. Only applicable when using ElevenLabs.</summary>
-        public double? Speed { get => _explicitNullValueSpeed; set { _explicitNullValueSpeed = value; AdditionalData?.Remove("speed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("speed"); else _explicitNullProperties?.Remove("speed"); } }
-        private double? _explicitNullValueSpeed = default!;
         /// <summary>Determines the style exaggeration of the voice. Amplifies speaker style but consumes additional resources when set above 0. Only applicable when using ElevenLabs.</summary>
         public double? Style { get => _explicitNullValueStyle; set { _explicitNullValueStyle = value; AdditionalData?.Remove("style"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("style"); else _explicitNullProperties?.Remove("style"); } }
         private double? _explicitNullValueStyle = default!;
-        /// <summary>Determines how stable the voice is and the randomness between each generation. Lower values create a broader emotional range; higher values produce more consistent, monotonous output. Only applicable when using ElevenLabs.</summary>
+        /// <summary>Determines how stable the voice is and the randomness between each generation. Lower values create a broader emotional range; higher values produce more consistent, monotonous output. Only applicable when using ElevenLabs, where it sets the voice&apos;s stability. When unset, the stability saved on the voice in your ElevenLabs account applies.</summary>
         public double? Temperature { get => _explicitNullValueTemperature; set { _explicitNullValueTemperature = value; AdditionalData?.Remove("temperature"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("temperature"); else _explicitNullProperties?.Remove("temperature"); } }
         private double? _explicitNullValueTemperature = default!;
         /// <summary>Optional sound played to the caller while the assistant runs a tool (for example a webhook or MCP tool). It replaces the background audio until the tool responds, then the background audio resumes. Defaults to null, which plays no sound; send `null` on update to clear it. Not played in conference calls.</summary>
@@ -115,7 +110,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Amplifies similarity to the original speaker voice. Increases computational load and latency slightly. Only applicable when using ElevenLabs.</summary>
         public bool? UseSpeakerBoost { get => _explicitNullValueUseSpeakerBoost; set { _explicitNullValueUseSpeakerBoost = value; AdditionalData?.Remove("use_speaker_boost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("use_speaker_boost"); else _explicitNullProperties?.Remove("use_speaker_boost"); } }
         private bool? _explicitNullValueUseSpeakerBoost = default!;
-        /// <summary>The voice to be used by the voice assistant. Check the full list of [available voices](https://developers.telnyx.com/docs/tts-stt/tts-available-voices) via our voices API.To use ElevenLabs, you must reference your ElevenLabs API key as an integration secret under the `api_key_ref` field. See [integration secrets documentation](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret) for details. For Telnyx voices, use `Telnyx.&lt;model_id&gt;.&lt;voice_id&gt;` (e.g. Telnyx.KokoroTTS.af_heart). For Soniox voices, use `Soniox.tts-rt-v2.&lt;voice_id&gt;` (e.g. Soniox.tts-rt-v2.Emma); every Soniox voice speaks all supported languages.The voice portion of the identifier supports [dynamic variables](https://developers.telnyx.com/docs/inference/ai-assistants/dynamic-variables) using mustache syntax (e.g. `Telnyx.Ultra.{{voice_id}}`). The variable is resolved at call time from your dynamic variables webhook, allowing you to select the voice dynamically per call.</summary>
+        /// <summary>The voice to be used by the voice assistant. Check the full list of [available voices](https://developers.telnyx.com/docs/voice/tts/available-voices) via our voices API.To use ElevenLabs, you must reference your ElevenLabs API key as an integration secret under the `api_key_ref` field. See [integration secrets documentation](https://developers.telnyx.com/api-reference/integration-secrets/create-a-secret) for details. For Telnyx voices, use `Telnyx.&lt;model_id&gt;.&lt;voice_id&gt;` (e.g. Telnyx.KokoroTTS.af_heart). For Soniox voices, use `Soniox.tts-rt-v2.&lt;voice_id&gt;` (e.g. Soniox.tts-rt-v2.Emma); every Soniox voice speaks all supported languages. For ElevenLabs voices, use `ElevenLabs.&lt;model_id&gt;.&lt;voice_id&gt;` (e.g. `ElevenLabs.eleven_flash_v2_5.cgSgspJ2msm6clMCkdW9`), with the `ElevenLabs` prefix written exactly as shown. The voice must exist in the ElevenLabs account behind `api_key_ref`, and `&lt;model_id&gt;` must be a model that voice supports: list the exact identifiers with the [Voices API](https://developers.telnyx.com/api-reference/text-to-speech-commands/list-available-voices) by passing `provider=elevenlabs` and your ElevenLabs API key. Voices that list no models, such as instant clones and designed voices, also accept `ElevenLabs.&lt;voice_id&gt;`, which uses ElevenLabs&apos; default model. With `eleven_v3` and `eleven_v4` models only `temperature` is applied; `similarity_boost`, `style`, `use_speaker_boost` and `voice_speed` have no effect.The voice portion of the identifier supports [dynamic variables](https://developers.telnyx.com/docs/inference/ai-assistants/dynamic-variables) using mustache syntax (e.g. `Telnyx.Ultra.{{voice_id}}`). The variable is resolved at call time from your dynamic variables webhook, allowing you to select the voice dynamically per call.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Voice { get => _explicitNullValueVoice; set { _explicitNullValueVoice = value; AdditionalData?.Remove("voice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("voice"); else _explicitNullProperties?.Remove("voice"); } }
@@ -125,7 +120,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Voice { get => _explicitNullValueVoice; set { _explicitNullValueVoice = value; AdditionalData?.Remove("voice"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("voice"); else _explicitNullProperties?.Remove("voice"); } }
         private string _explicitNullValueVoice = default!;
 #endif
-        /// <summary>The speed of the voice in the range [0.6, 1.5]. 1.0 is the default speed. Larger numbers make the voice faster, smaller numbers make it slower. Applies to Telnyx `Ultra` voices; values outside this range are rejected by the synthesis engine. Soniox voices support a speed range of 0.7 to 1.3.</summary>
+        /// <summary>The speed of the voice in the range [0.6, 1.5]. 1.0 is the default speed. Larger numbers make the voice faster, smaller numbers make it slower. Applies to Telnyx `Ultra` voices; values outside this range are rejected by the synthesis engine. Soniox voices support a speed range of 0.7 to 1.3. For ElevenLabs voices this sets the ElevenLabs speed, limited to 0.7 to 1.2: values outside that range are clamped to the nearest bound.</summary>
         public double? VoiceSpeed { get => _explicitNullValueVoiceSpeed; set { _explicitNullValueVoiceSpeed = value; AdditionalData?.Remove("voice_speed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("voice_speed"); else _explicitNullProperties?.Remove("voice_speed"); } }
         private double? _explicitNullValueVoiceSpeed = default!;
         /// <summary>
@@ -135,10 +130,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         {
             AdditionalData = new Dictionary<string, object>();
             ExpressiveMode = false;
-            SimilarityBoost = 0.75;
-            Speed = 1.0;
+            SimilarityBoost = 0.5;
             Style = 0;
-            Temperature = 0.5;
             UseSpeakerBoost = true;
             VoiceSpeed = 1;
         }
@@ -158,7 +151,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(13)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "api_key_ref", n => { ApiKeyRef = n.GetStringValue(); } },
                 { "background_audio", n => { BackgroundAudio = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsBackgroundAudio>(global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsBackgroundAudio.CreateFromDiscriminatorValue); } },
@@ -166,7 +159,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "language", n => { Language = n.GetStringValue(); } },
                 { "language_boost", n => { LanguageBoost = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsLanguageBoost>(global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsLanguageBoost.CreateFromDiscriminatorValue); } },
                 { "similarity_boost", n => { SimilarityBoost = n.GetDoubleValue(); } },
-                { "speed", n => { Speed = n.GetDoubleValue(); } },
                 { "style", n => { Style = n.GetDoubleValue(); } },
                 { "temperature", n => { Temperature = n.GetDoubleValue(); } },
                 { "tool_call_audio", n => { ToolCallAudio = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsToolCallAudio>(global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsToolCallAudio.CreateFromDiscriminatorValue); } },
@@ -188,7 +180,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteStringValue("language", Language);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsLanguageBoost>("language_boost", LanguageBoost);
             writer.WriteDoubleValue("similarity_boost", SimilarityBoost);
-            writer.WriteDoubleValue("speed", Speed);
             writer.WriteDoubleValue("style", Style);
             writer.WriteDoubleValue("temperature", Temperature);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsToolCallAudio>("tool_call_audio", ToolCallAudio);

@@ -49,7 +49,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Bytes used on `/data` at the minute&apos;s last measurement. `null` when not measured in that minute.</summary>
         public int? DiskBytes { get => _explicitNullValueDiskBytes; set { _explicitNullValueDiskBytes = value; AdditionalData?.Remove("disk_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disk_bytes"); else _explicitNullProperties?.Remove("disk_bytes"); } }
         private int? _explicitNullValueDiskBytes = default!;
-        /// <summary>Per-GPU usage. Not reported yet: always `null`.</summary>
+        /// <summary>One entry per GPU, ordered by `index`; `null` when not reported for this period (for example, sandboxes started before GPU metrics, or images without glibc).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Telnyx.OpenApiClient.Models.GpuSample>? Gpus { get => _explicitNullValueGpus; set { _explicitNullValueGpus = value; AdditionalData?.Remove("gpus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gpus"); else _explicitNullProperties?.Remove("gpus"); } }

@@ -31,8 +31,14 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
             if (parseNode.GetChildNode("porting_order_id") is null) { _explicitNullValuePortingOrderId = default!; _explicitNullProperties?.Remove("porting_order_id"); }
             else if (parseNode.GetChildNode("porting_order_id") is { } nullNodePortingOrderId && nullNodePortingOrderId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PortingOrderId = null;
+            if (parseNode.GetChildNode("reject_details") is null) { _explicitNullValueRejectDetails = default!; _explicitNullProperties?.Remove("reject_details"); }
+            else if (parseNode.GetChildNode("reject_details") is { } nullNodeRejectDetails && nullNodeRejectDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RejectDetails = null;
+            if (parseNode.GetChildNode("reject_reason") is null) { _explicitNullValueRejectReason = default!; _explicitNullProperties?.Remove("reject_reason"); }
+            else if (parseNode.GetChildNode("reject_reason") is { } nullNodeRejectReason && nullNodeRejectReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RejectReason = null;
             if (parseNode.GetChildNode("updated_at") is null) { _explicitNullValueUpdatedAt = default!; _explicitNullProperties?.Remove("updated_at"); }
             else if (parseNode.GetChildNode("updated_at") is { } nullNodeUpdatedAt && nullNodeUpdatedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UpdatedAt = null;
+            if (parseNode.GetChildNode("validation_status") is null) { _explicitNullValueValidationStatus = default!; _explicitNullProperties?.Remove("validation_status"); }
+            else if (parseNode.GetChildNode("validation_status") is { } nullNodeValidationStatus && nullNodeValidationStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ValidationStatus = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -80,9 +86,39 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 #else
         public string RecordType { get; private set; }
 #endif
+        /// <summary>Human-readable detail matching reject_reason; null unless validation_status is rejected.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? RejectDetails { get => _explicitNullValueRejectDetails; set { _explicitNullValueRejectDetails = value; AdditionalData?.Remove("reject_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reject_details"); else _explicitNullProperties?.Remove("reject_details"); } }
+        private string? _explicitNullValueRejectDetails = default!;
+#nullable restore
+#else
+        public string RejectDetails { get => _explicitNullValueRejectDetails; set { _explicitNullValueRejectDetails = value; AdditionalData?.Remove("reject_details"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reject_details"); else _explicitNullProperties?.Remove("reject_details"); } }
+        private string _explicitNullValueRejectDetails = default!;
+#endif
+        /// <summary>Structured reason the document was rejected; null unless validation_status is rejected. other is used only for documents too large for automated processing (upload a smaller file or contact support).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentRejectReason? RejectReason { get => _explicitNullValueRejectReason; set { _explicitNullValueRejectReason = value; AdditionalData?.Remove("reject_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reject_reason"); else _explicitNullProperties?.Remove("reject_reason"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentRejectReason? _explicitNullValueRejectReason = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentRejectReason RejectReason { get => _explicitNullValueRejectReason; set { _explicitNullValueRejectReason = value; AdditionalData?.Remove("reject_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reject_reason"); else _explicitNullProperties?.Remove("reject_reason"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentRejectReason _explicitNullValueRejectReason = default!;
+#endif
         /// <summary>ISO 8601 formatted date indicating when the resource was updated.</summary>
         public DateTimeOffset? UpdatedAt { get => _explicitNullValueUpdatedAt; set { _explicitNullValueUpdatedAt = value; AdditionalData?.Remove("updated_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("updated_at"); else _explicitNullProperties?.Remove("updated_at"); } }
         private DateTimeOffset? _explicitNullValueUpdatedAt = default!;
+        /// <summary>Document validation outcome. pending: the document passed sync checks and awaits a possible async AI verdict, or sync validation failed open on a newly inserted row (transient download error or unexpected exception — sync checks not known to have passed). An async verdict is possible only when the porting order is not in draft status, the document_validation_worker feature flag is enabled, the document type is invoice or csr, the row is not a re-upload conflict, and enqueue succeeded — otherwise the row keeps its sync verdict (pending stays pending; rejected stays rejected). Sync validation produces only pending or rejected; validated and validated_with_warnings are produced exclusively by the async validator. rejected is the document&apos;s most recent validation outcome — fix per reject_details and re-upload under a NEW document_id (re-posting the same porting_order_id + document_id + document_type is a conflict: the stored verdict is preserved and no new validation is enqueued) — and is not guaranteed permanent: a later successful async pass can overwrite it. Transient async download failures preserve the stored verdict.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentValidationStatus? ValidationStatus { get => _explicitNullValueValidationStatus; set { _explicitNullValueValidationStatus = value; AdditionalData?.Remove("validation_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("validation_status"); else _explicitNullProperties?.Remove("validation_status"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentValidationStatus? _explicitNullValueValidationStatus = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentValidationStatus ValidationStatus { get => _explicitNullValueValidationStatus; set { _explicitNullValueValidationStatus = value; AdditionalData?.Remove("validation_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("validation_status"); else _explicitNullProperties?.Remove("validation_status"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentValidationStatus _explicitNullValueValidationStatus = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocument"/> and sets the default values.
         /// </summary>
@@ -106,7 +142,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "content_type", n => { ContentType = n.GetStringValue(); } },
                 { "created_at", n => { CreatedAt = n.GetDateTimeOffsetValue(); } },
@@ -116,7 +152,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "porting_order_id", n => { PortingOrderId = n.GetGuidValue(); } },
                 { "record_type", n => { RecordType = n.GetStringValue(); } },
+                { "reject_details", n => { RejectDetails = n.GetStringValue(); } },
+                { "reject_reason", n => { RejectReason = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentRejectReason>(global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentRejectReason.CreateFromDiscriminatorValue); } },
                 { "updated_at", n => { UpdatedAt = n.GetDateTimeOffsetValue(); } },
+                { "validation_status", n => { ValidationStatus = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentValidationStatus>(global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentValidationStatus.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -133,7 +172,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteStringValue("filename", Filename);
             writer.WriteGuidValue("id", Id);
             writer.WriteGuidValue("porting_order_id", PortingOrderId);
+            writer.WriteStringValue("reject_details", RejectDetails);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentRejectReason>("reject_reason", RejectReason);
             writer.WriteDateTimeOffsetValue("updated_at", UpdatedAt);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.PortingAdditionalDocumentValidationStatus>("validation_status", ValidationStatus);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

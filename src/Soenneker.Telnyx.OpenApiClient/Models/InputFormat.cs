@@ -24,5 +24,13 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         Linear32,
         #pragma warning restore CS1591
+        [EnumMember(Value = "mulaw")]
+        #pragma warning disable CS1591
+        Mulaw,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "alaw")]
+        #pragma warning disable CS1591
+        Alaw,
+        #pragma warning restore CS1591
     }
 }

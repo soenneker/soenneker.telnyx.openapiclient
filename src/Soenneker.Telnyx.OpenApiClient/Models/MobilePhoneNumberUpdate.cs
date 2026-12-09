@@ -29,6 +29,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("connection_id") is { } nullNodeConnectionId && nullNodeConnectionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectionId = null;
             if (parseNode.GetChildNode("customer_reference") is null) { _explicitNullValueCustomerReference = default!; _explicitNullProperties?.Remove("customer_reference"); }
             else if (parseNode.GetChildNode("customer_reference") is { } nullNodeCustomerReference && nullNodeCustomerReference.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomerReference = null;
+            if (parseNode.GetChildNode("hd_voice_enabled") is null) { _explicitNullValueHdVoiceEnabled = default!; _explicitNullProperties?.Remove("hd_voice_enabled"); }
+            else if (parseNode.GetChildNode("hd_voice_enabled") is { } nullNodeHdVoiceEnabled && nullNodeHdVoiceEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HdVoiceEnabled = null;
             if (parseNode.GetChildNode("inbound") is null) { _explicitNullValueInbound = default!; _explicitNullProperties?.Remove("inbound"); }
             else if (parseNode.GetChildNode("inbound") is { } nullNodeInbound && nullNodeInbound.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Inbound = null;
             if (parseNode.GetChildNode("inbound_call_screening") is null) { _explicitNullValueInboundCallScreening = default!; _explicitNullProperties?.Remove("inbound_call_screening"); }
@@ -96,6 +98,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string CustomerReference { get => _explicitNullValueCustomerReference; set { _explicitNullValueCustomerReference = value; AdditionalData?.Remove("customer_reference"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("customer_reference"); else _explicitNullProperties?.Remove("customer_reference"); } }
         private string _explicitNullValueCustomerReference = default!;
 #endif
+        /// <summary>Enable or disable HD voice for the phone number.</summary>
+        public bool? HdVoiceEnabled { get => _explicitNullValueHdVoiceEnabled; set { _explicitNullValueHdVoiceEnabled = value; AdditionalData?.Remove("hd_voice_enabled"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("hd_voice_enabled"); else _explicitNullProperties?.Remove("hd_voice_enabled"); } }
+        private bool? _explicitNullValueHdVoiceEnabled = default!;
         /// <summary>The inbound property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -155,7 +160,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(11)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "call_forwarding", n => { CallForwarding = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCallForwarding>(global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCallForwarding.CreateFromDiscriminatorValue); } },
                 { "call_recording", n => { CallRecording = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCallRecording>(global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCallRecording.CreateFromDiscriminatorValue); } },
@@ -163,6 +168,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "cnam_listing", n => { CnamListing = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCnamListing>(global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCnamListing.CreateFromDiscriminatorValue); } },
                 { "connection_id", n => { ConnectionId = n.GetStringValue(); } },
                 { "customer_reference", n => { CustomerReference = n.GetStringValue(); } },
+                { "hd_voice_enabled", n => { HdVoiceEnabled = n.GetBoolValue(); } },
                 { "inbound", n => { Inbound = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateInbound>(global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateInbound.CreateFromDiscriminatorValue); } },
                 { "inbound_call_screening", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateInboundCallScreening>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInboundCallScreening = default; _explicitNullProperties?.Remove("inbound_call_screening"); AdditionalData["inbound_call_screening"] = unknown; } else { InboundCallScreening = parsed; AdditionalData.Remove("inbound_call_screening"); } } },
                 { "noise_suppression", n => { NoiseSuppression = n.GetBoolValue(); } },
@@ -183,6 +189,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateCnamListing>("cnam_listing", CnamListing);
             writer.WriteStringValue("connection_id", ConnectionId);
             writer.WriteStringValue("customer_reference", CustomerReference);
+            writer.WriteBoolValue("hd_voice_enabled", HdVoiceEnabled);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateInbound>("inbound", Inbound);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.MobilePhoneNumberUpdateInboundCallScreening>("inbound_call_screening", InboundCallScreening);
             writer.WriteBoolValue("noise_suppression", NoiseSuppression);

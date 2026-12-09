@@ -2,8 +2,6 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
-using Soenneker.Telnyx.OpenApiClient.Messaging.Profiles.Item.Actions;
-using Soenneker.Telnyx.OpenApiClient.Messaging.Profiles.Item.Alphanumeric;
 using Soenneker.Telnyx.OpenApiClient.Messaging.Profiles.Item.Metrics;
 using System.Collections.Generic;
 using System.IO;
@@ -17,16 +15,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Messaging.Profiles.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ProfilesItemRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The actions property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Messaging.Profiles.Item.Actions.ActionsRequestBuilder Actions
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Messaging.Profiles.Item.Actions.ActionsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The alphanumeric property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Messaging.Profiles.Item.Alphanumeric.AlphanumericRequestBuilder Alphanumeric
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Messaging.Profiles.Item.Alphanumeric.AlphanumericRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The metrics property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Messaging.Profiles.Item.Metrics.MetricsRequestBuilder Metrics
         {

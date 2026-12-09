@@ -30,7 +30,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The phonetic alphabet used for the phoneme notation.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.IpaAlphabet? Alphabet { get => _explicitNullValueAlphabet; set { _explicitNullValueAlphabet = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("alphabet"); else _explicitNullProperties?.Remove("alphabet"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.IpaAlphabet? _explicitNullValueAlphabet = default!;
-        /// <summary>The phoneme notation representing the desired pronunciation.</summary>
+        /// <summary>The phoneme notation representing the desired pronunciation: 1-500 characters and at most 4,000 bytes (UTF-8).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Phoneme { get => _explicitNullValuePhoneme; set { _explicitNullValuePhoneme = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phoneme"); else _explicitNullProperties?.Remove("phoneme"); } }
@@ -40,7 +40,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Phoneme { get => _explicitNullValuePhoneme; set { _explicitNullValuePhoneme = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("phoneme"); else _explicitNullProperties?.Remove("phoneme"); } }
         private string _explicitNullValuePhoneme = default!;
 #endif
-        /// <summary>The text to match in the input. Case-insensitive matching is used during synthesis.</summary>
+        /// <summary>The text to match in the input: 1-200 characters and at most 1,600 bytes (UTF-8). Matching is case-insensitive. Text that starts and ends with a letter, digit or underscore matches whole words only; other text matches anywhere, including inside a word, and only its ASCII letters match case-insensitively. When items overlap, the leftmost match wins, and the longest match wins at the same position.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Text { get => _explicitNullValueText; set { _explicitNullValueText = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("text"); else _explicitNullProperties?.Remove("text"); } }

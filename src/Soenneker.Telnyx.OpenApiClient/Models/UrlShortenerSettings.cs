@@ -22,6 +22,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("domain") is { } nullNodeDomain && nullNodeDomain.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Domain = null;
             if (parseNode.GetChildNode("prefix") is null) { _explicitNullValuePrefix = default!; _explicitNullProperties?.Remove("prefix"); }
             else if (parseNode.GetChildNode("prefix") is { } nullNodePrefix && nullNodePrefix.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Prefix = null;
+            if (parseNode.GetChildNode("prevent_additional_segments") is null) { _explicitNullValuePreventAdditionalSegments = default!; _explicitNullProperties?.Remove("prevent_additional_segments"); }
+            else if (parseNode.GetChildNode("prevent_additional_segments") is { } nullNodePreventAdditionalSegments && nullNodePreventAdditionalSegments.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PreventAdditionalSegments = null;
             if (parseNode.GetChildNode("replace_blacklist_only") is null) { _explicitNullValueReplaceBlacklistOnly = default!; _explicitNullProperties?.Remove("replace_blacklist_only"); }
             else if (parseNode.GetChildNode("replace_blacklist_only") is { } nullNodeReplaceBlacklistOnly && nullNodeReplaceBlacklistOnly.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReplaceBlacklistOnly = null;
             if (parseNode.GetChildNode("send_webhooks") is null) { _explicitNullValueSendWebhooks = default!; _explicitNullProperties?.Remove("send_webhooks"); }
@@ -50,6 +52,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Prefix { get => _explicitNullValuePrefix; set { _explicitNullValuePrefix = value; AdditionalData?.Remove("prefix"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prefix"); else _explicitNullProperties?.Remove("prefix"); } }
         private string _explicitNullValuePrefix = default!;
 #endif
+        /// <summary>When true, preserves the original message body if URL replacement would increase the number of SMS message parts (segments).</summary>
+        public bool? PreventAdditionalSegments { get => _explicitNullValuePreventAdditionalSegments; set { _explicitNullValuePreventAdditionalSegments = value; AdditionalData?.Remove("prevent_additional_segments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("prevent_additional_segments"); else _explicitNullProperties?.Remove("prevent_additional_segments"); } }
+        private bool? _explicitNullValuePreventAdditionalSegments = default!;
         /// <summary>Use the link replacement tool only for links that are specifically blacklisted by Telnyx.</summary>
         public bool? ReplaceBlacklistOnly { get => _explicitNullValueReplaceBlacklistOnly; set { _explicitNullValueReplaceBlacklistOnly = value; AdditionalData?.Remove("replace_blacklist_only"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("replace_blacklist_only"); else _explicitNullProperties?.Remove("replace_blacklist_only"); } }
         private bool? _explicitNullValueReplaceBlacklistOnly = default!;
@@ -62,6 +67,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public UrlShortenerSettings()
         {
             AdditionalData = new Dictionary<string, object>();
+            PreventAdditionalSegments = false;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -81,10 +87,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "domain", n => { Domain = n.GetStringValue(); } },
                 { "prefix", n => { Prefix = n.GetStringValue(); } },
+                { "prevent_additional_segments", n => { PreventAdditionalSegments = n.GetBoolValue(); } },
                 { "replace_blacklist_only", n => { ReplaceBlacklistOnly = n.GetBoolValue(); } },
                 { "send_webhooks", n => { SendWebhooks = n.GetBoolValue(); } },
             };
@@ -98,6 +105,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("domain", Domain);
             writer.WriteStringValue("prefix", Prefix);
+            writer.WriteBoolValue("prevent_additional_segments", PreventAdditionalSegments);
             writer.WriteBoolValue("replace_blacklist_only", ReplaceBlacklistOnly);
             writer.WriteBoolValue("send_webhooks", SendWebhooks);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

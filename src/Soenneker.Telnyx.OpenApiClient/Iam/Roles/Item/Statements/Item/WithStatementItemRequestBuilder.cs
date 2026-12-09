@@ -63,7 +63,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles.Item.Statements.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Replaces a statement&apos;s effect and actions. Both are required. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+        /// Replaces a statement&apos;s effect, actions, and conditions. `effect` and `actions` are required, and leaving out `conditions` clears them. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -115,7 +115,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles.Item.Statements.Item
             return requestInfo;
         }
         /// <summary>
-        /// Replaces a statement&apos;s effect and actions. Both are required. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+        /// Replaces a statement&apos;s effect, actions, and conditions. `effect` and `actions` are required, and leaving out `conditions` clears them. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

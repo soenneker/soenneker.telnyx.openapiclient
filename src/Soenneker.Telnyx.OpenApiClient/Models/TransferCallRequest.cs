@@ -67,8 +67,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("record_track") is { } nullNodeRecordTrack && nullNodeRecordTrack.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecordTrack = null;
             if (parseNode.GetChildNode("record_trim") is null) { _explicitNullValueRecordTrim = default!; _explicitNullProperties?.Remove("record_trim"); }
             else if (parseNode.GetChildNode("record_trim") is { } nullNodeRecordTrim && nullNodeRecordTrim.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecordTrim = null;
-            if (parseNode.GetChildNode("route_to_mobile") is null) { _explicitNullValueRouteToMobile = default!; _explicitNullProperties?.Remove("route_to_mobile"); }
-            else if (parseNode.GetChildNode("route_to_mobile") is { } nullNodeRouteToMobile && nullNodeRouteToMobile.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RouteToMobile = null;
             if (parseNode.GetChildNode("send_digits_on_answer") is null) { _explicitNullValueSendDigitsOnAnswer = default!; _explicitNullProperties?.Remove("send_digits_on_answer"); }
             else if (parseNode.GetChildNode("send_digits_on_answer") is { } nullNodeSendDigitsOnAnswer && nullNodeSendDigitsOnAnswer.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SendDigitsOnAnswer = null;
             if (parseNode.GetChildNode("sip_auth_password") is null) { _explicitNullValueSipAuthPassword = default!; _explicitNullProperties?.Remove("sip_auth_password"); }
@@ -207,16 +205,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>When enabled, DTMF tones are not passed to the call participant. The webhooks containing the DTMF information will be sent.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestMuteDtmf? MuteDtmf { get => _explicitNullValueMuteDtmf; set { _explicitNullValueMuteDtmf = value; AdditionalData?.Remove("mute_dtmf"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mute_dtmf"); else _explicitNullProperties?.Remove("mute_dtmf"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestMuteDtmf? _explicitNullValueMuteDtmf = default!;
-        /// <summary>Specifies behavior after the bridge ends (i.e. the opposite leg either hangs up or is transferred). If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ParkAfterUnbridge { get => _explicitNullValueParkAfterUnbridge; set { _explicitNullValueParkAfterUnbridge = value; AdditionalData?.Remove("park_after_unbridge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("park_after_unbridge"); else _explicitNullProperties?.Remove("park_after_unbridge"); } }
-        private string? _explicitNullValueParkAfterUnbridge = default!;
-#nullable restore
-#else
-        public string ParkAfterUnbridge { get => _explicitNullValueParkAfterUnbridge; set { _explicitNullValueParkAfterUnbridge = value; AdditionalData?.Remove("park_after_unbridge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("park_after_unbridge"); else _explicitNullProperties?.Remove("park_after_unbridge"); } }
-        private string _explicitNullValueParkAfterUnbridge = default!;
-#endif
+        /// <summary>If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg. When park_after_unbridge is set, link_to becomes required.</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Models.SelfParkAfterUnbridge? ParkAfterUnbridge { get => _explicitNullValueParkAfterUnbridge; set { _explicitNullValueParkAfterUnbridge = value; AdditionalData?.Remove("park_after_unbridge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("park_after_unbridge"); else _explicitNullProperties?.Remove("park_after_unbridge"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.SelfParkAfterUnbridge? _explicitNullValueParkAfterUnbridge = default!;
         /// <summary>The list of comma-separated codecs in order of preference to be used during the call. The codecs supported are `G722`, `PCMU`, `PCMA`, `G729`, `OPUS`, `VP8`, `H264`, `AMR-WB`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -271,9 +262,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>When set to `trim-silence`, silence will be removed from the beginning and end of the recording.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.TrimSilenceRecordTrim? RecordTrim { get => _explicitNullValueRecordTrim; set { _explicitNullValueRecordTrim = value; AdditionalData?.Remove("record_trim"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("record_trim"); else _explicitNullProperties?.Remove("record_trim"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.TrimSilenceRecordTrim? _explicitNullValueRecordTrim = default!;
-        /// <summary>When set to true, routes the call directly to the mobile device associated with the destination Telnyx Mobile number, bypassing Inbound Calls Interception configured in the Telnyx Portal under Mobile Numbers → select the number → Voice → Call Interception. Use this when transferring an intercepted call to the mobile device to prevent the call from being intercepted again. Defaults to false.</summary>
-        public bool? RouteToMobile { get => _explicitNullValueRouteToMobile; set { _explicitNullValueRouteToMobile = value; AdditionalData?.Remove("route_to_mobile"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("route_to_mobile"); else _explicitNullProperties?.Remove("route_to_mobile"); } }
-        private bool? _explicitNullValueRouteToMobile = default!;
         /// <summary>DTMF digits to send automatically after the transfer destination answers. Useful for reaching an extension behind an IVR (e.g. `&quot;200&quot;` to dial extension 200 once the called party picks up). Allowed characters: `0-9`, `A-D`, `w` (0.5s pause), `W` (1s pause), `*`, `#`. Maximum 64 characters. When omitted, no automatic DTMF is sent. May also be supplied inline by appending `,&lt;digits&gt;` to `to` (e.g. `to=+18004247767,200`); if both forms are present, this explicit field takes precedence.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -340,7 +328,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string TargetLegClientState { get => _explicitNullValueTargetLegClientState; set { _explicitNullValueTargetLegClientState = value; AdditionalData?.Remove("target_leg_client_state"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_leg_client_state"); else _explicitNullProperties?.Remove("target_leg_client_state"); } }
         private string _explicitNullValueTargetLegClientState = default!;
 #endif
-        /// <summary>Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14400 seconds or 4 hours and this is also the maximum allowed call length.</summary>
+        /// <summary>Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14,400 seconds (4 hours). The maximum allowed call length is 43,200 seconds (12 hours).</summary>
         public int? TimeLimitSecs { get => _explicitNullValueTimeLimitSecs; set { _explicitNullValueTimeLimitSecs = value; AdditionalData?.Remove("time_limit_secs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_limit_secs"); else _explicitNullProperties?.Remove("time_limit_secs"); } }
         private int? _explicitNullValueTimeLimitSecs = default!;
         /// <summary>The number of seconds that Telnyx will wait for the call to be answered by the destination to which it is being transferred. If the timeout is reached before an answer is received, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `timeout` will be sent. Minimum value is 5 seconds. Maximum value is 600 seconds.</summary>
@@ -401,7 +389,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             EarlyMedia = true;
             RecordMaxLength = 0;
             RecordTimeoutSecs = 0;
-            RouteToMobile = false;
             TimeLimitSecs = 14400;
             TimeoutSecs = 30;
         }
@@ -421,7 +408,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(42)
+            return new Dictionary<string, Action<IParseNode>>(41)
             {
                 { "answering_machine_detection", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestAnsweringMachineDetection>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueAnsweringMachineDetection = default; _explicitNullProperties?.Remove("answering_machine_detection"); AdditionalData["answering_machine_detection"] = unknown; } else { AnsweringMachineDetection = parsed; AdditionalData.Remove("answering_machine_detection"); } } },
                 { "answering_machine_detection_config", n => { AnsweringMachineDetectionConfig = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestAnsweringMachineDetectionConfig>(global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestAnsweringMachineDetectionConfig.CreateFromDiscriminatorValue); } },
@@ -436,7 +423,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "media_encryption", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestMediaEncryption>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMediaEncryption = default; _explicitNullProperties?.Remove("media_encryption"); AdditionalData["media_encryption"] = unknown; } else { MediaEncryption = parsed; AdditionalData.Remove("media_encryption"); } } },
                 { "media_name", n => { MediaName = n.GetStringValue(); } },
                 { "mute_dtmf", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestMuteDtmf>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMuteDtmf = default; _explicitNullProperties?.Remove("mute_dtmf"); AdditionalData["mute_dtmf"] = unknown; } else { MuteDtmf = parsed; AdditionalData.Remove("mute_dtmf"); } } },
-                { "park_after_unbridge", n => { ParkAfterUnbridge = n.GetStringValue(); } },
+                { "park_after_unbridge", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.SelfParkAfterUnbridge>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueParkAfterUnbridge = default; _explicitNullProperties?.Remove("park_after_unbridge"); AdditionalData["park_after_unbridge"] = unknown; } else { ParkAfterUnbridge = parsed; AdditionalData.Remove("park_after_unbridge"); } } },
                 { "preferred_codecs", n => { PreferredCodecs = n.GetStringValue(); } },
                 { "privacy", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestPrivacy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePrivacy = default; _explicitNullProperties?.Remove("privacy"); AdditionalData["privacy"] = unknown; } else { Privacy = parsed; AdditionalData.Remove("privacy"); } } },
                 { "record", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.RecordFromAnswerRecord>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRecord = default; _explicitNullProperties?.Remove("record"); AdditionalData["record"] = unknown; } else { Record = parsed; AdditionalData.Remove("record"); } } },
@@ -448,7 +435,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "record_timeout_secs", n => { RecordTimeoutSecs = n.GetIntValue(); } },
                 { "record_track", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestRecordTrack>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRecordTrack = default; _explicitNullProperties?.Remove("record_track"); AdditionalData["record_track"] = unknown; } else { RecordTrack = parsed; AdditionalData.Remove("record_track"); } } },
                 { "record_trim", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TrimSilenceRecordTrim>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRecordTrim = default; _explicitNullProperties?.Remove("record_trim"); AdditionalData["record_trim"] = unknown; } else { RecordTrim = parsed; AdditionalData.Remove("record_trim"); } } },
-                { "route_to_mobile", n => { RouteToMobile = n.GetBoolValue(); } },
                 { "send_digits_on_answer", n => { SendDigitsOnAnswer = n.GetStringValue(); } },
                 { "sip_auth_password", n => { SipAuthPassword = n.GetStringValue(); } },
                 { "sip_auth_username", n => { SipAuthUsername = n.GetStringValue(); } },
@@ -487,7 +473,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestMediaEncryption>("media_encryption", MediaEncryption);
             writer.WriteStringValue("media_name", MediaName);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestMuteDtmf>("mute_dtmf", MuteDtmf);
-            writer.WriteStringValue("park_after_unbridge", ParkAfterUnbridge);
+            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.SelfParkAfterUnbridge>("park_after_unbridge", ParkAfterUnbridge);
             writer.WriteStringValue("preferred_codecs", PreferredCodecs);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestPrivacy>("privacy", Privacy);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.RecordFromAnswerRecord>("record", Record);
@@ -499,7 +485,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteIntValue("record_timeout_secs", RecordTimeoutSecs);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TransferCallRequestRecordTrack>("record_track", RecordTrack);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TrimSilenceRecordTrim>("record_trim", RecordTrim);
-            writer.WriteBoolValue("route_to_mobile", RouteToMobile);
             writer.WriteStringValue("send_digits_on_answer", SendDigitsOnAnswer);
             writer.WriteStringValue("sip_auth_password", SipAuthPassword);
             writer.WriteStringValue("sip_auth_username", SipAuthUsername);

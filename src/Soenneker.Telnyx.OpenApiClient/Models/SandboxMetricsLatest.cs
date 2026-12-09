@@ -42,7 +42,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Bytes used on `/data`, the sandbox&apos;s disk, measured outside the sandbox every one to two minutes; for display only. It doesn&apos;t include the root filesystem. `null` when not measured.</summary>
         public int? DiskBytes { get => _explicitNullValueDiskBytes; set { _explicitNullValueDiskBytes = value; AdditionalData?.Remove("disk_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("disk_bytes"); else _explicitNullProperties?.Remove("disk_bytes"); } }
         private int? _explicitNullValueDiskBytes = default!;
-        /// <summary>Per-GPU usage. Not reported yet: always `null`.</summary>
+        /// <summary>One entry per GPU, ordered by `index`; `null` when not reported for this period (for example, sandboxes started before GPU metrics, or images without glibc).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Telnyx.OpenApiClient.Models.LatestGpu>? Gpus { get => _explicitNullValueGpus; set { _explicitNullValueGpus = value; AdditionalData?.Remove("gpus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("gpus"); else _explicitNullProperties?.Remove("gpus"); } }
@@ -61,7 +61,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Host-measured (trusted). Bytes sent from the sandbox since the previous sample (usually about 15 s earlier; for the first, since the sandbox started). `null` when not reported.</summary>
         public int? NetTxBytes { get => _explicitNullValueNetTxBytes; set { _explicitNullValueNetTxBytes = value; AdditionalData?.Remove("net_tx_bytes"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("net_tx_bytes"); else _explicitNullProperties?.Remove("net_tx_bytes"); } }
         private int? _explicitNullValueNetTxBytes = default!;
-        /// <summary>When the sample was taken.</summary>
+        /// <summary>When the latest sample was taken. Each value in `latest` is from within a minute of it, except `disk_bytes`, which is refreshed every one to two minutes and shown for up to four, and `gpus`; both may be newer than `ts`.</summary>
         public DateTimeOffset? Ts { get => _explicitNullValueTs; set { _explicitNullValueTs = value; AdditionalData?.Remove("ts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ts"); else _explicitNullProperties?.Remove("ts"); } }
         private DateTimeOffset? _explicitNullValueTs = default!;
         /// <summary>

@@ -27,6 +27,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         FocDateConfirmed,
         #pragma warning restore CS1591
+        [EnumMember(Value = "activation-in-progress")]
+        #pragma warning disable CS1591
+        ActivationInProgress,
+        #pragma warning restore CS1591
         [EnumMember(Value = "ported")]
         #pragma warning disable CS1591
         Ported,

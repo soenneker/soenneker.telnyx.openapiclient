@@ -93,7 +93,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The audio file format used when storing the call recording. Can be either `mp3` or `wav`.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestFormat? Format { get => _explicitNullValueFormat; set { _explicitNullValueFormat = value; AdditionalData?.Remove("format"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("format"); else _explicitNullProperties?.Remove("format"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestFormat? _explicitNullValueFormat = default!;
-        /// <summary>Defines the maximum length for the recording in seconds. The minimum value is 0. The maximum value is 14400. The default value is 0 (infinite)</summary>
+        /// <summary>Defines the maximum length for the recording in seconds. The minimum value is 0. The maximum value is 43,200. The default value is 0 (infinite)</summary>
         public int? MaxLength { get => _explicitNullValueMaxLength; set { _explicitNullValueMaxLength = value; AdditionalData?.Remove("max_length"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("max_length"); else _explicitNullProperties?.Remove("max_length"); } }
         private int? _explicitNullValueMaxLength = default!;
         /// <summary>If enabled, a beep sound will be played at the start of a recording.</summary>
@@ -102,7 +102,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The audio track to be recorded. Can be either `both`, `inbound` or `outbound`. If only single track is specified (`inbound`, `outbound`), `channels` configuration is ignored and it will be recorded as mono (single channel).</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestRecordingTrack? RecordingTrack { get => _explicitNullValueRecordingTrack; set { _explicitNullValueRecordingTrack = value; AdditionalData?.Remove("recording_track"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("recording_track"); else _explicitNullProperties?.Remove("recording_track"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestRecordingTrack? _explicitNullValueRecordingTrack = default!;
-        /// <summary>Silences spoken details of the given kinds in the recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.</summary>
+        /// <summary>Silences spoken details of the given kinds in the recording: `pci` (card number, expiry date, security code), `pii` (personal details such as names, phone numbers, addresses and other identifying numbers) and `phi` (health details such as medications, doses and conditions). Redaction works on English speech only. Redacted recordings are charged at the Deepgram speech-to-text rate.Note: when redaction is enabled, transcription is forced on and requires a Deepgram transcription engine with an English transcription language.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestRedactionItem?>? Redaction { get => _explicitNullValueRedaction; set { _explicitNullValueRedaction = value; AdditionalData?.Remove("redaction"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("redaction"); else _explicitNullProperties?.Remove("redaction"); } }
@@ -119,8 +119,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public bool? Transcription { get => _explicitNullValueTranscription; set { _explicitNullValueTranscription = value; AdditionalData?.Remove("transcription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription"); else _explicitNullProperties?.Remove("transcription"); } }
         private bool? _explicitNullValueTranscription = default!;
         /// <summary>Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestTranscriptionEngine? TranscriptionEngine { get => _explicitNullValueTranscriptionEngine; set { _explicitNullValueTranscriptionEngine = value; AdditionalData?.Remove("transcription_engine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_engine"); else _explicitNullProperties?.Remove("transcription_engine"); } }
-        private global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestTranscriptionEngine? _explicitNullValueTranscriptionEngine = default!;
+#nullable enable
+        public string? TranscriptionEngine { get => _explicitNullValueTranscriptionEngine; set { _explicitNullValueTranscriptionEngine = value; AdditionalData?.Remove("transcription_engine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_engine"); else _explicitNullProperties?.Remove("transcription_engine"); } }
+        private string? _explicitNullValueTranscriptionEngine = default!;
+#nullable restore
         /// <summary>Language code for transcription. Note: Not all languages are supported by all transcription engines (google, telnyx, deepgram). See engine-specific documentation for supported values.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionLanguage? TranscriptionLanguage { get => _explicitNullValueTranscriptionLanguage; set { _explicitNullValueTranscriptionLanguage = value; AdditionalData?.Remove("transcription_language"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_language"); else _explicitNullProperties?.Remove("transcription_language"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionLanguage? _explicitNullValueTranscriptionLanguage = default!;
@@ -182,7 +184,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "redaction", n => { Redaction = n.GetCollectionOfEnumValues<global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestRedactionItem>()?.AsList(); } },
                 { "timeout_secs", n => { TimeoutSecs = n.GetIntValue(); } },
                 { "transcription", n => { Transcription = n.GetBoolValue(); } },
-                { "transcription_engine", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestTranscriptionEngine>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTranscriptionEngine = default; _explicitNullProperties?.Remove("transcription_engine"); AdditionalData["transcription_engine"] = unknown; } else { TranscriptionEngine = parsed; AdditionalData.Remove("transcription_engine"); } } },
+                { "transcription_engine", n => { TranscriptionEngine = n.GetStringValue(); } },
                 { "transcription_language", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionLanguage>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTranscriptionLanguage = default; _explicitNullProperties?.Remove("transcription_language"); AdditionalData["transcription_language"] = unknown; } else { TranscriptionLanguage = parsed; AdditionalData.Remove("transcription_language"); } } },
                 { "transcription_max_speaker_count", n => { TranscriptionMaxSpeakerCount = n.GetIntValue(); } },
                 { "transcription_min_speaker_count", n => { TranscriptionMinSpeakerCount = n.GetIntValue(); } },
@@ -209,7 +211,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteCollectionOfEnumValues<global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestRedactionItem>("redaction", Redaction);
             writer.WriteIntValue("timeout_secs", TimeoutSecs);
             writer.WriteBoolValue("transcription", Transcription);
-            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.StartRecordingRequestTranscriptionEngine>("transcription_engine", TranscriptionEngine);
+            writer.WriteStringValue("transcription_engine", TranscriptionEngine);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionLanguage>("transcription_language", TranscriptionLanguage);
             writer.WriteIntValue("transcription_max_speaker_count", TranscriptionMaxSpeakerCount);
             writer.WriteIntValue("transcription_min_speaker_count", TranscriptionMinSpeakerCount);

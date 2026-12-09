@@ -28,6 +28,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("hints") is { } nullNodeHints && nullNodeHints.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Hints = null;
             if (parseNode.GetChildNode("interim_results") is null) { _explicitNullValueInterimResults = default!; _explicitNullProperties?.Remove("interim_results"); }
             else if (parseNode.GetChildNode("interim_results") is { } nullNodeInterimResults && nullNodeInterimResults.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InterimResults = null;
+            if (parseNode.GetChildNode("keyterms") is null) { _explicitNullValueKeyterms = default!; _explicitNullProperties?.Remove("keyterms"); }
+            else if (parseNode.GetChildNode("keyterms") is { } nullNodeKeyterms && nullNodeKeyterms.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Keyterms = null;
             if (parseNode.GetChildNode("language") is null) { _explicitNullValueLanguage = default!; _explicitNullProperties?.Remove("language"); }
             else if (parseNode.GetChildNode("language") is { } nullNodeLanguage && nullNodeLanguage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Language = null;
             if (parseNode.GetChildNode("max_endpoint_delay_ms") is null) { _explicitNullValueMaxEndpointDelayMs = default!; _explicitNullProperties?.Remove("max_endpoint_delay_ms"); }
@@ -83,6 +85,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Whether to send also interim results. If set to false, only final results will be sent.</summary>
         public bool? InterimResults { get => _explicitNullValueInterimResults; set { _explicitNullValueInterimResults = value; AdditionalData?.Remove("interim_results"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interim_results"); else _explicitNullProperties?.Remove("interim_results"); } }
         private bool? _explicitNullValueInterimResults = default!;
+        /// <summary>Key terms to boost during recognition, such as product names or acronyms. At most 12 terms of at most 32 bytes each (UTF-8); more terms, or a longer term, return 422.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Keyterms { get => _explicitNullValueKeyterms; set { _explicitNullValueKeyterms = value; AdditionalData?.Remove("keyterms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keyterms"); else _explicitNullProperties?.Remove("keyterms"); } }
+        private List<string>? _explicitNullValueKeyterms = default!;
+#nullable restore
+#else
+        public List<string> Keyterms { get => _explicitNullValueKeyterms; set { _explicitNullValueKeyterms = value; AdditionalData?.Remove("keyterms"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keyterms"); else _explicitNullProperties?.Remove("keyterms"); } }
+        private List<string> _explicitNullValueKeyterms = default!;
+#endif
         /// <summary>Language to use for speech recognition</summary>
 #nullable enable
         public string? Language { get => _explicitNullValueLanguage; set { _explicitNullValueLanguage = value; AdditionalData?.Remove("language"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language"); else _explicitNullProperties?.Remove("language"); } }
@@ -159,13 +171,14 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "api_key_ref", n => { ApiKeyRef = n.GetStringValue(); } },
                 { "enable_endpoint_detection", n => { EnableEndpointDetection = n.GetBoolValue(); } },
                 { "enable_speaker_diarization", n => { EnableSpeakerDiarization = n.GetBoolValue(); } },
                 { "hints", n => { Hints = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "interim_results", n => { InterimResults = n.GetBoolValue(); } },
+                { "keyterms", n => { Keyterms = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "language", n => { Language = n.GetStringValue(); } },
                 { "max_endpoint_delay_ms", n => { MaxEndpointDelayMs = n.GetIntValue(); } },
                 { "max_speaker_count", n => { MaxSpeakerCount = n.GetIntValue(); } },
@@ -191,6 +204,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteBoolValue("enable_speaker_diarization", EnableSpeakerDiarization);
             writer.WriteCollectionOfPrimitiveValues<string>("hints", Hints);
             writer.WriteBoolValue("interim_results", InterimResults);
+            writer.WriteCollectionOfPrimitiveValues<string>("keyterms", Keyterms);
             writer.WriteStringValue("language", Language);
             writer.WriteIntValue("max_endpoint_delay_ms", MaxEndpointDelayMs);
             writer.WriteIntValue("max_speaker_count", MaxSpeakerCount);

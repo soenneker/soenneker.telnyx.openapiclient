@@ -96,7 +96,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Whether the request was allowed or refused.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.IamAccessLogDecision? Decision { get => _explicitNullValueDecision; set { _explicitNullValueDecision = value; AdditionalData?.Remove("decision"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("decision"); else _explicitNullProperties?.Remove("decision"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.IamAccessLogDecision? _explicitNullValueDecision = default!;
-        /// <summary>Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_denied`, or `credential_scope_not_allowed`.</summary>
+        /// <summary>Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DecisionReason { get => _explicitNullValueDecisionReason; set { _explicitNullValueDecisionReason = value; AdditionalData?.Remove("decision_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("decision_reason"); else _explicitNullProperties?.Remove("decision_reason"); } }

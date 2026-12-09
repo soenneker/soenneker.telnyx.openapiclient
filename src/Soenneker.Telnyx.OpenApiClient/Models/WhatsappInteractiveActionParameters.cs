@@ -19,6 +19,22 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("display_text") is null) { _explicitNullValueDisplayText = default!; _explicitNullProperties?.Remove("display_text"); }
             else if (parseNode.GetChildNode("display_text") is { } nullNodeDisplayText && nullNodeDisplayText.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayText = null;
+            if (parseNode.GetChildNode("flow_action") is null) { _explicitNullValueFlowAction = default!; _explicitNullProperties?.Remove("flow_action"); }
+            else if (parseNode.GetChildNode("flow_action") is { } nullNodeFlowAction && nullNodeFlowAction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FlowAction = null;
+            if (parseNode.GetChildNode("flow_action_payload") is null) { _explicitNullValueFlowActionPayload = default!; _explicitNullProperties?.Remove("flow_action_payload"); }
+            else if (parseNode.GetChildNode("flow_action_payload") is { } nullNodeFlowActionPayload && nullNodeFlowActionPayload.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FlowActionPayload = null;
+            if (parseNode.GetChildNode("flow_cta") is null) { _explicitNullValueFlowCta = default!; _explicitNullProperties?.Remove("flow_cta"); }
+            else if (parseNode.GetChildNode("flow_cta") is { } nullNodeFlowCta && nullNodeFlowCta.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FlowCta = null;
+            if (parseNode.GetChildNode("flow_id") is null) { _explicitNullValueFlowId = default!; _explicitNullProperties?.Remove("flow_id"); }
+            else if (parseNode.GetChildNode("flow_id") is { } nullNodeFlowId && nullNodeFlowId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FlowId = null;
+            if (parseNode.GetChildNode("flow_message_version") is null) { _explicitNullValueFlowMessageVersion = default!; _explicitNullProperties?.Remove("flow_message_version"); }
+            else if (parseNode.GetChildNode("flow_message_version") is { } nullNodeFlowMessageVersion && nullNodeFlowMessageVersion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FlowMessageVersion = null;
+            if (parseNode.GetChildNode("flow_name") is null) { _explicitNullValueFlowName = default!; _explicitNullProperties?.Remove("flow_name"); }
+            else if (parseNode.GetChildNode("flow_name") is { } nullNodeFlowName && nullNodeFlowName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FlowName = null;
+            if (parseNode.GetChildNode("flow_token") is null) { _explicitNullValueFlowToken = default!; _explicitNullProperties?.Remove("flow_token"); }
+            else if (parseNode.GetChildNode("flow_token") is { } nullNodeFlowToken && nullNodeFlowToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FlowToken = null;
+            if (parseNode.GetChildNode("mode") is null) { _explicitNullValueMode = default!; _explicitNullProperties?.Remove("mode"); }
+            else if (parseNode.GetChildNode("mode") is { } nullNodeMode && nullNodeMode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Mode = null;
             if (parseNode.GetChildNode("url") is null) { _explicitNullValueUrl = default!; _explicitNullProperties?.Remove("url"); }
             else if (parseNode.GetChildNode("url") is { } nullNodeUrl && nullNodeUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Url = null;
         }
@@ -35,6 +51,72 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string DisplayText { get => _explicitNullValueDisplayText; set { _explicitNullValueDisplayText = value; AdditionalData?.Remove("display_text"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_text"); else _explicitNullProperties?.Remove("display_text"); } }
         private string _explicitNullValueDisplayText = default!;
 #endif
+        /// <summary>how the flow starts. navigate opens the screen in flow_action_payload; data_exchange requests the first screen from the business&apos;s flow endpoint. Defaults to navigate</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowAction? FlowAction { get => _explicitNullValueFlowAction; set { _explicitNullValueFlowAction = value; AdditionalData?.Remove("flow_action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_action"); else _explicitNullProperties?.Remove("flow_action"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowAction? _explicitNullValueFlowAction = default!;
+        /// <summary>optional initial screen and data. When omitted, the flow opens on its first entry screen. Must be omitted when flow_action is data_exchange</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowActionPayload? FlowActionPayload { get => _explicitNullValueFlowActionPayload; set { _explicitNullValueFlowActionPayload = value; AdditionalData?.Remove("flow_action_payload"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_action_payload"); else _explicitNullProperties?.Remove("flow_action_payload"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowActionPayload? _explicitNullValueFlowActionPayload = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowActionPayload FlowActionPayload { get => _explicitNullValueFlowActionPayload; set { _explicitNullValueFlowActionPayload = value; AdditionalData?.Remove("flow_action_payload"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_action_payload"); else _explicitNullProperties?.Remove("flow_action_payload"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowActionPayload _explicitNullValueFlowActionPayload = default!;
+#endif
+        /// <summary>text of the button that opens the flow, 1-20 characters, no emoji. Required for flow messages</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FlowCta { get => _explicitNullValueFlowCta; set { _explicitNullValueFlowCta = value; AdditionalData?.Remove("flow_cta"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_cta"); else _explicitNullProperties?.Remove("flow_cta"); } }
+        private string? _explicitNullValueFlowCta = default!;
+#nullable restore
+#else
+        public string FlowCta { get => _explicitNullValueFlowCta; set { _explicitNullValueFlowCta = value; AdditionalData?.Remove("flow_cta"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_cta"); else _explicitNullProperties?.Remove("flow_cta"); } }
+        private string _explicitNullValueFlowCta = default!;
+#endif
+        /// <summary>ID of the flow to open. Provide exactly one of flow_id or flow_name</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FlowId { get => _explicitNullValueFlowId; set { _explicitNullValueFlowId = value; AdditionalData?.Remove("flow_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_id"); else _explicitNullProperties?.Remove("flow_id"); } }
+        private string? _explicitNullValueFlowId = default!;
+#nullable restore
+#else
+        public string FlowId { get => _explicitNullValueFlowId; set { _explicitNullValueFlowId = value; AdditionalData?.Remove("flow_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_id"); else _explicitNullProperties?.Remove("flow_id"); } }
+        private string _explicitNullValueFlowId = default!;
+#endif
+        /// <summary>flow message version, must be 3. Required for flow messages</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FlowMessageVersion { get => _explicitNullValueFlowMessageVersion; set { _explicitNullValueFlowMessageVersion = value; AdditionalData?.Remove("flow_message_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_message_version"); else _explicitNullProperties?.Remove("flow_message_version"); } }
+        private string? _explicitNullValueFlowMessageVersion = default!;
+#nullable restore
+#else
+        public string FlowMessageVersion { get => _explicitNullValueFlowMessageVersion; set { _explicitNullValueFlowMessageVersion = value; AdditionalData?.Remove("flow_message_version"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_message_version"); else _explicitNullProperties?.Remove("flow_message_version"); } }
+        private string _explicitNullValueFlowMessageVersion = default!;
+#endif
+        /// <summary>name of the flow to open. Provide exactly one of flow_id or flow_name</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FlowName { get => _explicitNullValueFlowName; set { _explicitNullValueFlowName = value; AdditionalData?.Remove("flow_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_name"); else _explicitNullProperties?.Remove("flow_name"); } }
+        private string? _explicitNullValueFlowName = default!;
+#nullable restore
+#else
+        public string FlowName { get => _explicitNullValueFlowName; set { _explicitNullValueFlowName = value; AdditionalData?.Remove("flow_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_name"); else _explicitNullProperties?.Remove("flow_name"); } }
+        private string _explicitNullValueFlowName = default!;
+#endif
+        /// <summary>business-generated identifier for the flow session. Returned in the flow response for correlation</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? FlowToken { get => _explicitNullValueFlowToken; set { _explicitNullValueFlowToken = value; AdditionalData?.Remove("flow_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_token"); else _explicitNullProperties?.Remove("flow_token"); } }
+        private string? _explicitNullValueFlowToken = default!;
+#nullable restore
+#else
+        public string FlowToken { get => _explicitNullValueFlowToken; set { _explicitNullValueFlowToken = value; AdditionalData?.Remove("flow_token"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("flow_token"); else _explicitNullProperties?.Remove("flow_token"); } }
+        private string _explicitNullValueFlowToken = default!;
+#endif
+        /// <summary>use draft to test an unpublished flow. Defaults to published</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersMode? Mode { get => _explicitNullValueMode; set { _explicitNullValueMode = value; AdditionalData?.Remove("mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("mode"); else _explicitNullProperties?.Remove("mode"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersMode? _explicitNullValueMode = default!;
         /// <summary>button URL to load when tapped by the user</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -68,9 +150,17 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "display_text", n => { DisplayText = n.GetStringValue(); } },
+                { "flow_action", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowAction>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueFlowAction = default; _explicitNullProperties?.Remove("flow_action"); AdditionalData["flow_action"] = unknown; } else { FlowAction = parsed; AdditionalData.Remove("flow_action"); } } },
+                { "flow_action_payload", n => { FlowActionPayload = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowActionPayload>(global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowActionPayload.CreateFromDiscriminatorValue); } },
+                { "flow_cta", n => { FlowCta = n.GetStringValue(); } },
+                { "flow_id", n => { FlowId = n.GetStringValue(); } },
+                { "flow_message_version", n => { FlowMessageVersion = n.GetStringValue(); } },
+                { "flow_name", n => { FlowName = n.GetStringValue(); } },
+                { "flow_token", n => { FlowToken = n.GetStringValue(); } },
+                { "mode", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersMode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMode = default; _explicitNullProperties?.Remove("mode"); AdditionalData["mode"] = unknown; } else { Mode = parsed; AdditionalData.Remove("mode"); } } },
                 { "url", n => { Url = n.GetStringValue(); } },
             };
         }
@@ -82,6 +172,14 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("display_text", DisplayText);
+            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowAction>("flow_action", FlowAction);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersFlowActionPayload>("flow_action_payload", FlowActionPayload);
+            writer.WriteStringValue("flow_cta", FlowCta);
+            writer.WriteStringValue("flow_id", FlowId);
+            writer.WriteStringValue("flow_message_version", FlowMessageVersion);
+            writer.WriteStringValue("flow_name", FlowName);
+            writer.WriteStringValue("flow_token", FlowToken);
+            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.WhatsappInteractiveActionParametersMode>("mode", Mode);
             writer.WriteStringValue("url", Url);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

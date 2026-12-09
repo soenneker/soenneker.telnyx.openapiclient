@@ -337,15 +337,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         private string _explicitNullValueMediaName = default!;
 #endif
         /// <summary>If supplied with the value `self`, the current leg will be parked after unbridge. If not set, the default behavior is to hang up the leg. When park_after_unbridge is set, link_to becomes required.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? ParkAfterUnbridge { get => _explicitNullValueParkAfterUnbridge; set { _explicitNullValueParkAfterUnbridge = value; AdditionalData?.Remove("park_after_unbridge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("park_after_unbridge"); else _explicitNullProperties?.Remove("park_after_unbridge"); } }
-        private string? _explicitNullValueParkAfterUnbridge = default!;
-#nullable restore
-#else
-        public string ParkAfterUnbridge { get => _explicitNullValueParkAfterUnbridge; set { _explicitNullValueParkAfterUnbridge = value; AdditionalData?.Remove("park_after_unbridge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("park_after_unbridge"); else _explicitNullProperties?.Remove("park_after_unbridge"); } }
-        private string _explicitNullValueParkAfterUnbridge = default!;
-#endif
+        public global::Soenneker.Telnyx.OpenApiClient.Models.SelfParkAfterUnbridge? ParkAfterUnbridge { get => _explicitNullValueParkAfterUnbridge; set { _explicitNullValueParkAfterUnbridge = value; AdditionalData?.Remove("park_after_unbridge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("park_after_unbridge"); else _explicitNullProperties?.Remove("park_after_unbridge"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.SelfParkAfterUnbridge? _explicitNullValueParkAfterUnbridge = default!;
         /// <summary>The list of comma-separated codecs in a preferred order for the forked media to be received.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -522,7 +515,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>The role of the supervisor call. &apos;barge&apos; means that supervisor call hears and is being heard by both ends of the call (caller &amp; callee). &apos;whisper&apos; means that only supervised_call_control_id hears supervisor but supervisor can hear everything. &apos;monitor&apos; means that nobody can hear supervisor call, but supervisor can hear everything on the call.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.CallRequestSupervisorRole? SupervisorRole { get => _explicitNullValueSupervisorRole; set { _explicitNullValueSupervisorRole = value; AdditionalData?.Remove("supervisor_role"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("supervisor_role"); else _explicitNullProperties?.Remove("supervisor_role"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.CallRequestSupervisorRole? _explicitNullValueSupervisorRole = default!;
-        /// <summary>Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14400 seconds or 4 hours and this is also the maximum allowed call length.</summary>
+        /// <summary>Sets the maximum duration of a Call Control Leg in seconds. If the time limit is reached, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `time_limit` will be sent. For example, by setting a time limit of 120 seconds, a Call Leg will be automatically terminated two minutes after being answered. The default time limit is 14,400 seconds (4 hours). The maximum allowed call length is 43,200 seconds (12 hours).</summary>
         public int? TimeLimitSecs { get => _explicitNullValueTimeLimitSecs; set { _explicitNullValueTimeLimitSecs = value; AdditionalData?.Remove("time_limit_secs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("time_limit_secs"); else _explicitNullProperties?.Remove("time_limit_secs"); } }
         private int? _explicitNullValueTimeLimitSecs = default!;
         /// <summary>The number of seconds that Telnyx will wait for the call to be answered by the destination to which it is being called. If the timeout is reached before an answer is received, the call will hangup and a `call.hangup` webhook with a `hangup_cause` of `timeout` will be sent. Minimum value is 5 seconds. Maximum value is 600 seconds.</summary>
@@ -650,7 +643,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "link_to", n => { LinkTo = n.GetStringValue(); } },
                 { "media_encryption", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.CallRequestMediaEncryption>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMediaEncryption = default; _explicitNullProperties?.Remove("media_encryption"); AdditionalData["media_encryption"] = unknown; } else { MediaEncryption = parsed; AdditionalData.Remove("media_encryption"); } } },
                 { "media_name", n => { MediaName = n.GetStringValue(); } },
-                { "park_after_unbridge", n => { ParkAfterUnbridge = n.GetStringValue(); } },
+                { "park_after_unbridge", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.SelfParkAfterUnbridge>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueParkAfterUnbridge = default; _explicitNullProperties?.Remove("park_after_unbridge"); AdditionalData["park_after_unbridge"] = unknown; } else { ParkAfterUnbridge = parsed; AdditionalData.Remove("park_after_unbridge"); } } },
                 { "preferred_codecs", n => { PreferredCodecs = n.GetStringValue(); } },
                 { "prevent_double_bridge", n => { PreventDoubleBridge = n.GetBoolValue(); } },
                 { "privacy", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.CallRequestPrivacy>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePrivacy = default; _explicitNullProperties?.Remove("privacy"); AdditionalData["privacy"] = unknown; } else { Privacy = parsed; AdditionalData.Remove("privacy"); } } },
@@ -726,7 +719,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteStringValue("link_to", LinkTo);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.CallRequestMediaEncryption>("media_encryption", MediaEncryption);
             writer.WriteStringValue("media_name", MediaName);
-            writer.WriteStringValue("park_after_unbridge", ParkAfterUnbridge);
+            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.SelfParkAfterUnbridge>("park_after_unbridge", ParkAfterUnbridge);
             writer.WriteStringValue("preferred_codecs", PreferredCodecs);
             writer.WriteBoolValue("prevent_double_bridge", PreventDoubleBridge);
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.CallRequestPrivacy>("privacy", Privacy);

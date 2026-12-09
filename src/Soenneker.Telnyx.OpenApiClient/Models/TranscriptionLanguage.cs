@@ -987,5 +987,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         ZuZa,
         #pragma warning restore CS1591
+        [EnumMember(Value = "multi")]
+        #pragma warning disable CS1591
+        Multi,
+        #pragma warning restore CS1591
     }
 }

@@ -4,8 +4,6 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Telnyx.OpenApiClient.Reports.Cdr_usage_reports;
 using Soenneker.Telnyx.OpenApiClient.Reports.Mdr_usage_reports;
-using Soenneker.Telnyx.OpenApiClient.Reports.Mdrs;
-using Soenneker.Telnyx.OpenApiClient.Reports.Wdrs;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -27,16 +25,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Reports
         public global::Soenneker.Telnyx.OpenApiClient.Reports.Mdr_usage_reports.Mdr_usage_reportsRequestBuilder Mdr_usage_reports
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Reports.Mdr_usage_reports.Mdr_usage_reportsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The mdrs property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Reports.Mdrs.MdrsRequestBuilder Mdrs
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Reports.Mdrs.MdrsRequestBuilder(PathParameters, RequestAdapter);
-        }
-        /// <summary>The wdrs property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Reports.Wdrs.WdrsRequestBuilder Wdrs
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Reports.Wdrs.WdrsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Telnyx.OpenApiClient.Reports.ReportsRequestBuilder"/> and sets the default values.

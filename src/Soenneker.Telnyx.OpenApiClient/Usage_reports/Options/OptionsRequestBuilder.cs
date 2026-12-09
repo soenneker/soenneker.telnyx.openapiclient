@@ -94,7 +94,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Usage_reports.Options
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class OptionsRequestBuilderGetQueryParameters 
         {
-            /// <summary>Options (dimensions and metrics) for a given product. If none specified, all products will be returned.</summary>
+            /// <summary>Product to return options (dimensions and metrics) for, for example `sip-trunking` or `messaging`. Omit it to return every product, which is the full list of valid `product` values.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("product")]

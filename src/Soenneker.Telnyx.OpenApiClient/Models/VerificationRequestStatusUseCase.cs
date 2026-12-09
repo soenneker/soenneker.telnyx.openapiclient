@@ -179,5 +179,13 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         WorkshopAlerts,
         #pragma warning restore CS1591
+        [EnumMember(Value = "Employee Alerts")]
+        #pragma warning disable CS1591
+        EmployeeAlerts,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "Notifications")]
+        #pragma warning disable CS1591
+        Notifications,
+        #pragma warning restore CS1591
     }
 }

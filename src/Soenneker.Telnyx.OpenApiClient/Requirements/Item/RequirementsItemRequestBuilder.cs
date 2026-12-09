@@ -4,7 +4,6 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Telnyx.OpenApiClient.Models;
-using Soenneker.Telnyx.OpenApiClient.Requirements.Item.Versions;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -18,11 +17,6 @@ namespace Soenneker.Telnyx.OpenApiClient.Requirements.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class RequirementsItemRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The versions property</summary>
-        public global::Soenneker.Telnyx.OpenApiClient.Requirements.Item.Versions.VersionsRequestBuilder Versions
-        {
-            get => new global::Soenneker.Telnyx.OpenApiClient.Requirements.Item.Versions.VersionsRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Telnyx.OpenApiClient.Requirements.Item.RequirementsItemRequestBuilder"/> and sets the default values.
         /// </summary>

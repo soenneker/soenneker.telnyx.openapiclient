@@ -52,5 +52,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         Cohere,
         #pragma warning restore CS1591
+        [EnumMember(Value = "FishAudio")]
+        #pragma warning disable CS1591
+        FishAudio,
+        #pragma warning restore CS1591
     }
 }

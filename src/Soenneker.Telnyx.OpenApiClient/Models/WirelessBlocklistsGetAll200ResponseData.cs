@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry&gt;, List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc&gt;, List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn&gt;
+    /// Composed type wrapper for classes List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.Country&gt;, List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.Mcc&gt;, List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.Plmn&gt;
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class WirelessBlocklistsGetAll200ResponseData : IComposedTypeWrapper, IParsable
@@ -18,29 +18,29 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode UnrecognizedValue { get; set; } = null!;
         public global::System.Collections.Generic.IDictionary<string, object> AdditionalData { get; set; } = new global::System.Collections.Generic.Dictionary<string, object>();
 
-        /// <summary>Composed type representation for type List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry&gt;</summary>
+        /// <summary>Composed type representation for type List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.Country&gt;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry>? WirelessCountry { get; set; }
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.Country>? Country { get; set; }
 #nullable restore
 #else
-        public List<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry> WirelessCountry { get; set; }
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.Country> Country { get; set; }
 #endif
-        /// <summary>Composed type representation for type List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc&gt;</summary>
+        /// <summary>Composed type representation for type List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.Mcc&gt;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc>? WirelessMcc { get; set; }
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.Mcc>? Mcc { get; set; }
 #nullable restore
 #else
-        public List<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc> WirelessMcc { get; set; }
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.Mcc> Mcc { get; set; }
 #endif
-        /// <summary>Composed type representation for type List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn&gt;</summary>
+        /// <summary>Composed type representation for type List&lt;global::Soenneker.Telnyx.OpenApiClient.Models.Plmn&gt;</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public List<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn>? WirelessPlmn { get; set; }
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.Plmn>? Plmn { get; set; }
 #nullable restore
 #else
-        public List<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn> WirelessPlmn { get; set; }
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.Plmn> Plmn { get; set; }
 #endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -53,29 +53,29 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             var mappingValue = parseNode.GetChildNode("")?.GetStringValue();
             var result = new global::Soenneker.Telnyx.OpenApiClient.Models.WirelessBlocklistsGetAll200ResponseData();
             if (parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray unionArrayPayload) {
-var arrayMatches = new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema40525(unionArrayPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema40527(unionArrayPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema40529(unionArrayPayload) };
+var arrayMatches = new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema40163(unionArrayPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema40165(unionArrayPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema40167(unionArrayPayload) };
 int possibleArrayBranches = 0;
 foreach (var candidate in arrayMatches) if (candidate != false) possibleArrayBranches++;
-if (arrayMatches[0] == true && possibleArrayBranches == 1) { result.WirelessCountry = global::System.Linq.Enumerable.ToList(parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry>(global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry.CreateFromDiscriminatorValue)!); return result; }
-if (arrayMatches[1] == true && possibleArrayBranches == 1) { result.WirelessMcc = global::System.Linq.Enumerable.ToList(parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc>(global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc.CreateFromDiscriminatorValue)!); return result; }
-if (arrayMatches[2] == true && possibleArrayBranches == 1) { result.WirelessPlmn = global::System.Linq.Enumerable.ToList(parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn>(global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn.CreateFromDiscriminatorValue)!); return result; }
+if (arrayMatches[0] == true && possibleArrayBranches == 1) { result.Country = global::System.Linq.Enumerable.ToList(parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.Country>(global::Soenneker.Telnyx.OpenApiClient.Models.Country.CreateFromDiscriminatorValue)!); return result; }
+if (arrayMatches[1] == true && possibleArrayBranches == 1) { result.Mcc = global::System.Linq.Enumerable.ToList(parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.Mcc>(global::Soenneker.Telnyx.OpenApiClient.Models.Mcc.CreateFromDiscriminatorValue)!); return result; }
+if (arrayMatches[2] == true && possibleArrayBranches == 1) { result.Plmn = global::System.Linq.Enumerable.ToList(parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.Plmn>(global::Soenneker.Telnyx.OpenApiClient.Models.Plmn.CreateFromDiscriminatorValue)!); return result; }
 result.UnrecognizedValue = unionArrayPayload; return result; }
 
-            if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema40571(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry>(global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry> wirelessCountryValue)
+            if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema8744(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.Country>(global::Soenneker.Telnyx.OpenApiClient.Models.Country.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Telnyx.OpenApiClient.Models.Country> countryValue)
             {
-                result.WirelessCountry = wirelessCountryValue;
+                result.Country = countryValue;
             }
-            else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema40602(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc>(global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc> wirelessMccValue)
+            else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema21314(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.Mcc>(global::Soenneker.Telnyx.OpenApiClient.Models.Mcc.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Telnyx.OpenApiClient.Models.Mcc> mccValue)
             {
-                result.WirelessMcc = wirelessMccValue;
+                result.Mcc = mccValue;
             }
-            else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema40611(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn>(global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn> wirelessPlmnValue)
+            else if(parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray && global::System.Linq.Enumerable.All(((global::Microsoft.Kiota.Abstractions.Serialization.UntypedArray)parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)).GetValue(), item => (global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema26347(item)) == true) && parseNode.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.Plmn>(global::Soenneker.Telnyx.OpenApiClient.Models.Plmn.CreateFromDiscriminatorValue)?.AsList() is List<global::Soenneker.Telnyx.OpenApiClient.Models.Plmn> plmnValue)
             {
-                result.WirelessPlmn = wirelessPlmnValue;
+                result.Plmn = plmnValue;
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            if (result.WirelessCountry == null && result.WirelessMcc == null && result.WirelessPlmn == null) result.UnrecognizedValue = unionPayload;
+            if (result.Country == null && result.Mcc == null && result.Plmn == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -95,20 +95,20 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (WirelessCountry == null && WirelessMcc == null && WirelessPlmn == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (Country == null && Mcc == null && Plmn == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            if(WirelessCountry != null)
+            if(Country != null)
             {
-                writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessCountry>(null, WirelessCountry);
+                writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.Country>(null, Country);
             }
-            else if(WirelessMcc != null)
+            else if(Mcc != null)
             {
-                writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessMcc>(null, WirelessMcc);
+                writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.Mcc>(null, Mcc);
             }
-            else if(WirelessPlmn != null)
+            else if(Plmn != null)
             {
-                writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.WirelessPlmn>(null, WirelessPlmn);
+                writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.Plmn>(null, Plmn);
             }
         }
     }

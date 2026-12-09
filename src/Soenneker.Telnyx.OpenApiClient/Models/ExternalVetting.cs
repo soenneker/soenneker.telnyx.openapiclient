@@ -21,6 +21,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("createDate") is { } nullNodeCreateDate && nullNodeCreateDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreateDate = null;
             if (parseNode.GetChildNode("evpId") is null) { _explicitNullValueEvpId = default!; _explicitNullProperties?.Remove("evpId"); }
             else if (parseNode.GetChildNode("evpId") is { } nullNodeEvpId && nullNodeEvpId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EvpId = null;
+            if (parseNode.GetChildNode("expirationDate") is null) { _explicitNullValueExpirationDate = default!; _explicitNullProperties?.Remove("expirationDate"); }
+            else if (parseNode.GetChildNode("expirationDate") is { } nullNodeExpirationDate && nullNodeExpirationDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpirationDate = null;
+            if (parseNode.GetChildNode("validUntil") is null) { _explicitNullValueValidUntil = default!; _explicitNullProperties?.Remove("validUntil"); }
+            else if (parseNode.GetChildNode("validUntil") is { } nullNodeValidUntil && nullNodeValidUntil.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ValidUntil = null;
             if (parseNode.GetChildNode("vettedDate") is null) { _explicitNullValueVettedDate = default!; _explicitNullProperties?.Remove("vettedDate"); }
             else if (parseNode.GetChildNode("vettedDate") is { } nullNodeVettedDate && nullNodeVettedDate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VettedDate = null;
             if (parseNode.GetChildNode("vettingClass") is null) { _explicitNullValueVettingClass = default!; _explicitNullProperties?.Remove("vettingClass"); }
@@ -29,6 +33,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("vettingId") is { } nullNodeVettingId && nullNodeVettingId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VettingId = null;
             if (parseNode.GetChildNode("vettingScore") is null) { _explicitNullValueVettingScore = default!; _explicitNullProperties?.Remove("vettingScore"); }
             else if (parseNode.GetChildNode("vettingScore") is { } nullNodeVettingScore && nullNodeVettingScore.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VettingScore = null;
+            if (parseNode.GetChildNode("vettingStatus") is null) { _explicitNullValueVettingStatus = default!; _explicitNullProperties?.Remove("vettingStatus"); }
+            else if (parseNode.GetChildNode("vettingStatus") is { } nullNodeVettingStatus && nullNodeVettingStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VettingStatus = null;
             if (parseNode.GetChildNode("vettingToken") is null) { _explicitNullValueVettingToken = default!; _explicitNullProperties?.Remove("vettingToken"); }
             else if (parseNode.GetChildNode("vettingToken") is { } nullNodeVettingToken && nullNodeVettingToken.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) VettingToken = null;
         }
@@ -55,6 +61,12 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string EvpId { get => _explicitNullValueEvpId; set { _explicitNullValueEvpId = value; AdditionalData?.Remove("evpId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("evpId"); else _explicitNullProperties?.Remove("evpId"); } }
         private string _explicitNullValueEvpId = default!;
 #endif
+        /// <summary>Date the vet actually expired, in ISO 8601 format. Null while the record is active, and can also be null on some expired records.</summary>
+        public DateTimeOffset? ExpirationDate { get => _explicitNullValueExpirationDate; set { _explicitNullValueExpirationDate = value; AdditionalData?.Remove("expirationDate"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expirationDate"); else _explicitNullProperties?.Remove("expirationDate"); } }
+        private DateTimeOffset? _explicitNullValueExpirationDate = default!;
+        /// <summary>Expiry date assigned to the vet by the vetting provider, in ISO 8601 format. This may differ from the date the vet actually expired (see expirationDate).</summary>
+        public DateTimeOffset? ValidUntil { get => _explicitNullValueValidUntil; set { _explicitNullValueValidUntil = value; AdditionalData?.Remove("validUntil"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("validUntil"); else _explicitNullProperties?.Remove("validUntil"); } }
+        private DateTimeOffset? _explicitNullValueValidUntil = default!;
         /// <summary>Vetting effective date. This is the date when vetting was completed, or the starting effective date in ISO 8601 format. If this date is missing, then the vetting was not complete or not valid.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -88,6 +100,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Vetting score ranging from 0-100.</summary>
         public int? VettingScore { get => _explicitNullValueVettingScore; set { _explicitNullValueVettingScore = value; AdditionalData?.Remove("vettingScore"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vettingScore"); else _explicitNullProperties?.Remove("vettingScore"); } }
         private int? _explicitNullValueVettingScore = default!;
+        /// <summary>Status of the vetting record.</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Models.ExternalVettingVettingStatus? VettingStatus { get => _explicitNullValueVettingStatus; set { _explicitNullValueVettingStatus = value; AdditionalData?.Remove("vettingStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("vettingStatus"); else _explicitNullProperties?.Remove("vettingStatus"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.ExternalVettingVettingStatus? _explicitNullValueVettingStatus = default!;
         /// <summary>Required by some providers for vetting record confirmation.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -121,14 +136,17 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "createDate", n => { CreateDate = n.GetStringValue(); } },
                 { "evpId", n => { EvpId = n.GetStringValue(); } },
+                { "expirationDate", n => { ExpirationDate = n.GetDateTimeOffsetValue(); } },
+                { "validUntil", n => { ValidUntil = n.GetDateTimeOffsetValue(); } },
                 { "vettedDate", n => { VettedDate = n.GetStringValue(); } },
                 { "vettingClass", n => { VettingClass = n.GetStringValue(); } },
                 { "vettingId", n => { VettingId = n.GetStringValue(); } },
                 { "vettingScore", n => { VettingScore = n.GetIntValue(); } },
+                { "vettingStatus", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ExternalVettingVettingStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueVettingStatus = default; _explicitNullProperties?.Remove("vettingStatus"); AdditionalData["vettingStatus"] = unknown; } else { VettingStatus = parsed; AdditionalData.Remove("vettingStatus"); } } },
                 { "vettingToken", n => { VettingToken = n.GetStringValue(); } },
             };
         }
@@ -141,10 +159,13 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("createDate", CreateDate);
             writer.WriteStringValue("evpId", EvpId);
+            writer.WriteDateTimeOffsetValue("expirationDate", ExpirationDate);
+            writer.WriteDateTimeOffsetValue("validUntil", ValidUntil);
             writer.WriteStringValue("vettedDate", VettedDate);
             writer.WriteStringValue("vettingClass", VettingClass);
             writer.WriteStringValue("vettingId", VettingId);
             writer.WriteIntValue("vettingScore", VettingScore);
+            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.ExternalVettingVettingStatus>("vettingStatus", VettingStatus);
             writer.WriteStringValue("vettingToken", VettingToken);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
