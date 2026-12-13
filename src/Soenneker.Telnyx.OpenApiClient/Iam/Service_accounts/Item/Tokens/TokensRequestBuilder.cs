@@ -47,7 +47,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens
         {
         }
         /// <summary>
-        /// Lists a service account&apos;s tokens, newest first, without their values. Deleted tokens are not listed.Only the organization owner can call this endpoint. Its action is `service_account_tokens.read`. Other users and service account tokens get `403`.
+        /// Lists a service account&apos;s tokens, newest first, without their values. Deleted tokens are not listed.Its action is `service_account_tokens.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokensListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -78,7 +78,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokensListResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokensListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a token for an active service account and returns its value in `token`. The value is shown only in this response, so store it when it is created. The workload sends it as `Authorization: Bearer &lt;token&gt;`. Once the organization has enabled IAM, the service account&apos;s roles decide each request it sends. A token without `expires_at` never expires.This endpoint takes an API key or a Mission Control Portal session, not an OAuth access token.Only the organization owner can call this endpoint. Its action is `service_account_tokens.create`. Other users and service account tokens get `403`.
+        /// Creates a token for an active service account and returns its value in `token`. The value is shown only in this response, so store it when it is created. The workload sends it as `Authorization: Bearer &lt;token&gt;`. Once the organization has enabled IAM, the service account&apos;s roles decide each request it sends. A token without `expires_at` never expires.This endpoint takes an API key or a Mission Control Portal session, not an OAuth access token.Its action is `service_account_tokens.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenCreateResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -111,7 +111,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenCreateResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenCreateResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists a service account&apos;s tokens, newest first, without their values. Deleted tokens are not listed.Only the organization owner can call this endpoint. Its action is `service_account_tokens.read`. Other users and service account tokens get `403`.
+        /// Lists a service account&apos;s tokens, newest first, without their values. Deleted tokens are not listed.Its action is `service_account_tokens.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -130,7 +130,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens
             return requestInfo;
         }
         /// <summary>
-        /// Creates a token for an active service account and returns its value in `token`. The value is shown only in this response, so store it when it is created. The workload sends it as `Authorization: Bearer &lt;token&gt;`. Once the organization has enabled IAM, the service account&apos;s roles decide each request it sends. A token without `expires_at` never expires.This endpoint takes an API key or a Mission Control Portal session, not an OAuth access token.Only the organization owner can call this endpoint. Its action is `service_account_tokens.create`. Other users and service account tokens get `403`.
+        /// Creates a token for an active service account and returns its value in `token`. The value is shown only in this response, so store it when it is created. The workload sends it as `Authorization: Bearer &lt;token&gt;`. Once the organization has enabled IAM, the service account&apos;s roles decide each request it sends. A token without `expires_at` never expires.This endpoint takes an API key or a Mission Control Portal session, not an OAuth access token.Its action is `service_account_tokens.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -161,7 +161,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens
             return new global::Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.TokensRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists a service account&apos;s tokens, newest first, without their values. Deleted tokens are not listed.Only the organization owner can call this endpoint. Its action is `service_account_tokens.read`. Other users and service account tokens get `403`.
+        /// Lists a service account&apos;s tokens, newest first, without their values. Deleted tokens are not listed.Its action is `service_account_tokens.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class TokensRequestBuilderGetQueryParameters 

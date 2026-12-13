@@ -33,6 +33,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("noise_suppression_config") is { } nullNodeNoiseSuppressionConfig && nullNodeNoiseSuppressionConfig.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NoiseSuppressionConfig = null;
             if (parseNode.GetChildNode("recording_settings") is null) { _explicitNullValueRecordingSettings = default!; _explicitNullProperties?.Remove("recording_settings"); }
             else if (parseNode.GetChildNode("recording_settings") is { } nullNodeRecordingSettings && nullNodeRecordingSettings.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RecordingSettings = null;
+            if (parseNode.GetChildNode("send_conversation_message_events") is null) { _explicitNullValueSendConversationMessageEvents = default!; _explicitNullProperties?.Remove("send_conversation_message_events"); }
+            else if (parseNode.GetChildNode("send_conversation_message_events") is { } nullNodeSendConversationMessageEvents && nullNodeSendConversationMessageEvents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SendConversationMessageEvents = null;
             if (parseNode.GetChildNode("send_message_history_updates") is null) { _explicitNullValueSendMessageHistoryUpdates = default!; _explicitNullProperties?.Remove("send_message_history_updates"); }
             else if (parseNode.GetChildNode("send_message_history_updates") is { } nullNodeSendMessageHistoryUpdates && nullNodeSendMessageHistoryUpdates.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SendMessageHistoryUpdates = null;
             if (parseNode.GetChildNode("supports_unauthenticated_web_calls") is null) { _explicitNullValueSupportsUnauthenticatedWebCalls = default!; _explicitNullProperties?.Remove("supports_unauthenticated_web_calls"); }
@@ -101,7 +103,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettings RecordingSettings { get => _explicitNullValueRecordingSettings; set { _explicitNullValueRecordingSettings = value; AdditionalData?.Remove("recording_settings"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("recording_settings"); else _explicitNullProperties?.Remove("recording_settings"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettings _explicitNullValueRecordingSettings = default!;
 #endif
-        /// <summary>Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included.</summary>
+        /// <summary>Whether the assistant sends a [`call.conversation.messages_added`](/api-reference/callbacks/call-conversation-messages-added) webhook carrying only the messages added since the previous one, once per conversation turn. A lighter alternative to `send_message_history_updates`, which sends the full history each time. On TeXML the event is delivered as a callback with `CallStatus=conversation_messages_added` to the `conversationMessagesCallback` URL of `&lt;AIAssistant&gt;`, otherwise to the call&apos;s `StatusCallback` and every `StatusCallbacks` URL. Only sent when the assistant&apos;s data retention is enabled: the messages are reported as they are stored.</summary>
+        public bool? SendConversationMessageEvents { get => _explicitNullValueSendConversationMessageEvents; set { _explicitNullValueSendConversationMessageEvents = value; AdditionalData?.Remove("send_conversation_message_events"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("send_conversation_message_events"); else _explicitNullProperties?.Remove("send_conversation_message_events"); } }
+        private bool? _explicitNullValueSendConversationMessageEvents = default!;
+        /// <summary>Whether the assistant sends a `call.ai_gather.message_history_updated` webhook with the full message history every time the conversation history changes. Leave unset to inherit the `send_message_history_updates` value from the `ai_assistant_start` or `gather_using_ai` command that started the conversation. Setting it here is authoritative: `true` turns the webhooks on even when the start command did not request them, and `false` turns them off even when it did. Messages exchanged during a private warm transfer acceptance phase are never included. On TeXML the update is delivered as a callback with `CallStatus=message_history_updated` and the history in `MessageHistory`, to the `conversationMessagesCallback` URL of `&lt;AIAssistant&gt;`, otherwise to the call&apos;s `StatusCallback` and every `StatusCallbacks` URL.</summary>
         public bool? SendMessageHistoryUpdates { get => _explicitNullValueSendMessageHistoryUpdates; set { _explicitNullValueSendMessageHistoryUpdates = value; AdditionalData?.Remove("send_message_history_updates"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("send_message_history_updates"); else _explicitNullProperties?.Remove("send_message_history_updates"); } }
         private bool? _explicitNullValueSendMessageHistoryUpdates = default!;
         /// <summary>When enabled, allows users to interact with your AI assistant directly from your website without requiring authentication. This is required for FE widgets that work with assistants that have telephony enabled.</summary>
@@ -134,6 +139,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             AdditionalData = new Dictionary<string, object>();
             ConversationEndedFullHistory = false;
             DisableDtmf = false;
+            SendConversationMessageEvents = false;
             TimeLimitSecs = 1800;
             UserIdleReplySecs = 10;
         }
@@ -153,7 +159,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "conversation_ended_full_history", n => { ConversationEndedFullHistory = n.GetBoolValue(); } },
                 { "default_texml_app_id", n => { DefaultTexmlAppId = n.GetStringValue(); } },
@@ -163,6 +169,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
                 { "noise_suppression", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsNoiseSuppression>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueNoiseSuppression = default; _explicitNullProperties?.Remove("noise_suppression"); AdditionalData["noise_suppression"] = unknown; } else { NoiseSuppression = parsed; AdditionalData.Remove("noise_suppression"); } } },
                 { "noise_suppression_config", n => { NoiseSuppressionConfig = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsNoiseSuppressionConfig>(global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsNoiseSuppressionConfig.CreateFromDiscriminatorValue); } },
                 { "recording_settings", n => { RecordingSettings = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettings>(global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettings.CreateFromDiscriminatorValue); } },
+                { "send_conversation_message_events", n => { SendConversationMessageEvents = n.GetBoolValue(); } },
                 { "send_message_history_updates", n => { SendMessageHistoryUpdates = n.GetBoolValue(); } },
                 { "supports_unauthenticated_web_calls", n => { SupportsUnauthenticatedWebCalls = n.GetBoolValue(); } },
                 { "time_limit_secs", n => { TimeLimitSecs = n.GetIntValue(); } },
@@ -186,6 +193,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsNoiseSuppression>("noise_suppression", NoiseSuppression);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsNoiseSuppressionConfig>("noise_suppression_config", NoiseSuppressionConfig);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.TelephonySettingsRecordingSettings>("recording_settings", RecordingSettings);
+            writer.WriteBoolValue("send_conversation_message_events", SendConversationMessageEvents);
             writer.WriteBoolValue("send_message_history_updates", SendMessageHistoryUpdates);
             writer.WriteBoolValue("supports_unauthenticated_web_calls", SupportsUnauthenticatedWebCalls);
             writer.WriteIntValue("time_limit_secs", TimeLimitSecs);

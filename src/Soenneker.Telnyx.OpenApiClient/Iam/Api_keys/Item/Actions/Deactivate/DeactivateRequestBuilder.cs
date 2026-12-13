@@ -34,7 +34,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys.Item.Actions.Deactivate
         {
         }
         /// <summary>
-        /// Sets an API key of any user of the organization to `inactive`, so it stops authenticating until it is activated again. An expired key answers `422`.Only the organization owner can call this endpoint. Its action is `organization_api_keys.deactivate`. Other users and service account tokens get `403`.
+        /// Sets an API key of any user of the organization to `inactive`, so it stops authenticating until it is activated again. An expired key answers `422`.Its action is `organization_api_keys.deactivate`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys.Item.Actions.Deactivate
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets an API key of any user of the organization to `inactive`, so it stops authenticating until it is activated again. An expired key answers `422`.Only the organization owner can call this endpoint. Its action is `organization_api_keys.deactivate`. Other users and service account tokens get `403`.
+        /// Sets an API key of any user of the organization to `inactive`, so it stops authenticating until it is activated again. An expired key answers `422`.Its action is `organization_api_keys.deactivate`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

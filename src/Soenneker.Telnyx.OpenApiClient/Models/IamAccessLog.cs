@@ -83,7 +83,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string CredId { get => _explicitNullValueCredId; set { _explicitNullValueCredId = value; AdditionalData?.Remove("cred_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cred_id"); else _explicitNullProperties?.Remove("cred_id"); } }
         private string _explicitNullValueCredId = default!;
 #endif
-        /// <summary>The kind of credential the request used: `apikey`, `tmptok` for a Mission Control Portal session, `oauth2`, or `sat` for a service account token.</summary>
+        /// <summary>The kind of credential the request used: `apikey`, `tmptok` for a Mission Control Portal session, `oauth2`, `sat` for a service account token, or `wit` for the token of a workload a service account trusts.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CredType { get => _explicitNullValueCredType; set { _explicitNullValueCredType = value; AdditionalData?.Remove("cred_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("cred_type"); else _explicitNullProperties?.Remove("cred_type"); } }
@@ -96,7 +96,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Whether the request was allowed or refused.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.IamAccessLogDecision? Decision { get => _explicitNullValueDecision; set { _explicitNullValueDecision = value; AdditionalData?.Remove("decision"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("decision"); else _explicitNullProperties?.Remove("decision"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.IamAccessLogDecision? _explicitNullValueDecision = default!;
-        /// <summary>Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.</summary>
+        /// <summary>Why, as a code, such as `action_allowed`, `action_denied`, `action_not_granted`, `credential_scope_required`, `credential_scope_denied`, `credential_scope_not_allowed`, `guardrail_denied`, or `guardrail_not_allowed`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? DecisionReason { get => _explicitNullValueDecisionReason; set { _explicitNullValueDecisionReason = value; AdditionalData?.Remove("decision_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("decision_reason"); else _explicitNullProperties?.Remove("decision_reason"); } }

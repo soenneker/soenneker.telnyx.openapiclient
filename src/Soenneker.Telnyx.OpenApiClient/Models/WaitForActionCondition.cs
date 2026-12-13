@@ -78,7 +78,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema38952(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema38956(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema38961(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema38965(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema39248(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema39252(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema39257(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema39261(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
             bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;

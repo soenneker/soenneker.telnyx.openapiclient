@@ -44,7 +44,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Unique identifier of the segment.</summary>
         public double? Id { get => _explicitNullValueId; set { _explicitNullValueId = value; AdditionalData?.Remove("id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private double? _explicitNullValueId = default!;
-        /// <summary>Speaker indices heard in this segment. Returned by the `deepgram/*` models, `reson8/prerecorded`, and `fish/transcribe-2-pro` when `diarize` is enabled via `model_config`. With `multichannel`, speakers are numbered per channel from 0, so identify a speaker by (`channel`, speaker).</summary>
+        /// <summary>Speaker indices heard in this segment. Returned by the `deepgram/*` models, `reson8/prerecorded`, `fish/transcribe-2-pro`, and the Parakeet models when `diarize` is enabled via `model_config`. With `multichannel`, speakers are numbered per channel from 0, so identify a speaker by (`channel`, speaker).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<int?>? Speakers { get => _explicitNullValueSpeakers; set { _explicitNullValueSpeakers = value; AdditionalData?.Remove("speakers"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("speakers"); else _explicitNullProperties?.Remove("speakers"); } }

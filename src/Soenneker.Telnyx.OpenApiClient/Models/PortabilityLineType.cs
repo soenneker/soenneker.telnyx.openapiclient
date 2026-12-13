@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
-    /// <summary>The line type of the phone number. Uses the same value set as carrier.type; see the API reference for the full list.</summary>
+    /// <summary>The line type of the phone number. Uses the same value set as carrier.type; see the API reference for the full list. For Permitted NPAC Users this reflects the number&apos;s current service type in NPAC, including ports between wireless and wireline; for other accounts it is derived from the LERG type of the number block and does not reflect ports.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PortabilityLineType
     {

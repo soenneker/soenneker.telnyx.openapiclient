@@ -34,7 +34,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Actions.Enabl
         {
         }
         /// <summary>
-        /// Sets a service account back to `active`. Its tokens keep their status, so a token that was deactivated, including by `POST /v2/iam/service_accounts/{id}/actions/disable`, stays `inactive` until it is activated.Only the organization owner can call this endpoint. Its action is `service_accounts.enable`. Other users and service account tokens get `403`.
+        /// Sets a service account back to `active`. Its tokens keep their status, so a token that was deactivated, including by `POST /v2/iam/service_accounts/{id}/actions/disable`, stays `inactive` until it is activated.Its action is `service_accounts.enable`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Actions.Enabl
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets a service account back to `active`. Its tokens keep their status, so a token that was deactivated, including by `POST /v2/iam/service_accounts/{id}/actions/disable`, stays `inactive` until it is activated.Only the organization owner can call this endpoint. Its action is `service_accounts.enable`. Other users and service account tokens get `403`.
+        /// Sets a service account back to `active`. Its tokens keep their status, so a token that was deactivated, including by `POST /v2/iam/service_accounts/{id}/actions/disable`, stays `inactive` until it is activated.Its action is `service_accounts.enable`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -9,7 +9,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 {
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     #pragma warning disable CS1591
-    public partial class WireguardPeer : IAdditionalDataHolder, IParsable
+    public partial class NetappsWireguardPeer : IAdditionalDataHolder, IParsable
     #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
@@ -35,7 +35,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 #endif
         /// <summary>Identifies the resource.</summary>
         public Guid? Id { get; private set; }
-        /// <summary>ISO 8601 formatted date-time indicating when peer sent traffic last time.</summary>
+        /// <summary>ISO 8601 formatted date-time indicating when peer sent traffic last time, or null if the peer has not connected yet.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LastSeen { get; private set; }
@@ -81,21 +81,21 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public Guid? WireguardInterfaceId { get => _explicitNullValueWireguardInterfaceId; set { _explicitNullValueWireguardInterfaceId = value; AdditionalData?.Remove("wireguard_interface_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("wireguard_interface_id"); else _explicitNullProperties?.Remove("wireguard_interface_id"); } }
         private Guid? _explicitNullValueWireguardInterfaceId = default!;
         /// <summary>
-        /// Instantiates a new <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.WireguardPeer"/> and sets the default values.
+        /// Instantiates a new <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.NetappsWireguardPeer"/> and sets the default values.
         /// </summary>
-        public WireguardPeer()
+        public NetappsWireguardPeer()
         {
             AdditionalData = new Dictionary<string, object>();
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.WireguardPeer"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.NetappsWireguardPeer"/></returns>
         /// <param name="parseNode">The parse node to use to read the discriminator value and create the object</param>
-        public static global::Soenneker.Telnyx.OpenApiClient.Models.WireguardPeer CreateFromDiscriminatorValue(IParseNode parseNode)
+        public static global::Soenneker.Telnyx.OpenApiClient.Models.NetappsWireguardPeer CreateFromDiscriminatorValue(IParseNode parseNode)
         {
             if(ReferenceEquals(parseNode, null)) throw new ArgumentNullException(nameof(parseNode));
-            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.WireguardPeer(), parseNode);
+            return global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Telnyx.OpenApiClient.Models.NetappsWireguardPeer(), parseNode);
         }
         /// <summary>
         /// The deserialization information for the current model

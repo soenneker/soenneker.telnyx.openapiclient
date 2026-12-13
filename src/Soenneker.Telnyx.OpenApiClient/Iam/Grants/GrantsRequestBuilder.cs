@@ -47,7 +47,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Grants
         {
         }
         /// <summary>
-        /// Lists the organization&apos;s grants, newest first. Filter by role to see who holds it, or by principal to see the roles a user or a service account holds.Only the organization owner can call this endpoint. Its action is `iam_grants.read`. Other users and service account tokens get `403`.
+        /// Lists the organization&apos;s grants, newest first. Filter by role to see who holds it, or by principal to see the roles a user or a service account holds.Its action is `iam_grants.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantsListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Grants
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantsListResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantsListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Gives one of the organization&apos;s roles to a user or a service account of the organization. A grant cannot name the organization owner, who holds no roles. A principal holds at most 10 grants, and a role it already holds cannot be granted again. Once the organization has enabled IAM, the granted roles decide what the principal may do. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_grants.create`. Other users and service account tokens get `403`.
+        /// Grants a role to a user, a service account, or a Mission Control organization group of the organization. A principal can hold at most 10 roles, and the organization owner cannot hold grants. Groups and their active members sync from Mission Control every five minutes, keeping their Mission Control UUIDs.Its action is `iam_grants.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -107,7 +107,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Grants
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the organization&apos;s grants, newest first. Filter by role to see who holds it, or by principal to see the roles a user or a service account holds.Only the organization owner can call this endpoint. Its action is `iam_grants.read`. Other users and service account tokens get `403`.
+        /// Lists the organization&apos;s grants, newest first. Filter by role to see who holds it, or by principal to see the roles a user or a service account holds.Its action is `iam_grants.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,7 +126,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Grants
             return requestInfo;
         }
         /// <summary>
-        /// Gives one of the organization&apos;s roles to a user or a service account of the organization. A grant cannot name the organization owner, who holds no roles. A principal holds at most 10 grants, and a role it already holds cannot be granted again. Once the organization has enabled IAM, the granted roles decide what the principal may do. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_grants.create`. Other users and service account tokens get `403`.
+        /// Grants a role to a user, a service account, or a Mission Control organization group of the organization. A principal can hold at most 10 roles, and the organization owner cannot hold grants. Groups and their active members sync from Mission Control every five minutes, keeping their Mission Control UUIDs.Its action is `iam_grants.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -157,7 +157,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Grants
             return new global::Soenneker.Telnyx.OpenApiClient.Iam.Grants.GrantsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the organization&apos;s grants, newest first. Filter by role to see who holds it, or by principal to see the roles a user or a service account holds.Only the organization owner can call this endpoint. Its action is `iam_grants.read`. Other users and service account tokens get `403`.
+        /// Lists the organization&apos;s grants, newest first. Filter by role to see who holds it, or by principal to see the roles a user or a service account holds.Its action is `iam_grants.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class GrantsRequestBuilderGetQueryParameters 
@@ -172,7 +172,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Grants
             [QueryParameter("filter%5Bprincipal_id%5D")]
             public string FilterprincipalId { get; set; }
 #endif
-            /// <summary>Keeps the grants to users or to service accounts.</summary>
+            /// <summary>Keep grants for this principal type: `user`, `service_account`, or `group`.</summary>
             [QueryParameter("filter%5Bprincipal_type%5D")]
             public global::Soenneker.Telnyx.OpenApiClient.Models.ListIamGrantsFilterPrincipalTypeParameter? FilterprincipalType { get; set; }
             /// <summary>Keeps the grants of this role.</summary>

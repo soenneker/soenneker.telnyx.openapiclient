@@ -34,7 +34,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Grants.Item
         {
         }
         /// <summary>
-        /// Revokes a grant, so the principal no longer holds the role. While IAM is enabled, a user or a service account left without grants is refused every action, apart from the seven actions a user signed in with a session or an OAuth token always keeps: `account_levels.read`, `in_app_notification.read`, `organization.read`, `self.read`, `self.update`, `whoami.read`, and `workspace.read`. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_grants.delete`. Other users and service account tokens get `403`.
+        /// Revokes a grant, so the principal no longer holds the role. While IAM is enabled, a user or a service account left without grants is refused every action, apart from the seven actions a user signed in with a session or an OAuth token always keeps: `account_levels.read`, `in_app_notification.read`, `organization.read`, `self.read`, `self.update`, `whoami.read`, and `workspace.read`. A change applies to new requests within five seconds.Its action is `iam_grants.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Grants.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Revokes a grant, so the principal no longer holds the role. While IAM is enabled, a user or a service account left without grants is refused every action, apart from the seven actions a user signed in with a session or an OAuth token always keeps: `account_levels.read`, `in_app_notification.read`, `organization.read`, `self.read`, `self.update`, `whoami.read`, and `workspace.read`. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_grants.delete`. Other users and service account tokens get `403`.
+        /// Revokes a grant, so the principal no longer holds the role. While IAM is enabled, a user or a service account left without grants is refused every action, apart from the seven actions a user signed in with a session or an OAuth token always keeps: `account_levels.read`, `in_app_notification.read`, `organization.read`, `self.read`, `self.update`, `whoami.read`, and `workspace.read`. A change applies to new requests within five seconds.Its action is `iam_grants.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -99,7 +99,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public global::Soenneker.Telnyx.OpenApiClient.Models.UpdateTexmlApplicationRequestOutbound Outbound { get => _explicitNullValueOutbound; set { _explicitNullValueOutbound = value; AdditionalData?.Remove("outbound"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("outbound"); else _explicitNullProperties?.Remove("outbound"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.UpdateTexmlApplicationRequestOutbound _explicitNullValueOutbound = default!;
 #endif
-        /// <summary>URL for Telnyx to send requests to containing information about call progress events.</summary>
+        /// <summary>URL for Telnyx to send requests to containing information about call progress events. This URL has no dedicated fallback parameter. If delivery fails, Telnyx uses `voice_fallback_url`, the fallback URL shared with TeXML instruction requests.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? StatusCallback { get => _explicitNullValueStatusCallback; set { _explicitNullValueStatusCallback = value; AdditionalData?.Remove("status_callback"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status_callback"); else _explicitNullProperties?.Remove("status_callback"); } }
@@ -122,7 +122,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public List<string> Tags { get => _explicitNullValueTags; set { _explicitNullValueTags = value; AdditionalData?.Remove("tags"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tags"); else _explicitNullProperties?.Remove("tags"); } }
         private List<string> _explicitNullValueTags = default!;
 #endif
-        /// <summary>URL to which Telnyx will deliver your XML Translator webhooks if we get an error response from your voice_url.</summary>
+        /// <summary>Fallback URL for the TeXML Application. Telnyx delivers XML Translator webhooks to this URL when `voice_url` returns an error response. Call progress event callbacks share this fallback: Telnyx also uses this URL when delivery to `status_callback` fails. `status_callback` has no separate fallback parameter, so independent failover destinations for TeXML instructions and call progress callbacks are not available. The endpoint at this URL must handle both request types.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? VoiceFallbackUrl { get => _explicitNullValueVoiceFallbackUrl; set { _explicitNullValueVoiceFallbackUrl = value; AdditionalData?.Remove("voice_fallback_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("voice_fallback_url"); else _explicitNullProperties?.Remove("voice_fallback_url"); } }

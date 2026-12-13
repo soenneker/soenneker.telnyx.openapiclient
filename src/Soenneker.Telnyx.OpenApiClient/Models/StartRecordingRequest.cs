@@ -118,7 +118,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Enable post recording transcription. The default value is false.</summary>
         public bool? Transcription { get => _explicitNullValueTranscription; set { _explicitNullValueTranscription = value; AdditionalData?.Remove("transcription"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription"); else _explicitNullProperties?.Remove("transcription"); } }
         private bool? _explicitNullValueTranscription = default!;
-        /// <summary>Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.</summary>
+        /// <summary>Engine to use for speech recognition. `A` - `Google`, `B` - `Telnyx`, `deepgram/nova-3` - `Deepgram Nova-3`, `nvidia/parakeet-v3` - `NVIDIA Parakeet`. Note: `deepgram/nova-3` supports only `en` and `en-{Region}` languages. When `redaction` is set, leave this out or set a Deepgram engine.</summary>
 #nullable enable
         public string? TranscriptionEngine { get => _explicitNullValueTranscriptionEngine; set { _explicitNullValueTranscriptionEngine = value; AdditionalData?.Remove("transcription_engine"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_engine"); else _explicitNullProperties?.Remove("transcription_engine"); } }
         private string? _explicitNullValueTranscriptionEngine = default!;
@@ -126,7 +126,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Language code for transcription. Note: Not all languages are supported by all transcription engines (google, telnyx, deepgram). See engine-specific documentation for supported values.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionLanguage? TranscriptionLanguage { get => _explicitNullValueTranscriptionLanguage; set { _explicitNullValueTranscriptionLanguage = value; AdditionalData?.Remove("transcription_language"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_language"); else _explicitNullProperties?.Remove("transcription_language"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.TranscriptionLanguage? _explicitNullValueTranscriptionLanguage = default!;
-        /// <summary>Defines maximum number of speakers in the conversation. Applies to `google` engine only.</summary>
+        /// <summary>Defines maximum number of speakers in the conversation. Applies to `google` and `nvidia/parakeet-v3` engines only. With `nvidia/parakeet-v3`, it must be from 1 to 8.</summary>
         public int? TranscriptionMaxSpeakerCount { get => _explicitNullValueTranscriptionMaxSpeakerCount; set { _explicitNullValueTranscriptionMaxSpeakerCount = value; AdditionalData?.Remove("transcription_max_speaker_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_max_speaker_count"); else _explicitNullProperties?.Remove("transcription_max_speaker_count"); } }
         private int? _explicitNullValueTranscriptionMaxSpeakerCount = default!;
         /// <summary>Defines minimum number of speakers in the conversation. Applies to `google` engine only.</summary>
@@ -135,7 +135,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Enables profanity_filter. Applies to `google` engine only.</summary>
         public bool? TranscriptionProfanityFilter { get => _explicitNullValueTranscriptionProfanityFilter; set { _explicitNullValueTranscriptionProfanityFilter = value; AdditionalData?.Remove("transcription_profanity_filter"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_profanity_filter"); else _explicitNullProperties?.Remove("transcription_profanity_filter"); } }
         private bool? _explicitNullValueTranscriptionProfanityFilter = default!;
-        /// <summary>Enables speaker diarization. Applies to `google` engine only.</summary>
+        /// <summary>Enables speaker diarization. Applies to `google` and `nvidia/parakeet-v3` engines only.</summary>
         public bool? TranscriptionSpeakerDiarization { get => _explicitNullValueTranscriptionSpeakerDiarization; set { _explicitNullValueTranscriptionSpeakerDiarization = value; AdditionalData?.Remove("transcription_speaker_diarization"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("transcription_speaker_diarization"); else _explicitNullProperties?.Remove("transcription_speaker_diarization"); } }
         private bool? _explicitNullValueTranscriptionSpeakerDiarization = default!;
         /// <summary>When set to `trim-silence`, silence will be removed from the beginning and end of the recording.</summary>

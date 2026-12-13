@@ -46,7 +46,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys.Item
         {
         }
         /// <summary>
-        /// Deletes an API key of any user of the organization, which revokes it for good. The response shows the key as it was just before the deletion.Only the organization owner can call this endpoint. Its action is `organization_api_keys.delete`. Other users and service account tokens get `403`.
+        /// Deletes an API key of any user of the organization, which revokes it for good. The response shows the key as it was just before the deletion.Its action is `organization_api_keys.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -75,7 +75,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes an API key of any user of the organization, which revokes it for good. The response shows the key as it was just before the deletion.Only the organization owner can call this endpoint. Its action is `organization_api_keys.delete`. Other users and service account tokens get `403`.
+        /// Deletes an API key of any user of the organization, which revokes it for good. The response shows the key as it was just before the deletion.Its action is `organization_api_keys.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
-    /// <summary>Indicates whether or not the requested phone number has been ported</summary>
+    /// <summary>Indicates whether or not the requested phone number has been ported. Empty string unless the account is a Permitted NPAC User.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PortabilityPortedStatus
     {

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
-    /// <summary>SIP region passed to Telnyx when initiating an outbound call. Valuesmatch the Telnyx TeXML `SipRegion` parameter exactly. Telnyx defaults to`US` when omitted.</summary>
+    /// <summary>SIP edge region the transfer leg egresses from (the Call Control dial command&apos;s `sip_region`). When omitted, the default `US` region is used; the platform validates the value.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SipRegion
     {

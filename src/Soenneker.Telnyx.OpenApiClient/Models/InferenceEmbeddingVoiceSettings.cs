@@ -27,6 +27,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("language") is { } nullNodeLanguage && nullNodeLanguage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Language = null;
             if (parseNode.GetChildNode("language_boost") is null) { _explicitNullValueLanguageBoost = default!; _explicitNullProperties?.Remove("language_boost"); }
             else if (parseNode.GetChildNode("language_boost") is { } nullNodeLanguageBoost && nullNodeLanguageBoost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LanguageBoost = null;
+            if (parseNode.GetChildNode("language_voices") is null) { _explicitNullValueLanguageVoices = default!; _explicitNullProperties?.Remove("language_voices"); }
+            else if (parseNode.GetChildNode("language_voices") is { } nullNodeLanguageVoices && nullNodeLanguageVoices.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) LanguageVoices = null;
             if (parseNode.GetChildNode("similarity_boost") is null) { _explicitNullValueSimilarityBoost = default!; _explicitNullProperties?.Remove("similarity_boost"); }
             else if (parseNode.GetChildNode("similarity_boost") is { } nullNodeSimilarityBoost && nullNodeSimilarityBoost.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SimilarityBoost = null;
             if (parseNode.GetChildNode("style") is null) { _explicitNullValueStyle = default!; _explicitNullProperties?.Remove("style"); }
@@ -68,7 +70,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <summary>Enables emotionally expressive speech using SSML emotion tags. When enabled, the assistant uses audio tags like angry, excited, content, and sad to add emotional nuance. Only supported for Telnyx Ultra voices.</summary>
         public bool? ExpressiveMode { get => _explicitNullValueExpressiveMode; set { _explicitNullValueExpressiveMode = value; AdditionalData?.Remove("expressive_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expressive_mode"); else _explicitNullProperties?.Remove("expressive_mode"); } }
         private bool? _explicitNullValueExpressiveMode = default!;
-        /// <summary>Two-letter ISO 639-1 code of the language the voice speaks, for example `es`. Only applicable to Soniox voices, which speak every language of their model. When unset, the voice speaks English.</summary>
+        /// <summary>Two-letter ISO 639-1 code of the language the voice synthesizes, for example `es`. Applies to Soniox and AssemblyAI voices, which speak every language of their model (AssemblyAI voices speak `en`, `es`, `de`, `fr`, `it`, `pt`). When unset, the voice synthesizes English.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Language { get => _explicitNullValueLanguage; set { _explicitNullValueLanguage = value; AdditionalData?.Remove("language"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language"); else _explicitNullProperties?.Remove("language"); } }
@@ -78,7 +80,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Language { get => _explicitNullValueLanguage; set { _explicitNullValueLanguage = value; AdditionalData?.Remove("language"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language"); else _explicitNullProperties?.Remove("language"); } }
         private string _explicitNullValueLanguage = default!;
 #endif
-        /// <summary>Enhances recognition for specific languages and dialects during MiniMax TTS synthesis. Default is null (no boost). Set to &apos;auto&apos; for automatic language detection. Only applicable when using MiniMax voices.</summary>
+        /// <summary>Language hint for speech synthesis. Default is null (no hint). Set to `auto` for automatic language detection. Used by Telnyx Ultra (`Telnyx.Ultra.*`), Telnyx Qwen3TTS (`Telnyx.Qwen3TTS.*`) and MiniMax (`Minimax.*`) voices. The accepted values depend on the voice, and a value the voice does not support is rejected with a `400`. Telnyx Ultra accepts every listed value except `Afrikaans`, `Catalan`, `Chinese,Yue`, `Filipino`, `Nynorsk`, `Persian` and `Slovenian`; `Georgian`, `Kannada`, `Malayalam` and `Tagalog` are accepted only for Telnyx Ultra. Telnyx Qwen3TTS accepts `auto`, `Chinese`, `English`, `French`, `German`, `Italian`, `Japanese`, `Korean`, `Portuguese`, `Russian` and `Spanish`. MiniMax accepts every listed value except `Bengali`, `Georgian`, `Gujarati`, `Kannada`, `Malayalam`, `Marathi`, `Māori`, `Punjabi`, `Tagalog` and `Telugu`. For any other voice, the API accepts every listed value except the four that are Telnyx Ultra only; whether the hint has an effect depends on the voice provider. Supports dynamic variable templates like `{{caller_language}}`, resolved from the assistant&apos;s dynamic variables at fetch time.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsLanguageBoost? LanguageBoost { get => _explicitNullValueLanguageBoost; set { _explicitNullValueLanguageBoost = value; AdditionalData?.Remove("language_boost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language_boost"); else _explicitNullProperties?.Remove("language_boost"); } }
@@ -87,6 +89,16 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 #else
         public global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsLanguageBoost LanguageBoost { get => _explicitNullValueLanguageBoost; set { _explicitNullValueLanguageBoost = value; AdditionalData?.Remove("language_boost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language_boost"); else _explicitNullProperties?.Remove("language_boost"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsLanguageBoost _explicitNullValueLanguageBoost = default!;
+#endif
+        /// <summary>Per-language voice settings for AI Assistants: when the caller&apos;s language is detected, the assistant switches to the matching entry for the rest of the call. Each entry is a voice settings object plus the two-letter ISO 639-1 `language` it applies to; fields the entry leaves unset are inherited from these voice settings, and a detected language with no entry keeps these voice settings. Set `language_voices` only on the assistant&apos;s `voice_settings`, not on a conversation-flow node. Voice switching runs only while the transcription language is `auto`, `auto_beta`, or `multi`, and only detections at or above the runtime confidence gate (default 0.7) switch the voice. Entries cannot use OpenAI Live, PersonaPlex, NemotronLabs VoiceChat, or Grok voices, and the same restriction applies to the assistant&apos;s own voice: setting `language_voices` is rejected when the assistant&apos;s voice is one of these. An entry&apos;s `language` must be a language its voice speaks, and for Soniox and AssemblyAI voices it is also the synthesis language. At most 10 entries.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.LanguageVoice>? LanguageVoices { get => _explicitNullValueLanguageVoices; set { _explicitNullValueLanguageVoices = value; AdditionalData?.Remove("language_voices"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language_voices"); else _explicitNullProperties?.Remove("language_voices"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.LanguageVoice>? _explicitNullValueLanguageVoices = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Telnyx.OpenApiClient.Models.LanguageVoice> LanguageVoices { get => _explicitNullValueLanguageVoices; set { _explicitNullValueLanguageVoices = value; AdditionalData?.Remove("language_voices"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("language_voices"); else _explicitNullProperties?.Remove("language_voices"); } }
+        private List<global::Soenneker.Telnyx.OpenApiClient.Models.LanguageVoice> _explicitNullValueLanguageVoices = default!;
 #endif
         /// <summary>Determines how closely the AI should adhere to the original voice when attempting to replicate it. Only applicable when using ElevenLabs.</summary>
         public double? SimilarityBoost { get => _explicitNullValueSimilarityBoost; set { _explicitNullValueSimilarityBoost = value; AdditionalData?.Remove("similarity_boost"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("similarity_boost"); else _explicitNullProperties?.Remove("similarity_boost"); } }
@@ -151,13 +163,14 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(13)
             {
                 { "api_key_ref", n => { ApiKeyRef = n.GetStringValue(); } },
                 { "background_audio", n => { BackgroundAudio = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsBackgroundAudio>(global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsBackgroundAudio.CreateFromDiscriminatorValue); } },
                 { "expressive_mode", n => { ExpressiveMode = n.GetBoolValue(); } },
                 { "language", n => { Language = n.GetStringValue(); } },
                 { "language_boost", n => { LanguageBoost = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsLanguageBoost>(global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsLanguageBoost.CreateFromDiscriminatorValue); } },
+                { "language_voices", n => { LanguageVoices = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.LanguageVoice>(global::Soenneker.Telnyx.OpenApiClient.Models.LanguageVoice.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "similarity_boost", n => { SimilarityBoost = n.GetDoubleValue(); } },
                 { "style", n => { Style = n.GetDoubleValue(); } },
                 { "temperature", n => { Temperature = n.GetDoubleValue(); } },
@@ -179,6 +192,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteBoolValue("expressive_mode", ExpressiveMode);
             writer.WriteStringValue("language", Language);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingVoiceSettingsLanguageBoost>("language_boost", LanguageBoost);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.LanguageVoice>("language_voices", LanguageVoices);
             writer.WriteDoubleValue("similarity_boost", SimilarityBoost);
             writer.WriteDoubleValue("style", Style);
             writer.WriteDoubleValue("temperature", Temperature);

@@ -16,5 +16,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         ServiceAccount,
         #pragma warning restore CS1591
+        [EnumMember(Value = "group")]
+        #pragma warning disable CS1591
+        Group,
+        #pragma warning restore CS1591
     }
 }

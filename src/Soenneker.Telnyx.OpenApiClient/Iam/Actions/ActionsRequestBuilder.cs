@@ -47,7 +47,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Actions
         {
         }
         /// <summary>
-        /// Lists the actions that routes declare and statements allow or deny, with the operations each action covers. The catalog is the same for every organization. Search it by action ID, description, or path, or filter it by product or by the path of an operation.Only the organization owner can call this endpoint. Its action is `actions.read`. Other users and service account tokens get `403`.
+        /// Lists the actions that routes declare and statements allow or deny, with the operations each action covers. The catalog is the same for every organization. Search it by action ID, description, or path, or filter it by product or by the path of an operation.Its action is `actions.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamActionsListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Actions
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamActionsListResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamActionsListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the actions that routes declare and statements allow or deny, with the operations each action covers. The catalog is the same for every organization. Search it by action ID, description, or path, or filter it by product or by the path of an operation.Only the organization owner can call this endpoint. Its action is `actions.read`. Other users and service account tokens get `403`.
+        /// Lists the actions that routes declare and statements allow or deny, with the operations each action covers. The catalog is the same for every organization. Search it by action ID, description, or path, or filter it by product or by the path of an operation.Its action is `actions.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -104,7 +104,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Actions
             return new global::Soenneker.Telnyx.OpenApiClient.Iam.Actions.ActionsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the actions that routes declare and statements allow or deny, with the operations each action covers. The catalog is the same for every organization. Search it by action ID, description, or path, or filter it by product or by the path of an operation.Only the organization owner can call this endpoint. Its action is `actions.read`. Other users and service account tokens get `403`.
+        /// Lists the actions that routes declare and statements allow or deny, with the operations each action covers. The catalog is the same for every organization. Search it by action ID, description, or path, or filter it by product or by the path of an operation.Its action is `actions.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class ActionsRequestBuilderGetQueryParameters 

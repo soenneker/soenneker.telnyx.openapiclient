@@ -25,7 +25,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("role_id") is { } nullNodeRoleId && nullNodeRoleId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RoleId = null;
         }
 
-        /// <summary>The ID of a user of the organization other than the owner, as the Organization Users API returns it, or the ID of a service account of the organization. Send it in lower case, as the API returns it.</summary>
+        /// <summary>The ID of the user, service account, or Mission Control organization group (UUID from `GET /v2/organizations/groups`), in lower case as the API returns it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PrincipalId { get => _explicitNullValuePrincipalId; set { _explicitNullValuePrincipalId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("principal_id"); else _explicitNullProperties?.Remove("principal_id"); } }
@@ -35,7 +35,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string PrincipalId { get => _explicitNullValuePrincipalId; set { _explicitNullValuePrincipalId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("principal_id"); else _explicitNullProperties?.Remove("principal_id"); } }
         private string _explicitNullValuePrincipalId = default!;
 #endif
-        /// <summary>Whether the principal is a user or a service account.</summary>
+        /// <summary>Whether the principal is a user, a service account, or a group.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantCreateRequestPrincipalType? PrincipalType { get => _explicitNullValuePrincipalType; set { _explicitNullValuePrincipalType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("principal_type"); else _explicitNullProperties?.Remove("principal_type"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantCreateRequestPrincipalType? _explicitNullValuePrincipalType = default!;
         /// <summary>The role to grant, one of the organization&apos;s roles.</summary>

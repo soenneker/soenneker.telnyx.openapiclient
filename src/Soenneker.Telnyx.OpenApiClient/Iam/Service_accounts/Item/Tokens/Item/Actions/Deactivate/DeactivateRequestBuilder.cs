@@ -34,7 +34,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item.A
         {
         }
         /// <summary>
-        /// Sets a token to `inactive`, so it stops authenticating until it is activated again. The service account must be active. To stop every token of a service account at once, disable the service account.Only the organization owner can call this endpoint. Its action is `service_account_tokens.deactivate`. Other users and service account tokens get `403`.
+        /// Sets a token to `inactive`, so it stops authenticating until it is activated again. The service account must be active. To stop every token of a service account at once, disable the service account.Its action is `service_account_tokens.deactivate`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item.A
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets a token to `inactive`, so it stops authenticating until it is activated again. The service account must be active. To stop every token of a service account at once, disable the service account.Only the organization owner can call this endpoint. Its action is `service_account_tokens.deactivate`. Other users and service account tokens get `403`.
+        /// Sets a token to `inactive`, so it stops authenticating until it is activated again. The service account must be active. To stop every token of a service account at once, disable the service account.Its action is `service_account_tokens.deactivate`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
-    /// <summary>The role of the message sender</summary>
+    /// <summary>The role of the message sender. `tool` entries are the results of tools the assistant called.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum CallAiGatherMessageHistoryUpdatedBodyPayloadMessageHistoryItemRole
     {
@@ -14,6 +14,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         [EnumMember(Value = "user")]
         #pragma warning disable CS1591
         User,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "tool")]
+        #pragma warning disable CS1591
+        Tool,
         #pragma warning restore CS1591
     }
 }

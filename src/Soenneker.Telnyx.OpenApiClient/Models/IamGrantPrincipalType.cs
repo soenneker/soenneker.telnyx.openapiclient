@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
-    /// <summary>Whether the principal is a user or a service account.</summary>
+    /// <summary>Whether the principal is a user, a service account, or a group.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum IamGrantPrincipalType
     {
@@ -14,6 +14,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         [EnumMember(Value = "service_account")]
         #pragma warning disable CS1591
         ServiceAccount,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "group")]
+        #pragma warning disable CS1591
+        Group,
         #pragma warning restore CS1591
     }
 }

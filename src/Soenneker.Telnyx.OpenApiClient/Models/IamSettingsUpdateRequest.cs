@@ -19,11 +19,35 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
             else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
+            if (parseNode.GetChildNode("service_account_token_rules") is null) { _explicitNullValueServiceAccountTokenRules = default!; _explicitNullProperties?.Remove("service_account_token_rules"); }
+            else if (parseNode.GetChildNode("service_account_token_rules") is { } nullNodeServiceAccountTokenRules && nullNodeServiceAccountTokenRules.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ServiceAccountTokenRules = null;
+            if (parseNode.GetChildNode("v2_api_key_rules") is null) { _explicitNullValueV2ApiKeyRules = default!; _explicitNullProperties?.Remove("v2_api_key_rules"); }
+            else if (parseNode.GetChildNode("v2_api_key_rules") is { } nullNodeV2ApiKeyRules && nullNodeV2ApiKeyRules.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) V2ApiKeyRules = null;
         }
 
         /// <summary>`true` enables IAM for the organization, and `false` disables it.</summary>
         public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
         private bool? _explicitNullValueEnabled = default!;
+        /// <summary>The service_account_token_rules property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenRules? ServiceAccountTokenRules { get => _explicitNullValueServiceAccountTokenRules; set { _explicitNullValueServiceAccountTokenRules = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_account_token_rules"); else _explicitNullProperties?.Remove("service_account_token_rules"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenRules? _explicitNullValueServiceAccountTokenRules = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenRules ServiceAccountTokenRules { get => _explicitNullValueServiceAccountTokenRules; set { _explicitNullValueServiceAccountTokenRules = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("service_account_token_rules"); else _explicitNullProperties?.Remove("service_account_token_rules"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenRules _explicitNullValueServiceAccountTokenRules = default!;
+#endif
+        /// <summary>The v2_api_key_rules property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Telnyx.OpenApiClient.Models.IamV2ApiKeyRules? V2ApiKeyRules { get => _explicitNullValueV2ApiKeyRules; set { _explicitNullValueV2ApiKeyRules = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("v2_api_key_rules"); else _explicitNullProperties?.Remove("v2_api_key_rules"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.IamV2ApiKeyRules? _explicitNullValueV2ApiKeyRules = default!;
+#nullable restore
+#else
+        public global::Soenneker.Telnyx.OpenApiClient.Models.IamV2ApiKeyRules V2ApiKeyRules { get => _explicitNullValueV2ApiKeyRules; set { _explicitNullValueV2ApiKeyRules = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("v2_api_key_rules"); else _explicitNullProperties?.Remove("v2_api_key_rules"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.IamV2ApiKeyRules _explicitNullValueV2ApiKeyRules = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -43,6 +67,8 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "service_account_token_rules", n => { ServiceAccountTokenRules = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenRules>(global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenRules.CreateFromDiscriminatorValue); } },
+                { "v2_api_key_rules", n => { V2ApiKeyRules = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.IamV2ApiKeyRules>(global::Soenneker.Telnyx.OpenApiClient.Models.IamV2ApiKeyRules.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -52,7 +78,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteBoolValue("enabled", Enabled);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenRules>("service_account_token_rules", ServiceAccountTokenRules);
+            writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.IamV2ApiKeyRules>("v2_api_key_rules", V2ApiKeyRules);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

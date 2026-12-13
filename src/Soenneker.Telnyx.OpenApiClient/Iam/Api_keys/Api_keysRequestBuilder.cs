@@ -47,7 +47,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys
         {
         }
         /// <summary>
-        /// Lists the API keys of every user of the organization, the owner&apos;s included, newest first, with each key&apos;s user, status, and when it was last used. Deleted keys and the keys of blocked users are not listed. API keys are created in Mission Control Portal or at `POST /v2/api_keys`, and a key&apos;s value is never returned here.Only the organization owner can call this endpoint. Its action is `organization_api_keys.read`. Other users and service account tokens get `403`.
+        /// Lists the API keys of every user of the organization, the owner&apos;s included, newest first, with each key&apos;s user, status, and when it was last used. Deleted keys and the keys of blocked users are not listed. API keys are created in Mission Control Portal or at `POST /v2/api_keys`, and a key&apos;s value is never returned here.Its action is `organization_api_keys.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeysListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeysListResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeysListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the API keys of every user of the organization, the owner&apos;s included, newest first, with each key&apos;s user, status, and when it was last used. Deleted keys and the keys of blocked users are not listed. API keys are created in Mission Control Portal or at `POST /v2/api_keys`, and a key&apos;s value is never returned here.Only the organization owner can call this endpoint. Its action is `organization_api_keys.read`. Other users and service account tokens get `403`.
+        /// Lists the API keys of every user of the organization, the owner&apos;s included, newest first, with each key&apos;s user, status, and when it was last used. Deleted keys and the keys of blocked users are not listed. API keys are created in Mission Control Portal or at `POST /v2/api_keys`, and a key&apos;s value is never returned here.Its action is `organization_api_keys.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -104,7 +104,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys
             return new global::Soenneker.Telnyx.OpenApiClient.Iam.Api_keys.Api_keysRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the API keys of every user of the organization, the owner&apos;s included, newest first, with each key&apos;s user, status, and when it was last used. Deleted keys and the keys of blocked users are not listed. API keys are created in Mission Control Portal or at `POST /v2/api_keys`, and a key&apos;s value is never returned here.Only the organization owner can call this endpoint. Its action is `organization_api_keys.read`. Other users and service account tokens get `403`.
+        /// Lists the API keys of every user of the organization, the owner&apos;s included, newest first, with each key&apos;s user, status, and when it was last used. Deleted keys and the keys of blocked users are not listed. API keys are created in Mission Control Portal or at `POST /v2/api_keys`, and a key&apos;s value is never returned here.Its action is `organization_api_keys.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Api_keysRequestBuilderGetQueryParameters 

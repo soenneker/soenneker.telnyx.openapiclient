@@ -53,7 +53,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string OrganizationId { get => _explicitNullValueOrganizationId; set { _explicitNullValueOrganizationId = value; AdditionalData?.Remove("organization_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_id"); else _explicitNullProperties?.Remove("organization_id"); } }
         private string _explicitNullValueOrganizationId = default!;
 #endif
-        /// <summary>The ID of the user or service account that holds the role.</summary>
+        /// <summary>The ID of the user, service account, or Mission Control organization group (UUID from `GET /v2/organizations/groups`), in lower case as the API returns it.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PrincipalId { get => _explicitNullValuePrincipalId; set { _explicitNullValuePrincipalId = value; AdditionalData?.Remove("principal_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("principal_id"); else _explicitNullProperties?.Remove("principal_id"); } }
@@ -63,7 +63,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string PrincipalId { get => _explicitNullValuePrincipalId; set { _explicitNullValuePrincipalId = value; AdditionalData?.Remove("principal_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("principal_id"); else _explicitNullProperties?.Remove("principal_id"); } }
         private string _explicitNullValuePrincipalId = default!;
 #endif
-        /// <summary>Whether the principal is a user or a service account.</summary>
+        /// <summary>Whether the principal is a user, a service account, or a group.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantPrincipalType? PrincipalType { get => _explicitNullValuePrincipalType; set { _explicitNullValuePrincipalType = value; AdditionalData?.Remove("principal_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("principal_type"); else _explicitNullProperties?.Remove("principal_type"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.IamGrantPrincipalType? _explicitNullValuePrincipalType = default!;
         /// <summary>Identifies the type of the resource.</summary>

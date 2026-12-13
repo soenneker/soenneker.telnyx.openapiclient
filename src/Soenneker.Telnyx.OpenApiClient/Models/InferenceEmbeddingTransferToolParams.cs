@@ -23,10 +23,14 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             else if (parseNode.GetChildNode("custom_headers") is { } nullNodeCustomHeaders && nullNodeCustomHeaders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomHeaders = null;
             if (parseNode.GetChildNode("description") is null) { _explicitNullValueDescription = default!; _explicitNullProperties?.Remove("description"); }
             else if (parseNode.GetChildNode("description") is { } nullNodeDescription && nullNodeDescription.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Description = null;
+            if (parseNode.GetChildNode("dial_timeout_secs") is null) { _explicitNullValueDialTimeoutSecs = default!; _explicitNullProperties?.Remove("dial_timeout_secs"); }
+            else if (parseNode.GetChildNode("dial_timeout_secs") is { } nullNodeDialTimeoutSecs && nullNodeDialTimeoutSecs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DialTimeoutSecs = null;
             if (parseNode.GetChildNode("diversion") is null) { _explicitNullValueDiversion = default!; _explicitNullProperties?.Remove("diversion"); }
             else if (parseNode.GetChildNode("diversion") is { } nullNodeDiversion && nullNodeDiversion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Diversion = null;
             if (parseNode.GetChildNode("from") is null) { _explicitNullValueFrom = default!; _explicitNullProperties?.Remove("from"); }
             else if (parseNode.GetChildNode("from") is { } nullNodeFrom && nullNodeFrom.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) From = null;
+            if (parseNode.GetChildNode("sip_region") is null) { _explicitNullValueSipRegion = default!; _explicitNullProperties?.Remove("sip_region"); }
+            else if (parseNode.GetChildNode("sip_region") is { } nullNodeSipRegion && nullNodeSipRegion.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SipRegion = null;
             if (parseNode.GetChildNode("targets") is null) { _explicitNullValueTargets = default!; _explicitNullProperties?.Remove("targets"); }
             else if (parseNode.GetChildNode("targets") is { } nullNodeTargets && nullNodeTargets.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Targets = null;
             if (parseNode.GetChildNode("voicemail_detection") is null) { _explicitNullValueVoicemailDetection = default!; _explicitNullProperties?.Remove("voicemail_detection"); }
@@ -71,6 +75,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Description { get => _explicitNullValueDescription; set { _explicitNullValueDescription = value; AdditionalData?.Remove("description"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("description"); else _explicitNullProperties?.Remove("description"); } }
         private string _explicitNullValueDescription = default!;
 #endif
+        /// <summary>How long, in seconds, the dialled destination may keep ringing before the transfer leg is hung up. Mirrors the Call Control dial command&apos;s `timeout_secs` (minimum 5, maximum 600); when omitted, the transfer default of 30 seconds applies. The warm-transfer acceptance `timeout_secs` is the separate post-answer consult timer.</summary>
+        public int? DialTimeoutSecs { get => _explicitNullValueDialTimeoutSecs; set { _explicitNullValueDialTimeoutSecs = value; AdditionalData?.Remove("dial_timeout_secs"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dial_timeout_secs"); else _explicitNullProperties?.Remove("dial_timeout_secs"); } }
+        private int? _explicitNullValueDialTimeoutSecs = default!;
         /// <summary>The number the inbound call was received on, forwarded so an unverified non-Telnyx `from` can be used as the caller id -- typically to transfer out as the original caller by pairing `from: &quot;{{telnyx_end_user_target}}&quot;` with `diversion: &quot;{{telnyx_agent_target}}&quot;`. The caller id is only accepted while that number is still on an active inbound call to this `diversion` number, and the `diversion` number must be one you own or have verified.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -91,6 +98,9 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string From { get => _explicitNullValueFrom; set { _explicitNullValueFrom = value; AdditionalData?.Remove("from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("from"); else _explicitNullProperties?.Remove("from"); } }
         private string _explicitNullValueFrom = default!;
 #endif
+        /// <summary>SIP edge region the transfer leg egresses from (the Call Control dial command&apos;s `sip_region`). When omitted, the default `US` region is used; the platform validates the value.</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Models.SipRegion? SipRegion { get => _explicitNullValueSipRegion; set { _explicitNullValueSipRegion = value; AdditionalData?.Remove("sip_region"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sip_region"); else _explicitNullProperties?.Remove("sip_region"); } }
+        private global::Soenneker.Telnyx.OpenApiClient.Models.SipRegion? _explicitNullValueSipRegion = default!;
         /// <summary>The different possible targets of the transfer. The assistant will be able to choose one of the targets to transfer the call to. This can also be a dynamic variable string like `{{ targets }}` where `targets` is returned by the dynamic variables webhook and resolves to an array of target objects at runtime.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -140,6 +150,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public InferenceEmbeddingTransferToolParams()
         {
             AdditionalData = new Dictionary<string, object>();
+            DialTimeoutSecs = 30;
         }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -157,13 +168,15 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "bridge_beep", n => { BridgeBeep = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsBridgeBeep>(global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsBridgeBeep.CreateFromDiscriminatorValue); } },
                 { "custom_headers", n => { CustomHeaders = n.GetCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsCustomHeadersItem>(global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsCustomHeadersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "dial_timeout_secs", n => { DialTimeoutSecs = n.GetIntValue(); } },
                 { "diversion", n => { Diversion = n.GetStringValue(); } },
                 { "from", n => { From = n.GetStringValue(); } },
+                { "sip_region", n => { var parsed = n.GetEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.SipRegion>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSipRegion = default; _explicitNullProperties?.Remove("sip_region"); AdditionalData["sip_region"] = unknown; } else { SipRegion = parsed; AdditionalData.Remove("sip_region"); } } },
                 { "targets", n => { Targets = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargets>(global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargets.CreateFromDiscriminatorValue); } },
                 { "voicemail_detection", n => { VoicemailDetection = n.GetObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsVoicemailDetection>(global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsVoicemailDetection.CreateFromDiscriminatorValue); } },
                 { "warm_message_delay_ms", n => { WarmMessageDelayMs = n.GetIntValue(); } },
@@ -181,8 +194,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsBridgeBeep>("bridge_beep", BridgeBeep);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsCustomHeadersItem>("custom_headers", CustomHeaders);
             writer.WriteStringValue("description", Description);
+            writer.WriteIntValue("dial_timeout_secs", DialTimeoutSecs);
             writer.WriteStringValue("diversion", Diversion);
             writer.WriteStringValue("from", From);
+            writer.WriteEnumValue<global::Soenneker.Telnyx.OpenApiClient.Models.SipRegion>("sip_region", SipRegion);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsTargets>("targets", Targets);
             writer.WriteObjectValue<global::Soenneker.Telnyx.OpenApiClient.Models.InferenceEmbeddingTransferToolParamsVoicemailDetection>("voicemail_detection", VoicemailDetection);
             writer.WriteIntValue("warm_message_delay_ms", WarmMessageDelayMs);

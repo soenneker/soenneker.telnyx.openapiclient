@@ -34,7 +34,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles.Item.Statements.Item
         {
         }
         /// <summary>
-        /// Deletes one statement from a role. A role without statements allows nothing.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+        /// Deletes one statement from a role. A role without statements allows nothing.Its action is `iam_roles.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles.Item.Statements.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Replaces a statement&apos;s effect, actions, and conditions. `effect` and `actions` are required, and leaving out `conditions` clears them. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+        /// Replaces a statement&apos;s effect, actions, and conditions. `effect` and `actions` are required, and leaving out `conditions` clears them. A change applies to new requests within five seconds.Its action is `iam_roles.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -96,7 +96,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles.Item.Statements.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleStatementResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes one statement from a role. A role without statements allows nothing.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+        /// Deletes one statement from a role. A role without statements allows nothing.Its action is `iam_roles.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -115,7 +115,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles.Item.Statements.Item
             return requestInfo;
         }
         /// <summary>
-        /// Replaces a statement&apos;s effect, actions, and conditions. `effect` and `actions` are required, and leaving out `conditions` clears them. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `iam_roles.update`. Other users and service account tokens get `403`.
+        /// Replaces a statement&apos;s effect, actions, and conditions. `effect` and `actions` are required, and leaving out `conditions` clears them. A change applies to new requests within five seconds.Its action is `iam_roles.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -47,7 +47,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts
         {
         }
         /// <summary>
-        /// Lists the organization&apos;s service accounts, newest first. Deleted service accounts are not listed.Only the organization owner can call this endpoint. Its action is `service_accounts.read`. Other users and service account tokens get `403`.
+        /// Lists the organization&apos;s service accounts, newest first. Deleted service accounts are not listed.Its action is `service_accounts.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountsListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountsListResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountsListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a service account, a principal for a workload such as a server, a pipeline, or an integration. It starts `active` and authenticates with tokens of its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles with `POST /v2/iam/grants`.Only the organization owner can call this endpoint. Its action is `service_accounts.create`. Other users and service account tokens get `403`.
+        /// Creates a service account, a principal for a workload such as a server, a pipeline, or an integration. It starts `active` and authenticates with tokens of its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles with `POST /v2/iam/grants`.Its action is `service_accounts.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -107,7 +107,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the organization&apos;s service accounts, newest first. Deleted service accounts are not listed.Only the organization owner can call this endpoint. Its action is `service_accounts.read`. Other users and service account tokens get `403`.
+        /// Lists the organization&apos;s service accounts, newest first. Deleted service accounts are not listed.Its action is `service_accounts.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,7 +126,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts
             return requestInfo;
         }
         /// <summary>
-        /// Creates a service account, a principal for a workload such as a server, a pipeline, or an integration. It starts `active` and authenticates with tokens of its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles with `POST /v2/iam/grants`.Only the organization owner can call this endpoint. Its action is `service_accounts.create`. Other users and service account tokens get `403`.
+        /// Creates a service account, a principal for a workload such as a server, a pipeline, or an integration. It starts `active` and authenticates with tokens of its own, created at `POST /v2/iam/service_accounts/{id}/tokens`. Give it roles with `POST /v2/iam/grants`.Its action is `service_accounts.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -157,7 +157,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts
             return new global::Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Service_accountsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the organization&apos;s service accounts, newest first. Deleted service accounts are not listed.Only the organization owner can call this endpoint. Its action is `service_accounts.read`. Other users and service account tokens get `403`.
+        /// Lists the organization&apos;s service accounts, newest first. Deleted service accounts are not listed.Its action is `service_accounts.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class Service_accountsRequestBuilderGetQueryParameters 

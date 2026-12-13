@@ -34,7 +34,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Actions.Item
         {
         }
         /// <summary>
-        /// Returns one action of the catalog and the operations it covers.Only the organization owner can call this endpoint. Its action is `actions.read`. Other users and service account tokens get `403`.
+        /// Returns one action of the catalog and the operations it covers.Its action is `actions.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamActionResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Actions.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamActionResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamActionResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one action of the catalog and the operations it covers.Only the organization owner can call this endpoint. Its action is `actions.read`. Other users and service account tokens get `403`.
+        /// Returns one action of the catalog and the operations it covers.Its action is `actions.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

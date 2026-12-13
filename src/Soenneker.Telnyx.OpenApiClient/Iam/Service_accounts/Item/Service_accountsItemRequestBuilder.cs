@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Actions;
+using Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Federated_credentials;
 using Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens;
 using Soenneker.Telnyx.OpenApiClient.Models;
 using System.Collections.Generic;
@@ -23,6 +24,11 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item
         public global::Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Actions.ActionsRequestBuilder Actions
         {
             get => new global::Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Actions.ActionsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The federated_credentials property</summary>
+        public global::Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Federated_credentials.Federated_credentialsRequestBuilder Federated_credentials
+        {
+            get => new global::Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Federated_credentials.Federated_credentialsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The tokens property</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.TokensRequestBuilder Tokens
@@ -46,7 +52,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item
         {
         }
         /// <summary>
-        /// Deletes a service account and every token it holds. A deleted service account is no longer listed, and its tokens no longer authenticate.Only the organization owner can call this endpoint. Its action is `service_accounts.delete`. Other users and service account tokens get `403`.
+        /// Deletes a service account and every token it holds. A deleted service account is no longer listed, and its tokens no longer authenticate.Its action is `service_accounts.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -75,7 +81,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one of the organization&apos;s service accounts.Only the organization owner can call this endpoint. Its action is `service_accounts.read`. Other users and service account tokens get `403`.
+        /// Returns one of the organization&apos;s service accounts.Its action is `service_accounts.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -104,7 +110,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Changes a service account&apos;s name, its description, or both. A field left out keeps its value.Only the organization owner can call this endpoint. Its action is `service_accounts.update`. Other users and service account tokens get `403`.
+        /// Changes a service account&apos;s name, its description, or both. A field left out keeps its value.Its action is `service_accounts.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -137,7 +143,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes a service account and every token it holds. A deleted service account is no longer listed, and its tokens no longer authenticate.Only the organization owner can call this endpoint. Its action is `service_accounts.delete`. Other users and service account tokens get `403`.
+        /// Deletes a service account and every token it holds. A deleted service account is no longer listed, and its tokens no longer authenticate.Its action is `service_accounts.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -156,7 +162,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item
             return requestInfo;
         }
         /// <summary>
-        /// Returns one of the organization&apos;s service accounts.Only the organization owner can call this endpoint. Its action is `service_accounts.read`. Other users and service account tokens get `403`.
+        /// Returns one of the organization&apos;s service accounts.Its action is `service_accounts.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -175,7 +181,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item
             return requestInfo;
         }
         /// <summary>
-        /// Changes a service account&apos;s name, its description, or both. A field left out keeps its value.Only the organization owner can call this endpoint. Its action is `service_accounts.update`. Other users and service account tokens get `403`.
+        /// Changes a service account&apos;s name, its description, or both. A field left out keeps its value.Its action is `service_accounts.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -34,7 +34,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item.A
         {
         }
         /// <summary>
-        /// Sets a token to `active`. The service account must be active. A token authenticates while it is `active`, its service account is `active`, and it has not expired.Only the organization owner can call this endpoint. Its action is `service_account_tokens.activate`. Other users and service account tokens get `403`.
+        /// Sets a token to `active`. The service account must be active. A token authenticates while it is `active`, its service account is `active`, and it has not expired.Its action is `service_account_tokens.activate`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item.A
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sets a token to `active`. The service account must be active. A token authenticates while it is `active`, its service account is `active`, and it has not expired.Only the organization owner can call this endpoint. Its action is `service_account_tokens.activate`. Other users and service account tokens get `403`.
+        /// Sets a token to `active`. The service account must be active. A token authenticates while it is `active`, its service account is `active`, and it has not expired.Its action is `service_account_tokens.activate`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

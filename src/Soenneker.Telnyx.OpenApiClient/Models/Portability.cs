@@ -8,10 +8,11 @@ using System.IO;
 using System;
 namespace Soenneker.Telnyx.OpenApiClient.Models
 {
+    /// <summary>
+    /// Number portability data for North American (NANP) numbers. Full portability data (the complete LRN, ported status and date, and SPID and alternate SPID details) comes from NPAC and is licensed. It is returned only to accounts approved as Permitted NPAC Users, such as verified PTRS providers. For other accounts, `lrn` is masked after the first six digits (for example, `224570XXXX`), `ported_status`, `ported_date`, `spid`, `spid_carrier_type`, and the `altspid` fields are empty strings, and `line_type` and `spid_carrier_name` are derived from LERG data for the number block rather than from NPAC. Contact support to request Permitted NPAC User access.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class Portability : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
@@ -48,7 +49,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Alternative SPID (Service Provider ID). Often used when a carrier is using a number from another carrier</summary>
+        /// <summary>Alternative SPID (Service Provider ID). Often used when a carrier is using a number from another carrier. Empty string unless the account is a Permitted NPAC User.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Altspid { get => _explicitNullValueAltspid; set { _explicitNullValueAltspid = value; AdditionalData?.Remove("altspid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("altspid"); else _explicitNullProperties?.Remove("altspid"); } }
@@ -58,7 +59,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Altspid { get => _explicitNullValueAltspid; set { _explicitNullValueAltspid = value; AdditionalData?.Remove("altspid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("altspid"); else _explicitNullProperties?.Remove("altspid"); } }
         private string _explicitNullValueAltspid = default!;
 #endif
-        /// <summary>Alternative service provider name</summary>
+        /// <summary>Alternative service provider name. Empty string unless the account is a Permitted NPAC User.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AltspidCarrierName { get => _explicitNullValueAltspidCarrierName; set { _explicitNullValueAltspidCarrierName = value; AdditionalData?.Remove("altspid_carrier_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("altspid_carrier_name"); else _explicitNullProperties?.Remove("altspid_carrier_name"); } }
@@ -68,7 +69,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string AltspidCarrierName { get => _explicitNullValueAltspidCarrierName; set { _explicitNullValueAltspidCarrierName = value; AdditionalData?.Remove("altspid_carrier_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("altspid_carrier_name"); else _explicitNullProperties?.Remove("altspid_carrier_name"); } }
         private string _explicitNullValueAltspidCarrierName = default!;
 #endif
-        /// <summary>Alternative service provider type</summary>
+        /// <summary>Alternative service provider type. Empty string unless the account is a Permitted NPAC User.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? AltspidCarrierType { get => _explicitNullValueAltspidCarrierType; set { _explicitNullValueAltspidCarrierType = value; AdditionalData?.Remove("altspid_carrier_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("altspid_carrier_type"); else _explicitNullProperties?.Remove("altspid_carrier_type"); } }
@@ -88,10 +89,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string City { get => _explicitNullValueCity; set { _explicitNullValueCity = value; AdditionalData?.Remove("city"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("city"); else _explicitNullProperties?.Remove("city"); } }
         private string _explicitNullValueCity = default!;
 #endif
-        /// <summary>The line type of the phone number. Uses the same value set as carrier.type; see the API reference for the full list.</summary>
+        /// <summary>The line type of the phone number. Uses the same value set as carrier.type; see the API reference for the full list. For Permitted NPAC Users this reflects the number&apos;s current service type in NPAC, including ports between wireless and wireline; for other accounts it is derived from the LERG type of the number block and does not reflect ports.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.PortabilityLineType? LineType { get => _explicitNullValueLineType; set { _explicitNullValueLineType = value; AdditionalData?.Remove("line_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("line_type"); else _explicitNullProperties?.Remove("line_type"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.PortabilityLineType? _explicitNullValueLineType = default!;
-        /// <summary>Local Routing Number, if assigned to the requested phone number</summary>
+        /// <summary>Local Routing Number, if assigned to the requested phone number. The full 10-digit LRN is returned only to Permitted NPAC Users; for other accounts it is masked after the first six digits (for example, `224570XXXX`).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Lrn { get => _explicitNullValueLrn; set { _explicitNullValueLrn = value; AdditionalData?.Remove("lrn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lrn"); else _explicitNullProperties?.Remove("lrn"); } }
@@ -111,7 +112,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Ocn { get => _explicitNullValueOcn; set { _explicitNullValueOcn = value; AdditionalData?.Remove("ocn"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ocn"); else _explicitNullProperties?.Remove("ocn"); } }
         private string _explicitNullValueOcn = default!;
 #endif
-        /// <summary>ISO-formatted date when the requested phone number has been ported</summary>
+        /// <summary>ISO-formatted date when the requested phone number has been ported. Empty string unless the account is a Permitted NPAC User.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PortedDate { get => _explicitNullValuePortedDate; set { _explicitNullValuePortedDate = value; AdditionalData?.Remove("ported_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ported_date"); else _explicitNullProperties?.Remove("ported_date"); } }
@@ -121,10 +122,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string PortedDate { get => _explicitNullValuePortedDate; set { _explicitNullValuePortedDate = value; AdditionalData?.Remove("ported_date"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ported_date"); else _explicitNullProperties?.Remove("ported_date"); } }
         private string _explicitNullValuePortedDate = default!;
 #endif
-        /// <summary>Indicates whether or not the requested phone number has been ported</summary>
+        /// <summary>Indicates whether or not the requested phone number has been ported. Empty string unless the account is a Permitted NPAC User.</summary>
         public global::Soenneker.Telnyx.OpenApiClient.Models.PortabilityPortedStatus? PortedStatus { get => _explicitNullValuePortedStatus; set { _explicitNullValuePortedStatus = value; AdditionalData?.Remove("ported_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ported_status"); else _explicitNullProperties?.Remove("ported_status"); } }
         private global::Soenneker.Telnyx.OpenApiClient.Models.PortabilityPortedStatus? _explicitNullValuePortedStatus = default!;
-        /// <summary>SPID (Service Provider ID)</summary>
+        /// <summary>SPID (Service Provider ID). Empty string unless the account is a Permitted NPAC User.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Spid { get => _explicitNullValueSpid; set { _explicitNullValueSpid = value; AdditionalData?.Remove("spid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spid"); else _explicitNullProperties?.Remove("spid"); } }
@@ -134,7 +135,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string Spid { get => _explicitNullValueSpid; set { _explicitNullValueSpid = value; AdditionalData?.Remove("spid"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spid"); else _explicitNullProperties?.Remove("spid"); } }
         private string _explicitNullValueSpid = default!;
 #endif
-        /// <summary>Service provider name</summary>
+        /// <summary>Service provider name. For Permitted NPAC Users this is the current service provider from NPAC; for other accounts it is derived from LERG data.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SpidCarrierName { get => _explicitNullValueSpidCarrierName; set { _explicitNullValueSpidCarrierName = value; AdditionalData?.Remove("spid_carrier_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spid_carrier_name"); else _explicitNullProperties?.Remove("spid_carrier_name"); } }
@@ -144,7 +145,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string SpidCarrierName { get => _explicitNullValueSpidCarrierName; set { _explicitNullValueSpidCarrierName = value; AdditionalData?.Remove("spid_carrier_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spid_carrier_name"); else _explicitNullProperties?.Remove("spid_carrier_name"); } }
         private string _explicitNullValueSpidCarrierName = default!;
 #endif
-        /// <summary>Service provider type</summary>
+        /// <summary>Service provider type. Empty string unless the account is a Permitted NPAC User.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SpidCarrierType { get => _explicitNullValueSpidCarrierType; set { _explicitNullValueSpidCarrierType = value; AdditionalData?.Remove("spid_carrier_type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("spid_carrier_type"); else _explicitNullProperties?.Remove("spid_carrier_type"); } }

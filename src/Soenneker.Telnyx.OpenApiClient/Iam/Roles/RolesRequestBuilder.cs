@@ -47,7 +47,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles
         {
         }
         /// <summary>
-        /// Lists the organization&apos;s roles, newest first.Only the organization owner can call this endpoint. Its action is `iam_roles.read`. Other users and service account tokens get `403`.
+        /// Lists the organization&apos;s roles, newest first.Its action is `iam_roles.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamRolesListResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -76,7 +76,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamRolesListResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamRolesListResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Creates a role with a name and an optional description. The name must be unique in the organization, without regard to case. A new role allows nothing until it has a statement. Add statements with `POST /v2/iam/roles/{role_id}/statements`, and give the role to users and service accounts with `POST /v2/iam/grants`.Only the organization owner can call this endpoint. Its action is `iam_roles.create`. Other users and service account tokens get `403`.
+        /// Creates a role with a name and an optional description. The name must be unique in the organization, without regard to case. A new role allows nothing until it has a statement. Add statements with `POST /v2/iam/roles/{role_id}/statements`, and give the role to users and service accounts with `POST /v2/iam/grants`.Its action is `iam_roles.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -107,7 +107,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamRoleResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Lists the organization&apos;s roles, newest first.Only the organization owner can call this endpoint. Its action is `iam_roles.read`. Other users and service account tokens get `403`.
+        /// Lists the organization&apos;s roles, newest first.Its action is `iam_roles.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -126,7 +126,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles
             return requestInfo;
         }
         /// <summary>
-        /// Creates a role with a name and an optional description. The name must be unique in the organization, without regard to case. A new role allows nothing until it has a statement. Add statements with `POST /v2/iam/roles/{role_id}/statements`, and give the role to users and service accounts with `POST /v2/iam/grants`.Only the organization owner can call this endpoint. Its action is `iam_roles.create`. Other users and service account tokens get `403`.
+        /// Creates a role with a name and an optional description. The name must be unique in the organization, without regard to case. A new role allows nothing until it has a statement. Add statements with `POST /v2/iam/roles/{role_id}/statements`, and give the role to users and service accounts with `POST /v2/iam/grants`.Its action is `iam_roles.create`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
@@ -157,7 +157,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Roles
             return new global::Soenneker.Telnyx.OpenApiClient.Iam.Roles.RolesRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Lists the organization&apos;s roles, newest first.Only the organization owner can call this endpoint. Its action is `iam_roles.read`. Other users and service account tokens get `403`.
+        /// Lists the organization&apos;s roles, newest first.Its action is `iam_roles.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class RolesRequestBuilderGetQueryParameters 

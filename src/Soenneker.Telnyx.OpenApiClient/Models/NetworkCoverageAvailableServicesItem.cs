@@ -12,9 +12,21 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         #pragma warning disable CS1591
         CloudVpn,
         #pragma warning restore CS1591
+        [EnumMember(Value = "dns_server")]
+        #pragma warning disable CS1591
+        DnsServer,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "ng_private_wireless_gateway")]
+        #pragma warning disable CS1591
+        NgPrivateWirelessGateway,
+        #pragma warning restore CS1591
         [EnumMember(Value = "private_wireless_gateway")]
         #pragma warning disable CS1591
         PrivateWirelessGateway,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "public_internet_gateway")]
+        #pragma warning disable CS1591
+        PublicInternetGateway,
         #pragma warning restore CS1591
         [EnumMember(Value = "tailscale_subnet_router")]
         #pragma warning disable CS1591
@@ -23,6 +35,10 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         [EnumMember(Value = "virtual_cross_connect")]
         #pragma warning disable CS1591
         VirtualCrossConnect,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "wireless_pcef")]
+        #pragma warning disable CS1591
+        WirelessPcef,
         #pragma warning restore CS1591
     }
 }

@@ -40,7 +40,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item
         {
         }
         /// <summary>
-        /// Deletes a token. A deleted token no longer authenticates and cannot be activated again.Only the organization owner can call this endpoint. Its action is `service_account_tokens.delete`. Other users and service account tokens get `403`.
+        /// Deletes a token. A deleted token no longer authenticates and cannot be activated again.Its action is `service_account_tokens.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -69,7 +69,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns one token of a service account, without its value.Only the organization owner can call this endpoint. Its action is `service_account_tokens.read`. Other users and service account tokens get `403`.
+        /// Returns one token of a service account, without its value.Its action is `service_account_tokens.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -98,7 +98,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Changes a token&apos;s name, its tags, or both. A field left out keeps its value. The service account must be active.Only the organization owner can call this endpoint. Its action is `service_account_tokens.update`. Other users and service account tokens get `403`.
+        /// Changes a token&apos;s name, its tags, or both. A field left out keeps its value. The service account must be active.Its action is `service_account_tokens.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -131,7 +131,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamServiceAccountTokenResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes a token. A deleted token no longer authenticates and cannot be activated again.Only the organization owner can call this endpoint. Its action is `service_account_tokens.delete`. Other users and service account tokens get `403`.
+        /// Deletes a token. A deleted token no longer authenticates and cannot be activated again.Its action is `service_account_tokens.delete`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -150,7 +150,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item
             return requestInfo;
         }
         /// <summary>
-        /// Returns one token of a service account, without its value.Only the organization owner can call this endpoint. Its action is `service_account_tokens.read`. Other users and service account tokens get `403`.
+        /// Returns one token of a service account, without its value.Its action is `service_account_tokens.read`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -169,7 +169,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Service_accounts.Item.Tokens.Item
             return requestInfo;
         }
         /// <summary>
-        /// Changes a token&apos;s name, its tags, or both. A field left out keeps its value. The service account must be active.Only the organization owner can call this endpoint. Its action is `service_account_tokens.update`. Other users and service account tokens get `403`.
+        /// Changes a token&apos;s name, its tags, or both. A field left out keeps its value. The service account must be active.Its action is `service_account_tokens.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

@@ -97,7 +97,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Models
         public string From { get => _explicitNullValueFrom; set { _explicitNullValueFrom = value; AdditionalData?.Remove("from"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("from"); else _explicitNullProperties?.Remove("from"); } }
         private string _explicitNullValueFrom = default!;
 #endif
-        /// <summary>The history of the messages exchanged during the AI gather</summary>
+        /// <summary>The history of the messages exchanged during the conversation so far.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Telnyx.OpenApiClient.Models.CallAiGatherMessageHistoryUpdatedBodyPayloadMessageHistoryItem>? MessageHistory { get => _explicitNullValueMessageHistory; set { _explicitNullValueMessageHistory = value; AdditionalData?.Remove("message_history"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("message_history"); else _explicitNullProperties?.Remove("message_history"); } }

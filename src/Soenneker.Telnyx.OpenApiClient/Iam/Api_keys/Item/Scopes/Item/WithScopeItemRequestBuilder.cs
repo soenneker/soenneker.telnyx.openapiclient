@@ -34,7 +34,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys.Item.Scopes.Item
         {
         }
         /// <summary>
-        /// Deletes one scope statement. A key left without scope statements is no longer narrowed.Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+        /// Deletes one scope statement. A key left without scope statements is no longer narrowed.Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyScopeResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys.Item.Scopes.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyScopeResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyScopeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Replaces a scope statement&apos;s effect and actions. Both are required. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+        /// Replaces a scope statement&apos;s effect and actions. Both are required. A change applies to new requests within five seconds.Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyScopeResponse"/></returns>
         /// <param name="body">The request body</param>
@@ -96,7 +96,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys.Item.Scopes.Item
             return await RequestAdapter.SendAsync<global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyScopeResponse>(requestInfo, global::Soenneker.Telnyx.OpenApiClient.Models.IamApiKeyScopeResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Deletes one scope statement. A key left without scope statements is no longer narrowed.Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+        /// Deletes one scope statement. A key left without scope statements is no longer narrowed.Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -115,7 +115,7 @@ namespace Soenneker.Telnyx.OpenApiClient.Iam.Api_keys.Item.Scopes.Item
             return requestInfo;
         }
         /// <summary>
-        /// Replaces a scope statement&apos;s effect and actions. Both are required. A change applies to new requests within five seconds.Only the organization owner can call this endpoint. Its action is `organization_api_keys.update`. Other users and service account tokens get `403`.
+        /// Replaces a scope statement&apos;s effect and actions. Both are required. A change applies to new requests within five seconds.Its action is `organization_api_keys.update`. The organization owner can always call this endpoint. Once the organization has enabled IAM, so can a user whose roles allow the action. Service account tokens get `403`.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
