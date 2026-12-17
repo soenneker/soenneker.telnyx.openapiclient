@@ -2,7 +2,7 @@
   "descriptionHash": "A77512A6EAC6BEF6AA3B6E5233121538370B8AD79CF37C506324FD25EB12E826E6A29F284DD5F5061D4050756A9DC61C1E397880658341195FB530440C37541C",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "TelnyxOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Telnyx.OpenApiClient",
